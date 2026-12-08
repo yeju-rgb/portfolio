@@ -3,32 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>예주 · 야구·축구 LMT 인터랙티브 포트폴리오</title>
-<meta name="description" content="실시간 스포츠 문자중계(Live Match Tracker) 야구·축구 그래픽, 이벤트 모션, 60fps 로띠 인터랙티브 포트폴리오">
+<title>예주 · 야구·축구 LMT 모션 아카이브</title>
+<meta name="description" content="실시간 스포츠 문자중계(Live Match Tracker) 야구·축구 그래픽, 이벤트 모션, 60fps 로띠 인터랙티브 전시형 포트폴리오">
 <meta property="og:type" content="website">
-<meta property="og:title" content="예주 · 야구·축구 LMT 인터랙티브 포트폴리오">
-<meta property="og:description" content="KBO 9개 구장·타자/투수 상의 마스크 합성, 축구 27종 실시간 이벤트 모션, 60fps 매치채팅 로띠 6종을 직접 조작해 볼 수 있는 포트폴리오 미리보기">
+<meta property="og:title" content="예주 · 야구·축구 LMT 모션 아카이브">
+<meta property="og:description" content="KBO 9개 구장·타자/투수 상의 마스크 합성, 축구 27종 실시간 이벤트 모션, 60fps 매치채팅 로띠 6종을 직접 조작해 볼 수 있는 포트폴리오">
 <meta property="og:image" content="https://yeju-rgb.github.io/yeju-lmt-portfolio/assets/og_cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f17'/><circle cx='16' cy='16' r='7' fill='%233b82f6'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23111214'/><circle cx='16' cy='16' r='5' fill='%23f5f5f7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
 :root{
-  --bg:#0b0f17;
-  --surface:#121824;
-  --surface2:#182131;
-  --surface3:#1f2b40;
-  --line:#243047;
-  --line-strong:#354766;
-  --ink:#f4f7fb;
-  --ink2:#c5d1e2;
-  --sub:#8b9cb6;
-  --accent:#3b82f6;
-  --accent-soft:rgba(59,130,246,.14);
-  --emerald:#10b981;
-  --amber:#f59e0b;
-  --red:#ef4444;
-  --radius:16px;
+  --bg:#f5f5f7;
+  --surface:#ffffff;
+  --surface-alt:#eceef1;
+  --ink:#111214;
+  --ink2:#3f444d;
+  --sub:#6e7580;
+  --line:rgba(17,18,20,.10);
+  --line-strong:rgba(17,18,20,.22);
+  --radius:22px;
+  --radius-sm:12px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow-soft:0 20px 50px rgba(17,18,20,.06), 0 2px 8px rgba(17,18,20,.04);
+  --shadow-card:0 12px 32px rgba(17,18,20,.05);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -36,274 +37,353 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-family:'Pretendard','Inter Tight',-apple-system,'Apple SD Gothic Neo',sans-serif;
   font-size:15px;
-  line-height:1.68;
+  line-height:1.7;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 img{display:block;max-width:100%}
 
-/* Subtle top ambient grid */
-.hero-bg{
-  background:
-    radial-gradient(900px 380px at 18% -10%, rgba(59,130,246,.14), transparent 60%),
-    radial-gradient(700px 320px at 88% 0%, rgba(16,185,129,.09), transparent 58%);
+/* Hairline Top Scroll Thread */
+.scroll-thread{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:120;
+  background:var(--ink);transition:width .08s linear;
 }
 
-/* Sticky Top Navigation with Scrollspy */
-.nav{
-  position:sticky;top:0;z-index:60;
-  background:rgba(11,15,23,.86);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+/* Floating Pill Navigation Dock (Premotio inspired) */
+.dock-wrap{
+  position:fixed;top:18px;left:0;right:0;z-index:80;
+  display:flex;justify-content:center;padding:0 16px;pointer-events:none;
 }
-.nav-in{
-  max-width:1200px;margin:0 auto;padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+.dock{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(17,18,20,.10);
+  border-radius:9999px;
+  padding:5px 6px;
+  box-shadow:0 10px 30px rgba(17,18,20,.08);
+  max-width:100%;overflow-x:auto;scrollbar-width:none;
 }
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.2px;flex:none}
-.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(59,130,246,.22)}
-.nav-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
-.nav-links::-webkit-scrollbar{display:none}
-.nav-links a{
-  flex:none;font-size:13px;font-weight:600;color:var(--sub);
-  padding:6px 12px;border-radius:999px;transition:background .15s,color .15s;
+.dock::-webkit-scrollbar{display:none}
+.dock-brand{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  padding:6px 12px 6px 11px;font-size:13px;font-weight:800;letter-spacing:-.2px;
+  border-right:1px solid var(--line);margin-right:2px;
 }
-.nav-links a:hover{color:#fff;background:var(--surface2)}
-.nav-links a.active{background:var(--accent-soft);color:#93c5fd}
+.dock-dot{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.dock a.nav-pill{
+  flex:none;font-size:12.5px;font-weight:600;color:var(--sub);
+  padding:6px 13px;border-radius:9999px;
+  transition:background .18s var(--ease),color .18s var(--ease);
+}
+.dock a.nav-pill:hover{color:var(--ink);background:rgba(17,18,20,.06)}
+.dock a.nav-pill.active{background:var(--ink);color:#fff}
 
-/* Layout */
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-section{padding:58px 0;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
+/* Container & Exhibition Rhythm */
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.chapter{padding:96px 0;border-top:1px solid var(--line)}
 
-/* Hero */
-.hero{padding:56px 0 50px}
-.hero-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:12px;font-weight:700;letter-spacing:.4px;color:#93c5fd;
-  background:var(--accent-soft);border:1px solid rgba(59,130,246,.28);
-  padding:5px 12px;border-radius:999px;
+/* Scroll Reveal */
+.reveal{
+  opacity:0;transform:translateY(26px);
+  transition:opacity .75s var(--ease),transform .75s var(--ease);
 }
-.role-pill{
-  font-size:12px;font-weight:600;color:var(--ink2);
-  background:var(--surface);border:1px solid var(--line);
-  padding:5px 11px;border-radius:999px;
+.reveal.in{opacity:1;transform:none}
+
+/* Tactile Invert Buttons (예주 선호: 색반전 호버 + 얇고 단정한 비율) */
+.pill-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:9999px;
+  transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease),transform .12s;
+}
+.pill-btn:hover:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill-btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill-btn.solid:hover{background:#fff;color:var(--ink);border-color:var(--ink)}
+.pill-btn:active:not(:disabled){transform:scale(.97)}
+.pill-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ===================== HERO (EXHIBITION ENTRANCE) ===================== */
+.hero{padding:118px 0 84px}
+.hero-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.06em;text-transform:uppercase;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:32px;
+}
+.hero-meta span.en{font-family:'Inter Tight','Pretendard',sans-serif}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:end;
+  margin-bottom:44px;
 }
 .hero h1{
-  margin:0 0 14px;
-  font-size:clamp(28px,4.1vw,44px);font-weight:800;line-height:1.2;letter-spacing:-.9px;
+  margin:0;
+  font-size:clamp(40px,6.2vw,76px);
+  font-weight:800;line-height:1.06;letter-spacing:-.04em;color:var(--ink);
 }
-.hero p.lead{
-  margin:0;max-width:740px;color:var(--ink2);font-size:16px;line-height:1.78;
+.hero-side p{
+  margin:0 0 22px;color:var(--ink2);font-size:16px;line-height:1.78;
 }
-.hero-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;
-}
-.stat{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:16px 18px;transition:border-color .15s;
-}
-.stat:hover{border-color:var(--line-strong)}
-.stat .k{font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px}
-.stat .v{font-size:20px;font-weight:800;letter-spacing:-.3px;color:#fff}
-.stat .d{font-size:12px;color:var(--ink2);margin-top:3px}
+.hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-/* Buttons */
-.btn-primary{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  border:0;background:var(--accent);color:#fff;font-size:13px;font-weight:700;
-  padding:9px 15px;border-radius:10px;transition:filter .15s,transform .1s;
+/* Hero Centerpiece — Tactile 3D-Tilt Exhibition Frame */
+.hero-stage-shell{perspective:1200px}
+.hero-frame{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:14px;
+  box-shadow:var(--shadow-soft);
+  transform-style:preserve-3d;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
 }
-.btn-primary:hover{filter:brightness(1.08)}
-.btn-primary:active{transform:scale(.98)}
-.btn-ghost{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);
-  font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:10px;transition:all .14s;
+.hero-canvas{
+  position:relative;width:100%;aspect-ratio:16/9;max-height:540px;
+  border-radius:18px;overflow:hidden;background:#0e1218;
 }
-.btn-ghost:hover{background:var(--surface3);border-color:#4b6288}
-.btn-ghost.on{background:var(--accent-soft);border-color:var(--accent);color:#93c5fd}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;transition:opacity .65s var(--ease);pointer-events:none;
+}
+.hero-slide.active{opacity:1}
+.hero-slide img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.hero-slide img.contain{object-fit:contain}
+.hero-caption-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 8px 4px;
+}
+.hero-cap-txt{font-size:13px;color:var(--sub);font-weight:500}
+.hero-cap-txt b{color:var(--ink);font-weight:700;margin-right:6px}
+.hero-switcher{display:flex;gap:6px;flex-wrap:wrap}
 
-/* Section Heading */
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.sec-num{font-size:12px;font-weight:800;letter-spacing:.8px;color:#60a5fa;text-transform:uppercase;margin-bottom:6px}
-.sec-head h2{margin:0;font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.5px;line-height:1.25}
-.sec-head p{margin:6px 0 0;color:var(--ink2);font-size:14.5px;max-width:700px}
-.mode-tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px}
-.mode-tab{
+/* Editorial Metrics Strip */
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-top:40px;
+}
+.metric{
+  padding:22px 20px 22px 0;
+  border-right:1px solid var(--line);
+  padding-left:20px;
+}
+.metric:first-child{padding-left:0}
+.metric:last-child{border-right:0}
+.metric .num{
+  font-family:'Inter Tight','Pretendard',sans-serif;
+  font-size:clamp(24px,2.5vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink);
+}
+.metric .lbl{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:6px}
+.metric .sub{font-size:12px;color:var(--sub);margin-top:2px}
+
+/* ===================== CHAPTER HEADER ===================== */
+.ch-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.ch-tag{
+  font-family:'Inter Tight','Pretendard',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);
+}
+.ch-head{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:end;
+  margin-bottom:34px;
+}
+.ch-head h2{
+  margin:0;
+  font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.035em;
+}
+.ch-head p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.78}
+
+.seg-tabs{
+  display:inline-flex;background:var(--surface-alt);border-radius:9999px;padding:3px;gap:2px;
+  border:1px solid var(--line);
+}
+.seg-tab{
   border:0;background:transparent;color:var(--sub);
-  font-size:13px;font-weight:700;padding:7px 14px;border-radius:8px;transition:all .15s;
+  font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:9999px;
+  transition:all .16s var(--ease);
 }
-.mode-tab.on{background:var(--accent);color:#fff}
+.seg-tab.on{background:var(--ink);color:#fff}
 
-/* Grids & Panels */
-.demo-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(310px,.92fr);gap:20px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+/* ===================== GALLERY PANELS ===================== */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,.88fr);gap:22px;align-items:start}
+.mat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow-card);
+}
+.mat-flat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;
+}
 
-/* Baseball Scoreboard + Stage */
-.bb-header{
+/* Baseball Stage */
+.stage-top{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:14px;
+  padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line);
 }
-.bb-match{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;flex-wrap:wrap}
-.live-dot{
+.stage-title{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800}
+.live-badge{
   display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:800;background:rgba(239,68,68,.16);color:#fca5a5;
-  border:1px solid rgba(239,68,68,.35);padding:2px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  background:var(--ink);color:#fff;padding:2px 8px;border-radius:9999px;
 }
-.live-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:#ef4444}
+.live-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#ef4444}
 .bb-hud{
-  display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;color:var(--ink2);
-  background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:5px 11px;
+  display:flex;align-items:center;gap:11px;font-size:12px;font-weight:700;color:var(--ink2);
+  background:var(--bg);border:1px solid var(--line);border-radius:9999px;padding:4px 12px;
 }
-.bso{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--sub)}
-.bso i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:2px;vertical-align:middle}
-.bso .b{background:#22c55e}.bso .s{background:#f59e0b}.bso .o{background:#ef4444}.bso .off{background:#334155}
-.bases{position:relative;width:24px;height:18px;flex:none}
+.bso{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub)}
+.bso i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:2px;vertical-align:middle}
+.bso .b{background:#16a34a}.bso .s{background:#d97706}.bso .o{background:#dc2626}.bso .off{background:#cbd5e1}
+.bases{position:relative;width:22px;height:16px;flex:none}
 .bases span{
-  position:absolute;width:7px;height:7px;transform:rotate(45deg);
-  border:1px solid #64748b;background:transparent;
+  position:absolute;width:6px;height:6px;transform:rotate(45deg);
+  border:1px solid #94a3b8;background:transparent;
 }
-.bases span.on{background:#facc15;border-color:#facc15}
-.bases .b2{left:8px;top:1px}.bases .b1{right:1px;top:8px}.bases .b3{left:1px;top:8px}
+.bases span.on{background:var(--ink);border-color:var(--ink)}
+.bases .b2{left:8px;top:1px}.bases .b1{right:1px;top:7px}.bases .b3{left:1px;top:7px}
 
 .bb-stage{
-  position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
-  background:#09111d;border:1px solid rgba(255,255,255,.08);
-  box-shadow:0 16px 40px rgba(0,0,0,.42);
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
+  background:#0d131d;
 }
 .bb-stage img.layer{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
-  transition:opacity .2s ease;
 }
+.bb-stage img.layer-bg-fade{opacity:0;transition:opacity .45s var(--ease)}
+.bb-stage img.layer-bg-fade.show{opacity:1}
 .bb-stage img.layer-pitcher{object-fit:contain;z-index:1}
 .bb-stage img.layer-player{object-fit:contain;z-index:2}
 .bb-stage img.layer-run{object-fit:cover;z-index:3;display:none}
 .bb-badge-wrap{
   position:absolute;inset:0;z-index:5;pointer-events:none;
   display:flex;align-items:center;justify-content:center;
-  opacity:0;transform:scale(.8);transition:opacity .22s ease,transform .28s cubic-bezier(.18,.89,.32,1.25);
+  opacity:0;transform:scale(.82);
+  transition:opacity .22s var(--ease),transform .32s cubic-bezier(.18,.89,.32,1.22);
 }
 .bb-badge-wrap.show{opacity:1;transform:scale(1)}
-.bb-badge-wrap img{width:44%;max-width:290px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+.bb-badge-wrap img{width:44%;max-width:290px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
 .bb-caption{
   position:absolute;left:12px;bottom:12px;z-index:4;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  background:rgba(11,15,23,.78);backdrop-filter:blur(6px);
-  border:1px solid rgba(255,255,255,.12);border-radius:999px;
-  padding:5px 12px;font-size:12px;font-weight:600;color:#e5edf9;
+  background:rgba(17,18,20,.76);backdrop-filter:blur(8px);
+  color:#fff;border-radius:9999px;padding:5px 12px;font-size:12px;font-weight:600;
 }
-.bb-stage-foot{
+.stage-foot{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-top:12px;font-size:12.5px;color:var(--sub);
+  margin-top:14px;font-size:12.5px;color:var(--sub);
 }
 
-/* Uniform Mask 4-Step Visual Breakdown */
-.mask-strip{
-  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
-}
-.mask-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;
-}
+/* Uniform Mask 4-Step Exhibition Strip */
+.mask-strip{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mask-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .mask-head b{font-size:13px;color:var(--ink)}
-.mask-head span{font-size:11.5px;color:var(--sub)}
-.mask-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mask-head span{font-size:12px;color:var(--sub)}
+.mask-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .mask-step{
-  background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
 .mask-step img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.mask-step .ml{padding:6px 8px;font-size:11px;line-height:1.35}
+.mask-step .ml{padding:8px 9px;font-size:11px;line-height:1.35}
 .mask-step .ml b{display:block;color:var(--ink);font-size:11.5px}
 .mask-step .ml span{color:var(--sub)}
 
 /* Controls */
-.ctrl-group{margin-bottom:16px}
-.ctrl-group:last-child{margin-bottom:0}
+.ctrl-group{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.ctrl-group:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
 .ctrl-label{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:12px;font-weight:700;color:var(--sub);margin-bottom:8px;
+  font-size:12px;font-weight:700;color:var(--ink);margin-bottom:9px;
 }
-.ctrl-label span.hint{font-weight:500;color:#6c7d99;font-size:11.5px}
+.ctrl-label span.hint{font-weight:500;color:var(--sub);font-size:11.5px}
 .chip-grid{display:flex;flex-wrap:wrap;gap:6px}
-.chip-btn{
-  border:1px solid var(--line);background:var(--surface2);color:var(--ink2);
-  font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:9px;
-  transition:all .14s;display:inline-flex;align-items:center;gap:6px;
+.swatch{
+  width:10px;height:10px;border-radius:50%;
+  border:1px solid rgba(17,18,20,.28);display:inline-block;flex:none;
 }
-.chip-btn:hover{border-color:var(--line-strong);color:#fff;background:var(--surface3)}
-.chip-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip-btn:disabled{opacity:.38;cursor:not-allowed}
-.swatch{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:inline-block}
-.note-box{
-  margin-top:10px;padding:10px 12px;border-radius:10px;
-  background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);
-  font-size:12px;color:var(--ink2);line-height:1.58;
+.pill-btn.on .swatch,.pill-btn:hover .swatch{border-color:rgba(255,255,255,.65)}
+.curator-note{
+  margin-top:12px;padding:11px 13px;border-radius:12px;
+  background:var(--bg);border:1px solid var(--line);
+  font-size:12.5px;color:var(--ink2);line-height:1.6;
 }
 
 /* 16 Baseball Badges Gallery */
-.sub-block{margin-top:28px}
-.sub-title{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-bottom:12px;
+.sub-block{margin-top:42px}
+.sub-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line);
 }
-.sub-title h3{margin:0;font-size:16px;font-weight:800}
-.sub-title span{font-size:12.5px;color:var(--sub)}
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sub-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sub-head span{font-size:12.5px;color:var(--sub)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
 .badge-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:12px 10px 10px;text-align:center;transition:all .16s;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px 10px 12px;text-align:center;cursor:pointer;
+  transition:transform .2s var(--ease),border-color .18s,box-shadow .2s var(--ease);
 }
-.badge-card:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--surface2)}
-.badge-card.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.28)}
+.badge-card:hover{
+  transform:translateY(-3px);border-color:var(--ink);
+  box-shadow:0 12px 24px rgba(17,18,20,.08);
+}
+.badge-card.on{border-color:var(--ink);background:var(--ink);color:#fff}
 .badge-card .img-box{height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
 .badge-card img{max-height:54px;max-width:100%;object-fit:contain}
-.badge-card .nm{font-size:12.5px;font-weight:700;color:var(--ink)}
-.badge-card .en{font-size:10.5px;color:var(--sub);margin-top:1px}
+.badge-card .nm{font-size:12.5px;font-weight:700}
+.badge-card .en{font-size:10.5px;color:var(--sub);margin-top:1px;font-family:'Inter Tight',sans-serif}
+.badge-card.on .en{color:rgba(255,255,255,.65)}
 
-/* Soccer Phone Mockup + Controls */
-.soccer-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:24px;align-items:start}
-.phone{
-  background:#0f141c;border:1px solid #2c3a50;border-radius:26px;
-  padding:14px;box-shadow:0 22px 50px rgba(0,0,0,.45);
+/* ===================== SECTION 2: SOCCER LMT ===================== */
+.soccer-grid{display:grid;grid-template-columns:396px minmax(0,1fr);gap:26px;align-items:start}
+
+/* Sleek Device Frame on Light Gallery */
+.phone-mat{
+  background:var(--surface);border:1px solid var(--line);border-radius:30px;
+  padding:14px;box-shadow:var(--shadow-soft);
 }
-.phone-notch{width:84px;height:5px;border-radius:999px;background:#273347;margin:0 auto 10px}
+.phone{
+  background:#11151d;color:#f3f6fb;border-radius:22px;padding:13px;
+}
+.phone-notch{width:76px;height:4px;border-radius:999px;background:#2a3446;margin:0 auto 10px}
 .phone-top{
   display:flex;align-items:center;justify-content:space-between;
-  padding:4px 4px 10px;border-bottom:1px solid var(--line);
+  padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.10);
 }
-.phone-top b{font-size:13.5px;display:flex;align-items:center;gap:6px}
-.phone-top span.tag{font-size:11px;color:var(--sub);font-weight:600}
+.phone-top b{font-size:13px;display:flex;align-items:center;gap:6px}
+.phone-top span.tag{font-size:11px;color:#8e9db5;font-weight:600}
 .sc-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 4px}
 .sc-tm{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;min-width:0}
 .sc-tm.r{justify-content:flex-end}
 .sc-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:none}
 .sc-mid{text-align:center}
-.sc-mid .num{font-size:21px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sc-mid .num{font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .sc-mid .clk{
   display:inline-block;margin-top:4px;font-size:10.5px;font-weight:700;
-  color:#86efac;background:rgba(34,197,94,.14);padding:1px 7px;border-radius:999px;
+  color:#86efac;background:rgba(34,197,94,.16);padding:1px 7px;border-radius:999px;
 }
 .lmt{
   position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
-  background:#1c5d35;border:1px solid rgba(255,255,255,.08);
+  background:#1c5d35;
 }
 .lmt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lmt img.g{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:2}
 .prog{position:absolute;top:0;left:0;height:3px;width:0;background:#ffd43b;z-index:6}
 .pitch-chip{
   position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:6px;
-  background:rgba(10,14,18,.8);backdrop-filter:blur(4px);color:#fff;
-  font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;
+  background:rgba(10,14,18,.82);backdrop-filter:blur(4px);color:#fff;
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
 }
 .prio-tag{
   position:absolute;right:8px;top:8px;z-index:5;display:none;
   font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;
-  color:#fff;background:rgba(0,0,0,.74);
+  color:#fff;background:rgba(0,0,0,.76);
 }
 .prio-tag.p1{background:#dc2626}
 .prio-tag.hold{background:#d97706}
@@ -311,14 +391,14 @@ section:last-of-type{border-bottom:0}
   position:absolute;left:0;right:0;bottom:0;z-index:4;display:none;
   padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.86));color:#fff;
 }
-.ov .t{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}
-.ov .s{font-size:11.5px;color:#dbe4f0;margin-top:2px}
+.ov .t{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.ov .s{font-size:11px;color:#dbe4f0;margin-top:2px}
 .toast-ban{
   position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:none;
   background:rgba(15,19,24,.94);border:1px solid rgba(255,255,255,.16);
   border-left:4px solid #ffd43b;border-radius:10px;padding:8px 11px;color:#fff;
 }
-.toast-ban b{display:block;font-size:12.5px}
+.toast-ban b{display:block;font-size:12px}
 .toast-ban span{font-size:11px;color:#cbd5e1}
 .dim-cover{
   position:absolute;inset:0;z-index:5;display:none;
@@ -329,191 +409,193 @@ section:last-of-type{border-bottom:0}
   background:rgba(20,26,34,.95);border:1px solid rgba(255,255,255,.16);
   border-radius:12px;padding:13px 16px;max-width:88%;
 }
-.dim-box b{display:block;font-size:14px;margin-bottom:3px}
-.dim-box span{font-size:11.5px;color:#cbd5e1}
+.dim-box b{display:block;font-size:13.5px;margin-bottom:3px}
+.dim-box span{font-size:11px;color:#cbd5e1}
 
 .hold-bar{
   display:none;margin-top:8px;padding:7px 10px;border-radius:9px;
-  background:rgba(217,119,6,.16);border:1px solid rgba(217,119,6,.45);
-  color:#fde68a;font-size:12px;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(217,119,6,.18);border:1px solid rgba(217,119,6,.48);
+  color:#fde68a;font-size:11.5px;align-items:center;justify-content:space-between;gap:8px;
 }
 .hold-bar button{
-  font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;border:0;
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;border:0;
   background:#f59e0b;color:#111;
 }
 .phone-toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tg{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
-  background:var(--surface2);border:1px solid var(--line);border-radius:10px;
-  padding:7px 9px;font-size:11.5px;color:var(--ink);cursor:pointer;
+  background:#1a212e;border:1px solid rgba(255,255,255,.08);border-radius:10px;
+  padding:7px 9px;font-size:11px;color:#f1f5f9;cursor:pointer;
 }
-.tg small{display:block;font-size:10px;color:var(--sub)}
-.pill-sw{width:30px;height:18px;border-radius:999px;background:#334155;position:relative;flex:none;transition:background .15s}
-.pill-sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
-.tg.on .pill-sw{background:var(--emerald)}
+.tg small{display:block;font-size:10px;color:#8e9db5}
+.pill-sw{width:28px;height:16px;border-radius:999px;background:#334155;position:relative;flex:none;transition:background .15s}
+.pill-sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}
+.tg.on .pill-sw{background:#10b981}
 .tg.on .pill-sw::after{transform:translateX(12px)}
 .phone-log{
-  margin-top:10px;background:var(--surface);border:1px solid var(--line);
+  margin-top:10px;background:#161c27;border:1px solid rgba(255,255,255,.08);
   border-radius:10px;max-height:132px;overflow-y:auto;
 }
 .log-row{
-  display:grid;grid-template-columns:50px 1fr;gap:6px;padding:7px 10px;
-  border-bottom:1px solid var(--line);font-size:11.5px;
+  display:grid;grid-template-columns:48px 1fr;gap:6px;padding:7px 10px;
+  border-bottom:1px solid rgba(255,255,255,.07);font-size:11.5px;color:#e2e8f0;
 }
 .log-row:last-child{border-bottom:0}
-.log-row .m{color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+.log-row .m{color:#8e9db5;font-weight:600;font-variant-numeric:tabular-nums}
 .log-row .b{font-size:10px;padding:1px 5px;border-radius:4px;background:#263244;color:#93c5fd;margin-right:4px}
-.log-row.strike span:last-child{text-decoration:line-through;color:var(--sub)}
-.empty-log{padding:14px;text-align:center;color:var(--sub);font-size:11.5px}
+.log-row.strike span:last-child{text-decoration:line-through;color:#8e9db5}
+.empty-log{padding:14px;text-align:center;color:#8e9db5;font-size:11.5px}
 
-/* Soccer Controls */
-.sc-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.sc-ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+/* Soccer Event Trigger Cards */
+.sc-ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;margin-top:12px}
 .evb{
-  text-align:left;border:1px solid var(--line);background:var(--surface2);color:var(--ink);
-  padding:10px 11px;border-radius:10px;transition:all .14s;
+  text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  padding:10px 12px;border-radius:12px;
+  transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
 }
-.evb:hover{border-color:var(--line-strong);background:var(--surface3)}
-.evb.active{border-color:var(--accent);background:rgba(59,130,246,.16)}
-.evb.p1{border-left:3px solid var(--red)}
-.evb.hold{border-left:3px solid var(--amber)}
+.evb:hover,.evb.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.evb.p1{border-left:3px solid #dc2626}
+.evb.hold{border-left:3px solid #d97706}
 .evb .enm{font-size:13px;font-weight:700;display:block}
 .evb .emeta{font-size:11px;color:var(--sub);display:block;margin-top:2px}
-.sys-row{
-  margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
-}
-.auto-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
-}
+.evb:hover .emeta,.evb.active .emeta{color:rgba(255,255,255,.68)}
 
 /* 27 Soccer Gallery */
-.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
 .gal-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  transition:border-color .15s,transform .15s;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  cursor:pointer;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .18s;
 }
-.gal-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.gal-thumb{position:relative;aspect-ratio:16/10;background:#0a111a;overflow:hidden}
+.gal-card:hover{
+  transform:translateY(-4px);border-color:var(--ink);
+  box-shadow:0 16px 34px rgba(17,18,20,.10);
+}
+.gal-thumb{position:relative;aspect-ratio:16/10;background:#0e131b;overflow:hidden}
 .gal-thumb img{width:100%;height:100%;object-fit:cover}
 .gal-play-tag{
-  position:absolute;right:8px;top:8px;font-size:10px;font-weight:700;
-  background:rgba(11,15,23,.78);color:#e2e8f0;padding:3px 7px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.14);
+  position:absolute;right:9px;top:9px;font-size:10px;font-weight:700;letter-spacing:.03em;
+  background:rgba(255,255,255,.92);color:var(--ink);padding:3px 8px;border-radius:9999px;
 }
-.gal-card.playing .gal-play-tag{background:var(--accent);color:#fff;border-color:var(--accent)}
-.gal-body{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.gal-body b{font-size:13px;font-weight:700}
-.gal-body span{font-size:11px;color:var(--sub)}
+.gal-card.playing .gal-play-tag{background:var(--ink);color:#fff}
+.gal-body{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gal-body b{font-size:13.5px;font-weight:700}
+.gal-body span{font-size:11.5px;color:var(--sub)}
 
-/* Lottie 6 Cards + Chat Mockup Overlay */
-.lottie-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lottie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* ===================== SECTION 3: CHAT LOTTIE 6 ===================== */
+.lottie-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.lottie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .lottie-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-card);
 }
 .lottie-stage{
   position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 45%,#1c273c 0%,#0f1623 100%);
-  padding:12px;transition:background .2s;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,#1c2330 0%,#101319 100%);
+  padding:14px;transition:background .25s var(--ease);overflow:hidden;
 }
 .lottie-grid.light-bg .lottie-stage{
-  background:radial-gradient(circle at 50% 45%,#ffffff 0%,#e7edf6 100%);
+  background:radial-gradient(circle at 50% 45%,#ffffff 0%,#eceef2 100%);
 }
 .chat-bg-mock{
-  position:absolute;inset:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+  position:absolute;inset:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
   pointer-events:none;opacity:.34;transition:opacity .2s;
 }
 .lottie-grid.hide-chat .chat-bg-mock{opacity:0}
 .chat-bub{
-  align-self:flex-start;font-size:11px;padding:5px 9px;border-radius:10px;
-  background:rgba(255,255,255,.12);color:#e2e8f0;max-width:85%;
+  align-self:flex-start;font-size:11px;padding:5px 10px;border-radius:10px;
+  background:rgba(255,255,255,.14);color:#e2e8f0;max-width:85%;
 }
-.lottie-grid.light-bg .chat-bub{background:rgba(15,23,42,.08);color:#1e293b}
-.lottie-box{position:relative;z-index:2;width:190px;height:190px;max-width:100%;max-height:100%}
+.lottie-grid.light-bg .chat-bub{background:rgba(17,18,20,.07);color:#1f2937}
+.lottie-box{position:relative;z-index:2;width:196px;height:196px;max-width:100%;max-height:100%}
 .lottie-meta{
-  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border-top:1px solid var(--line);
+  padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--line);background:var(--surface);
 }
 .lottie-meta b{display:block;font-size:14px;font-weight:700}
 .lottie-meta small{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
-.replay-btn{
-  border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink2);
-  font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;flex:none;
-}
-.replay-btn:hover{background:var(--surface3);color:#fff}
 
-/* Process Cards + Spec Table */
-.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.proc-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.proc-step{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:28px;height:28px;border-radius:8px;background:var(--accent-soft);
-  color:#93c5fd;font-size:13px;font-weight:800;margin-bottom:12px;
+/* ===================== SECTION 4: PROCESS & HANDOFF ===================== */
+.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proc-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;
 }
-.proc-card h3{margin:0 0 8px;font-size:16px;font-weight:800}
-.proc-card p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.proc-num{
+  font-family:'Inter Tight',sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;
+  color:var(--sub);margin-bottom:14px;display:block;
+}
+.proc-card h3{margin:0 0 10px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.proc-card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.75}
 
 .spec-wrap{
-  margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
 }
 .spec-table{width:100%;border-collapse:collapse;font-size:13.5px}
 .spec-table th,.spec-table td{
-  padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);
+  padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);
 }
 .spec-table th{
-  font-size:12px;font-weight:700;color:var(--sub);background:var(--surface2);
+  font-size:12px;font-weight:700;color:var(--sub);background:var(--bg);
 }
 .spec-table tr:last-child td{border-bottom:0}
-.spec-table td b{color:#fff}
+.spec-table td b{color:var(--ink)}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--line);padding:44px 0 64px;
+}
+.foot-in{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:13px;color:var(--sub);
+}
+.foot-in b{color:var(--ink)}
 
 /* Lightbox Modal */
 .modal{
-  position:fixed;inset:0;z-index:100;background:rgba(6,10,16,.85);backdrop-filter:blur(6px);
+  position:fixed;inset:0;z-index:110;background:rgba(17,18,20,.78);backdrop-filter:blur(10px);
   display:none;align-items:center;justify-content:center;padding:20px;
 }
 .modal.open{display:flex}
 .modal-box{
-  width:100%;max-width:740px;background:var(--surface);border:1px solid var(--line-strong);
-  border-radius:18px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.6);
+  width:100%;max-width:780px;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.35);
 }
 .modal-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 20px;
   border-bottom:1px solid var(--line);
 }
 .modal-top b{font-size:15px}
 .modal-nav{display:flex;align-items:center;gap:6px}
-.modal-close{
-  border:1px solid var(--line-strong);background:var(--surface2);color:#fff;
-  width:32px;height:32px;border-radius:8px;font-size:15px;
+.icon-btn{
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  width:32px;height:32px;border-radius:9999px;font-size:15px;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .15s,color .15s;
 }
-.modal-close:hover{background:var(--surface3)}
-.modal-media{background:#090e16;aspect-ratio:16/10;position:relative}
+.icon-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.modal-media{background:#0e1218;aspect-ratio:16/10;position:relative}
 .modal-media img{width:100%;height:100%;object-fit:contain}
 .modal-foot{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:12px 18px;font-size:12.5px;color:var(--sub);
+  padding:14px 20px;font-size:12.5px;color:var(--sub);
 }
 
-footer{padding:36px 0 50px;text-align:center;color:var(--sub);font-size:12.5px}
-
-@media (max-width:980px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .demo-grid,.soccer-grid{grid-template-columns:1fr}
-  .phone{max-width:410px;margin:0 auto;width:100%}
+@media (max-width:1000px){
+  .hero-grid,.ch-head,.demo-grid,.soccer-grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(3),.metric:nth-child(4){border-top:1px solid var(--line)}
+  .metric:nth-child(3){padding-left:0}
+  .phone-mat{max-width:420px;margin:0 auto;width:100%}
   .lottie-grid,.proc-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
-  .wrap{padding:0 14px}
-  section{padding:40px 0}
-  .hero{padding:34px 0 32px}
-  .stats{grid-template-columns:1fr 1fr;gap:8px}
-  .stat{padding:12px 14px}
-  .stat .v{font-size:17px}
+  .wrap{padding:0 16px}
+  .hero{padding:92px 0 56px}
+  .chapter{padding:64px 0}
+  .dock-brand{display:none}
   .mask-grid{grid-template-columns:repeat(2,1fr)}
   .lottie-grid,.proc-grid{grid-template-columns:1fr}
-  .gal-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .gal-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .badge-grid{grid-template-columns:repeat(2,1fr)}
   .spec-table th:nth-child(4),.spec-table td:nth-child(4){display:none}
 }
@@ -521,82 +603,121 @@ footer{padding:36px 0 50px;text-align:center;color:var(--sub);font-size:12.5px}
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-in">
-    <a href="#top" class="brand"><span class="brand-dot"></span>예주 · LMT 포트폴리오</a>
-    <div class="nav-links" id="navLinks">
-      <a href="#baseball" class="active">야구 LMT</a>
-      <a href="#soccer">축구 LMT</a>
-      <a href="#chat-lottie">채팅 로띠 6종</a>
-      <a href="#process">제작 프로세스</a>
-    </div>
-  </div>
-</nav>
+<div class="scroll-thread" id="scrollThread"></div>
 
-<div class="hero-bg">
+<!-- Floating Glass Pill Navigation -->
+<div class="dock-wrap">
+  <nav class="dock" aria-label="섹션 이동">
+    <a href="#top" class="dock-brand"><span class="dock-dot"></span>YEJU · LMT</a>
+    <a href="#top" class="nav-pill active">개요</a>
+    <a href="#baseball" class="nav-pill">01 야구</a>
+    <a href="#soccer" class="nav-pill">02 축구</a>
+    <a href="#chat-lottie" class="nav-pill">03 채팅 로띠</a>
+    <a href="#process" class="nav-pill">04 제작 기준</a>
+  </nav>
+</div>
+
 <main id="top" class="wrap">
-  <!-- HERO -->
+  <!-- HERO EXHIBITION ENTRANCE -->
   <section class="hero">
-    <div class="hero-top">
-      <span class="eyebrow">SPORTS LIVE MATCH TRACKER · INTERACTIVE SHOWCASE</span>
-      <span class="role-pill">UI/UX · Motion Directing</span>
-      <span class="role-pill">AI Pipeline &amp; Dev Handoff</span>
-    </div>
-    <h1>야구 · 축구 LMT<br>실시간 모션 &amp; 그래픽 시스템</h1>
-    <p class="lead">
-      실시간 스포츠 문자중계(Live Match Tracker) 화면의 구장 일러스트, 타자·투수 모션, 종목별 이벤트 애니메이션을
-      AI 생성 파이프라인과 공식 경기 규칙 검수로 구축하고, 개발팀이 코드로 바로 합성·구동할 수 있는 규격으로 설계한 인터랙티브 미리보기입니다.
-    </p>
-    <div class="hero-cta">
-      <a href="#baseball" class="btn-primary">⚾ 야구 LMT 무대 체험</a>
-      <a href="#soccer" class="btn-ghost">⚽ 축구 27종 이벤트 체험</a>
-      <a href="#chat-lottie" class="btn-ghost">✨ 채팅 60fps 로띠 보기</a>
+    <div class="hero-meta">
+      <span class="en">EXHIBITION ARCHIVE · LIVE MATCH TRACKER</span>
+      <span class="en">BASEBALL &amp; SOCCER MOTION SYSTEM · UI/UX &amp; DEV HANDOFF</span>
     </div>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="k">야구 구장 · 시간대</div>
-        <div class="v">9개 구장 · 25종</div>
-        <div class="d">낮 · 일몰 · 밤 + 고척돔</div>
+    <div class="hero-grid">
+      <h1>경기장의 빛과<br>모션을 설계하다.</h1>
+      <div class="hero-side">
+        <p>
+          실시간 스포츠 문자중계(LMT)를 위한 야구·축구 그래픽과 이벤트 모션 아카이브입니다.
+          공식 경기 규칙 검수와 개발 합성 규격까지 직접 설계한 결과물을 아래에서 바로 조작해 볼 수 있습니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#baseball" class="pill-btn solid">01 야구 LMT 체험</a>
+          <a href="#soccer" class="pill-btn">02 축구 27종 체험</a>
+          <a href="#chat-lottie" class="pill-btn">03 60fps 로띠</a>
+        </div>
       </div>
-      <div class="stat">
-        <div class="k">야구 모션 · 팀 컬러 마스크</div>
-        <div class="v">5종 · 516장 분리</div>
-        <div class="d">720×450 고정 좌표 자동 합성</div>
+    </div>
+
+    <!-- Tactile 3D-Tilt Hero Exhibition Frame -->
+    <div class="hero-stage-shell reveal in">
+      <div class="hero-frame" id="heroTilt">
+        <div class="hero-canvas">
+          <div class="hero-slide active" data-hslide="0">
+            <img src="assets/baseball/stadiums/jamsil_night.webp" alt="잠실 야구장 밤 배경">
+            <img class="contain" src="assets/baseball/motions/pitcher_rhb_white.webp" alt="마운드 투수 모션">
+            <img class="contain" src="assets/baseball/motions/idle_navy.webp" alt="타자 대기 네이비 마스크 합성">
+          </div>
+          <div class="hero-slide" data-hslide="1">
+            <img src="assets/baseball/stadiums/jamsil_sunset.webp" alt="잠실 야구장 일몰 배경">
+            <img class="contain" src="assets/baseball/motions/single_red.webp" alt="우타 타격 만화 임팩트 모션">
+          </div>
+          <div class="hero-slide" data-hslide="2">
+            <img src="assets/soccer/events/soccer_goal.webp" alt="축구 LMT 골 이벤트 모션">
+          </div>
+        </div>
+        <div class="hero-caption-bar">
+          <div class="hero-cap-txt" id="heroCap"><b>01 · 야구 LMT</b> 잠실 밤 구장 위 투명 투수·타자 모션 및 상의 마스크 실시간 합성</div>
+          <div class="hero-switcher" id="heroSwitcher">
+            <button class="pill-btn on" data-hs="0" type="button">01 야구 무대</button>
+            <button class="pill-btn" data-hs="1" type="button">02 타격 임팩트</button>
+            <button class="pill-btn" data-hs="2" type="button">03 축구 골</button>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="k">축구 이벤트 모션</div>
-        <div class="v">27장면 · 3.00초</div>
-        <div class="d">기본 경기장 ↔ 우선순위 전환</div>
+    </div>
+
+    <!-- Minimal Exhibition Metrics -->
+    <div class="metrics reveal">
+      <div class="metric">
+        <div class="num">25</div>
+        <div class="lbl">야구 구장 · 시간대</div>
+        <div class="sub">KBO 9개 구장 낮·일몰·밤 + 고척돔</div>
       </div>
-      <div class="stat">
-        <div class="k">매치채팅 2D 로띠</div>
-        <div class="v">6종 · 60fps</div>
-        <div class="d">99~199KB 초경량 JSON</div>
+      <div class="metric">
+        <div class="num">516</div>
+        <div class="lbl">상의 컬러 마스크</div>
+        <div class="sub">720×450 고정 좌표 자동 합성</div>
+      </div>
+      <div class="metric">
+        <div class="num">27</div>
+        <div class="lbl">축구 이벤트 모션</div>
+        <div class="sub">IFAB 규칙 검수 · 3.00초 통일</div>
+      </div>
+      <div class="metric">
+        <div class="num">60fps</div>
+        <div class="lbl">매치채팅 로띠 6종</div>
+        <div class="sub">99~199KB 경량 4컷 JSON</div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 1: BASEBALL LMT -->
-  <section id="baseball">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">01 · BASEBALL LMT</div>
-        <h2>야구 LMT — 구장 · 타자/투수 모션 · 유니폼 마스크 · 결과 배지</h2>
-        <p>KBO 9개 구장 배경 위에 투명 타자·투수 모션과 상의 마스크 팀 컬러, 16종 결과 배지를 실시간으로 조합해 볼 수 있습니다.</p>
+  <!-- CHAPTER 01: BASEBALL LMT -->
+  <section id="baseball" class="chapter">
+    <div class="reveal">
+      <div class="ch-top">
+        <span class="ch-tag">CHAPTER 01 — BASEBALL LIVE MATCH TRACKER</span>
+        <div class="seg-tabs" role="tablist">
+          <button class="seg-tab on" data-bbmode="stage" type="button">타석·투구 무대</button>
+          <button class="seg-tab" data-bbmode="run" type="button">주루 보기 (Run View)</button>
+        </div>
       </div>
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab on" data-bbmode="stage" type="button">타석·투구 무대</button>
-        <button class="mode-tab" data-bbmode="run" type="button">주루 보기 (Run View)</button>
+      <div class="ch-head">
+        <h2>9개 구장의 빛과<br>구단 컬러를 코드로 입히다</h2>
+        <p>
+          낮·일몰·밤으로 변하는 KBO 9개 구장 배경 위에, 고정 좌표로 정렬된 투명 타자·투수 모션과
+          상의 마스크(base·accent), 16종 결과 배지를 실시간으로 조합해 볼 수 있습니다.
+        </p>
       </div>
     </div>
 
-    <div class="demo-grid">
-      <!-- Baseball Live Stage -->
-      <div class="panel">
-        <div class="bb-header">
-          <div class="bb-match">
-            <span class="live-dot">LIVE</span>
+    <div class="demo-grid reveal">
+      <!-- Baseball Gallery Stage -->
+      <div class="mat">
+        <div class="stage-top">
+          <div class="stage-title">
+            <span class="live-badge">LIVE</span>
             <span id="bbTitle">잠실야구장 · 밤</span>
           </div>
           <div class="bb-hud" id="bbHud">
@@ -613,7 +734,8 @@ footer{padding:36px 0 50px;text-align:center;color:var(--sub);font-size:12.5px}
         </div>
 
         <div class="bb-stage" id="bbStage">
-          <img class="layer" id="bbBg" src="assets/baseball/stadiums/jamsil_night.webp" alt="야구장 배경">
+          <img class="layer" id="bbBgPrev" src="assets/baseball/stadiums/jamsil_night.webp" alt="">
+          <img class="layer layer-bg-fade show" id="bbBg" src="assets/baseball/stadiums/jamsil_night.webp" alt="야구장 배경">
           <img class="layer layer-pitcher" id="bbPitcherBg" src="assets/baseball/motions/pitcher_rhb_white.webp" alt="마운드 투수 모션">
           <img class="layer layer-player" id="bbPlayer" src="assets/baseball/motions/idle_navy.webp" alt="타자 모션">
           <img class="layer layer-run" id="bbRunImg" src="assets/baseball/run/preview_rhb.webp" alt="주루 보기">
@@ -623,260 +745,280 @@ footer{padding:36px 0 50px;text-align:center;color:var(--sub);font-size:12.5px}
           <div class="bb-caption" id="bbCaption">우타 대기 · 네이비 원정 마스크 합성</div>
         </div>
 
-        <div class="bb-stage-foot">
-          <span id="bbFootLeft">구장·시간대·모션·팀 컬러를 바꿔 실시간 합성을 확인해 보세요.</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-primary" id="bbDemoBtn" type="button">▶ 경기 장면 자동 시연</button>
-            <button class="btn-ghost on" id="bbDualBtn" type="button">마운드 투수: 켜짐</button>
-            <button class="btn-ghost" id="bbReplayBtn" type="button">다시 재생</button>
+        <div class="stage-foot">
+          <span id="bbFootLeft">구장·시간대·모션·팀 컬러를 눌러 실시간 합성을 확인하세요.</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="pill-btn solid" id="bbDemoBtn" type="button">▶ 경기 장면 시연</button>
+            <button class="pill-btn" id="bbLightBtn" type="button">낮→일몰→밤 전환</button>
+            <button class="pill-btn on" id="bbDualBtn" type="button">마운드 투수</button>
+            <button class="pill-btn" id="bbReplayBtn" type="button">다시 재생</button>
           </div>
         </div>
 
         <!-- Uniform Mask 4-Step Visual Breakdown -->
         <div class="mask-strip">
           <div class="mask-head">
-            <b>개발 합성 구조 · 상의 마스크 분리 (516장)</b>
-            <span>구단별 재작업 없이 코드로 팀 컬러 곱셈 합성</span>
+            <b>상의 마스크 분리 구조 (516장)</b>
+            <span>구단별 재작업 없이 코드에서 팀 RGB를 곱셈 합성</span>
           </div>
           <div class="mask-grid">
             <div class="mask-step">
               <img src="assets/baseball/mask_demo/01_orig.webp" alt="원본 화이트 프레임" loading="lazy">
-              <div class="ml"><b>① 원본 프레임</b><span>화이트 기준 720×450</span></div>
+              <div class="ml"><b>01 원본 프레임</b><span>화이트 기준 720×450</span></div>
             </div>
             <div class="mask-step">
               <img src="assets/baseball/mask_demo/02_base.webp" alt="base 명암 마스크" loading="lazy">
-              <div class="ml"><b>② base 마스크</b><span>상의 원단 명암 추출</span></div>
+              <div class="ml"><b>02 base 마스크</b><span>상의 원단 명암 추출</span></div>
             </div>
             <div class="mask-step">
               <img src="assets/baseball/mask_demo/03_accent.webp" alt="accent 배색 마스크" loading="lazy">
-              <div class="ml"><b>③ accent 마스크</b><span>소매·깃 배색 라인</span></div>
+              <div class="ml"><b>03 accent 마스크</b><span>소매·깃 배색 라인</span></div>
             </div>
             <div class="mask-step">
               <img src="assets/baseball/mask_demo/04_result.webp" alt="코드 팀 컬러 합성 결과" loading="lazy">
-              <div class="ml"><b>④ 코드 합성 결과</b><span>팀 RGB 곱셈 자동 적용</span></div>
+              <div class="ml"><b>04 합성 결과</b><span>팀 컬러 자동 적용</span></div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Baseball Controls -->
-      <div class="panel" id="bbCtrlStage">
+      <div class="mat-flat" id="bbCtrlStage">
         <div class="ctrl-group">
-          <div class="ctrl-label"><span>① KBO 구장 (9개)</span><span class="hint">16:10 고정 구도</span></div>
+          <div class="ctrl-label"><span>01 · KBO 구장 (9개)</span><span class="hint">16:10 고정 구도</span></div>
           <div class="chip-grid" id="bbStadiumBtns"></div>
         </div>
 
         <div class="ctrl-group">
-          <div class="ctrl-label"><span>② 시간대</span><span class="hint">고척은 돔 단일</span></div>
+          <div class="ctrl-label"><span>02 · 시간대 조명</span><span class="hint">고척은 돔 단일</span></div>
           <div class="chip-grid" id="bbTimeBtns"></div>
         </div>
 
         <div class="ctrl-group">
-          <div class="ctrl-label"><span>③ 타자 · 투수 모션</span><span class="hint">투명 레이어 실시간 합성</span></div>
+          <div class="ctrl-label"><span>03 · 타자 · 투수 모션</span><span class="hint">투명 레이어 합성</span></div>
           <div class="chip-grid" id="bbMotionBtns"></div>
         </div>
 
         <div class="ctrl-group">
-          <div class="ctrl-label"><span>④ 유니폼 팀 컬러 (상의 마스크 합성)</span><span class="hint">base · accent</span></div>
+          <div class="ctrl-label"><span>04 · 팀 컬러 (마스크 합성)</span><span class="hint">base · accent</span></div>
           <div class="chip-grid" id="bbColorBtns"></div>
-          <div class="note-box">
-            10개 구단 × 홈/원정 조합을 개별 제작하지 않고, <b>원본 + 상의 명암 마스크(base·accent)</b>를 분리해
-            앱에서 팀 색상을 곱해 자동 합성하는 구조로 전달했습니다. (타격 13번 만화 임팩트 컷은 마스크 제외)
+          <div class="curator-note">
+            10개 구단 × 홈/원정을 모두 따로 그리지 않고, <b>원본 + 명암 마스크</b>를 분리해
+            앱이 구단 색상을 곱해 입히도록 설계했습니다. (타격 13번 만화 임팩트 컷은 마스크 제외)
           </div>
         </div>
 
         <div class="ctrl-group">
-          <div class="ctrl-label"><span>⑤ 결과 배지 연출 테스트</span><span class="hint">무대 위 즉시 팝업</span></div>
+          <div class="ctrl-label"><span>05 · 결과 배지 무대 연출</span><span class="hint">클릭 시 즉시 팝업</span></div>
           <div class="chip-grid" id="bbQuickBadges"></div>
         </div>
       </div>
 
       <!-- Baseball Run View Controls -->
-      <div class="panel" id="bbCtrlRun" style="display:none">
+      <div class="mat-flat" id="bbCtrlRun" style="display:none">
         <div class="ctrl-group">
-          <div class="ctrl-label"><span>주루 보기 화면 선택</span><span class="hint">수비수 배치 · 시간대 배경</span></div>
+          <div class="ctrl-label"><span>주루 보기 화면 선택</span><span class="hint">수비수 배치 · 4시간대</span></div>
           <div class="chip-grid" id="bbRunBtns"></div>
         </div>
-        <div class="note-box">
+        <div class="curator-note">
           주루 상황과 수비수 위치·선수 이름표를 한눈에 보여 주는 탑뷰 계열 보조 무대입니다.
-          타석 화면과 동일한 시간대(낮 · 일몰 · 밤 · 고척돔) 톤을 유지하고, 좌/우타자 배치를 구분해 전달했습니다.
+          타석 화면과 동일한 시간대(낮 · 일몰 · 밤 · 고척돔) 톤을 유지하고 좌·우타자 배치를 구분했습니다.
         </div>
       </div>
     </div>
 
     <!-- 16 Result Badges -->
-    <div class="sub-block">
-      <div class="sub-title">
+    <div class="sub-block reveal">
+      <div class="sub-head">
         <h3>야구 결과 배지 16종</h3>
-        <span>카드를 누르면 위 야구 무대에 바로 연출됩니다 · SVG &amp; 4배수 PNG 납품</span>
+        <span>카드를 클릭하면 위 무대에 바로 연출됩니다 · SVG &amp; 4배수 PNG 납품</span>
       </div>
       <div class="badge-grid" id="bbBadgeGrid"></div>
     </div>
   </section>
 
-  <!-- SECTION 2: SOCCER LMT -->
-  <section id="soccer">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">02 · SOCCER LMT</div>
-        <h2>축구 LMT — 기본 경기장 ↔ 27종 실시간 이벤트 모션</h2>
-        <p>평소에는 공 좌표·공격 구역을 실시간으로 그리는 기본 경기장이 동작하고, 이벤트 발생 시 3.00초 모션이 우선순위(P1/P2/지속)에 따라 전환됩니다.</p>
+  <!-- CHAPTER 02: SOCCER LMT -->
+  <section id="soccer" class="chapter">
+    <div class="reveal">
+      <div class="ch-top">
+        <span class="ch-tag">CHAPTER 02 — SOCCER LIVE MATCH TRACKER</span>
+      </div>
+      <div class="ch-head">
+        <h2>기본 경기장에서<br>27개 이벤트로 전환되다</h2>
+        <p>
+          평소에는 공 좌표와 공격 구역을 실시간으로 그리는 기본 경기장이 동작하고,
+          이벤트가 발생하면 3.00초 모션이 우선순위(P1·P2·지속) 규칙에 따라 전환됩니다.
+        </p>
       </div>
     </div>
 
-    <div class="soccer-grid">
-      <!-- Phone Frame -->
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-top">
-          <b>⚽ 축구 LMT <span class="live-dot" style="font-size:10px;padding:1px 6px">LIVE</span></b>
-          <span class="tag">360px 모바일 비율</span>
-        </div>
-
-        <div class="sc-score">
-          <div class="sc-tm"><span class="sc-dot" id="dotH"></span><span id="nameH">리버풀</span></div>
-          <div class="sc-mid">
-            <div class="num" id="scoreNum">0 : 0</div>
-            <span class="clk" id="clockTxt">전반 12'</span>
+    <div class="soccer-grid reveal">
+      <!-- Sleek Mobile Mockup inside Light Mat -->
+      <div class="phone-mat">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-top">
+            <b>⚽ 축구 LMT <span class="live-badge" style="background:#dc2626;font-size:9.5px">LIVE</span></b>
+            <span class="tag">360px 모바일 비율</span>
           </div>
-          <div class="sc-tm r"><span id="nameA">맨시티</span><span class="sc-dot" id="dotA"></span></div>
-        </div>
 
-        <div class="lmt" id="lmt">
-          <div class="prog" id="prog"></div>
-          <svg viewBox="0 0 1120 700" id="courtSvg"></svg>
-          <div class="pitch-chip" id="pitchChip"></div>
-          <div class="prio-tag" id="prioTag"></div>
-          <img class="g" id="scMotionImg" alt="">
-          <div class="ov" id="ov"></div>
-          <div class="toast-ban" id="toastBan"></div>
-          <div class="dim-cover" id="dimCover"><div class="dim-box" id="dimBox"></div></div>
-        </div>
-
-        <div class="hold-bar" id="holdBar">
-          <span id="holdTxt">지속 이벤트 유지 중</span>
-          <button id="holdEndBtn" type="button">종료 신호 보내기</button>
-        </div>
-
-        <div class="phone-toggles">
-          <div class="tg on" id="tgCoord">
-            <div><b>공 좌표 이동</b><small id="tgCoordSub">이동 경로 + 점선</small></div>
-            <div class="pill-sw"></div>
+          <div class="sc-score">
+            <div class="sc-tm"><span class="sc-dot" id="dotH"></span><span id="nameH">리버풀</span></div>
+            <div class="sc-mid">
+              <div class="num" id="scoreNum">0 : 0</div>
+              <span class="clk" id="clockTxt">전반 12'</span>
+            </div>
+            <div class="sc-tm r"><span id="nameA">맨시티</span><span class="sc-dot" id="dotA"></span></div>
           </div>
-          <div class="tg on" id="tgColor">
-            <div><b>실제 팀 컬러</b><small id="tgColorSub">구역·UI 자동 반영</small></div>
-            <div class="pill-sw"></div>
-          </div>
-        </div>
 
-        <div class="phone-log" id="scLog">
-          <div class="empty-log">오른쪽 이벤트를 누르면 재생과 동시에 기록이 쌓입니다</div>
+          <div class="lmt" id="lmt">
+            <div class="prog" id="prog"></div>
+            <svg viewBox="0 0 1120 700" id="courtSvg"></svg>
+            <div class="pitch-chip" id="pitchChip"></div>
+            <div class="prio-tag" id="prioTag"></div>
+            <img class="g" id="scMotionImg" alt="">
+            <div class="ov" id="ov"></div>
+            <div class="toast-ban" id="toastBan"></div>
+            <div class="dim-cover" id="dimCover"><div class="dim-box" id="dimBox"></div></div>
+          </div>
+
+          <div class="hold-bar" id="holdBar">
+            <span id="holdTxt">지속 이벤트 유지 중</span>
+            <button id="holdEndBtn" type="button">종료 신호</button>
+          </div>
+
+          <div class="phone-toggles">
+            <div class="tg on" id="tgCoord">
+              <div><b>공 좌표 이동</b><small id="tgCoordSub">경로 + 점선</small></div>
+              <div class="pill-sw"></div>
+            </div>
+            <div class="tg on" id="tgColor">
+              <div><b>실제 팀 컬러</b><small id="tgColorSub">구역 자동 반영</small></div>
+              <div class="pill-sw"></div>
+            </div>
+          </div>
+
+          <div class="phone-log" id="scLog">
+            <div class="empty-log">오른쪽 이벤트를 누르면 재생과 동시에 기록됩니다</div>
+          </div>
         </div>
       </div>
 
       <!-- Soccer Controls -->
-      <div class="panel">
-        <div class="ctrl-label">
-          <span>카테고리별 27종 이벤트 테스트</span>
-          <span class="hint">빨강선 = P1 즉시 덮어쓰기 · 노랑선 = 종료 신호까지 지속</span>
-        </div>
-        <div class="sc-cats" id="scCatBtns"></div>
-        <div class="sc-ev-grid" id="scEvGrid"></div>
-
-        <!-- Edge Case & System State Controls -->
-        <div class="sys-row">
+      <div class="mat-flat">
+        <div class="ctrl-group">
           <div class="ctrl-label">
-            <span>실전 상태 덮개 · 예외 UX 시나리오</span>
-            <span class="hint">개발팀 협의용 상태 분기</span>
+            <span>카테고리별 27종 이벤트 테스트</span>
+            <span class="hint">빨강선 = P1 우선 · 노랑선 = 종료 신호까지 지속</span>
+          </div>
+          <div class="chip-grid" id="scCatBtns"></div>
+          <div class="sc-ev-grid" id="scEvGrid"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>상태 덮개 · 예외 UX 시나리오</span>
+            <span class="hint">실제 앱 분기 설계</span>
           </div>
           <div class="chip-grid" id="scSysBtns">
-            <button class="chip-btn" data-sys="pre" type="button">경기 전 덮개</button>
-            <button class="chip-btn" data-sys="net" type="button">연결 끊김 · 재동기화</button>
-            <button class="chip-btn" data-sys="fix" type="button">득점 정정 (취소선)</button>
-            <button class="chip-btn" data-sys="add" type="button">추가시간 +4분 배너</button>
+            <button class="pill-btn" data-sys="pre" type="button">경기 전 덮개</button>
+            <button class="pill-btn" data-sys="net" type="button">연결 끊김 · 재동기화</button>
+            <button class="pill-btn" data-sys="fix" type="button">득점 정정 (취소선)</button>
+            <button class="pill-btn" data-sys="add" type="button">추가시간 +4분 배너</button>
           </div>
         </div>
 
-        <div class="auto-bar">
-          <div style="font-size:12.5px;color:var(--sub)" id="scStatusTxt">
-            기본 경기장 자동 순환 중 (볼 안전 → 점유 → 공격 → 위험한 공격)
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-primary" id="scAutoBtn" type="button">▶ 대표 하이라이트 자동 재생</button>
-            <button class="btn-ghost" id="scResetBtn" type="button">기본 경기장으로 복귀</button>
+        <div class="stage-foot" style="margin-top:0">
+          <span id="scStatusTxt">기본 경기장 자동 순환 중</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="pill-btn solid" id="scAutoBtn" type="button">▶ 하이라이트 자동 재생</button>
+            <button class="pill-btn" id="scResetBtn" type="button">기본 경기장 복귀</button>
           </div>
         </div>
 
-        <div class="note-box" style="margin-top:14px">
-          <b>우선순위 규칙 체험:</b> <b>골! · 레드카드(P1)</b>가 재생 중일 때 <b>스로인·파울(P2)</b>을 누르면
-          핵심 장면이 끊기지 않고 로그에만 기록됩니다. VAR·골 확인 중·경기 중단은 종료 신호가 올 때까지 유지(Hold)됩니다.
+        <div class="curator-note">
+          <b>우선순위 보호:</b> <b>골! · 레드카드(P1)</b>가 재생되는 중에 <b>스로인·파울(P2)</b>을 누르면
+          핵심 장면이 끊기지 않고 아래 로그에만 기록됩니다. VAR·골 확인 중·경기 중단은 종료 신호까지 유지됩니다.
         </div>
       </div>
     </div>
 
     <!-- Full 27 Soccer Gallery -->
-    <div class="sub-block">
-      <div class="sub-title">
-        <h3>축구 이벤트 모션 27장면 전체 보기</h3>
-        <span>PC는 마우스 호버로 바로 재생 · 클릭하면 크게 보기 (←/→ 키로 연속 감상)</span>
+    <div class="sub-block reveal">
+      <div class="sub-head">
+        <h3>축구 이벤트 27장면 아카이브</h3>
+        <span>마우스를 올리면 3.00초 모션이 재생됩니다 · 클릭 시 크게 보기 (←/→ 연속 감상)</span>
       </div>
-      <div class="sc-cats" id="galFilterBtns"></div>
+      <div class="chip-grid" id="galFilterBtns"></div>
       <div class="gal-grid" id="scGalGrid"></div>
     </div>
   </section>
 
-  <!-- SECTION 3: SOCCER CHAT LOTTIE 6 -->
-  <section id="chat-lottie">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">03 · MATCH CHAT LOTTIE</div>
-        <h2>축구 매치채팅 이벤트 모션 6종 (60fps Lottie)</h2>
-        <p>경기 중 핵심 이벤트가 터졌을 때 채팅방 위에 짧고 경쾌하게 띄우는 2D 4컷 모션입니다. 99~199KB 경량 JSON으로 앱 성능 부담을 최소화했습니다.</p>
+  <!-- CHAPTER 03: SOCCER CHAT LOTTIE 6 -->
+  <section id="chat-lottie" class="chapter">
+    <div class="reveal">
+      <div class="ch-top">
+        <span class="ch-tag">CHAPTER 03 — MATCH CHAT 60FPS LOTTIE</span>
       </div>
+      <div class="ch-head">
+        <h2>채팅 위에서 60fps로<br>가볍게 터지는 4컷 모션</h2>
+        <p>
+          핵심 경기 이벤트가 발생했을 때 매치채팅 상단에 띄우는 2D 4컷 모션 6종입니다.
+          파일당 99~199KB 경량 Lottie JSON으로 마감해 다크·라이트 배경 어디서나 선명하게 재생됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal">
       <div class="lottie-toolbar">
-        <button class="btn-ghost" id="ltReplayAll" type="button">전체 다시 재생</button>
-        <button class="btn-ghost" id="ltPauseBtn" type="button">일시정지</button>
-        <button class="btn-ghost" id="ltSlowBtn" type="button">0.5× 슬로우</button>
-        <button class="btn-ghost on" id="ltChatBtn" type="button">채팅 배경: 켜짐</button>
-        <div class="mode-tabs">
-          <button class="mode-tab on" data-lbg="dark" type="button">다크</button>
-          <button class="mode-tab" data-lbg="light" type="button">라이트</button>
+        <button class="pill-btn solid" id="ltReplayAll" type="button">전체 다시 재생</button>
+        <button class="pill-btn" id="ltPauseBtn" type="button">일시정지</button>
+        <button class="pill-btn" id="ltSlowBtn" type="button">0.5× 슬로우 모션</button>
+        <button class="pill-btn on" id="ltChatBtn" type="button">채팅 배경 미리보기</button>
+        <div class="seg-tabs" style="margin-left:auto">
+          <button class="seg-tab on" data-lbg="dark" type="button">다크 채팅</button>
+          <button class="seg-tab" data-lbg="light" type="button">라이트 채팅</button>
         </div>
       </div>
-    </div>
 
-    <div class="lottie-grid" id="lottieGrid"></div>
+      <div class="lottie-grid" id="lottieGrid"></div>
+    </div>
   </section>
 
-  <!-- SECTION 4: PROCESS & SPECS -->
-  <section id="process">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">04 · WORKFLOW &amp; DEV HANDOFF</div>
-        <h2>제작 파이프라인 &amp; 개발 전달 규격</h2>
-        <p>AI 생성 결과물을 그대로 넘기지 않고, 공식 경기 규칙 검수와 개발 합성 규격을 함께 설계해 실제 서비스 투입 품질로 마감했습니다.</p>
+  <!-- CHAPTER 04: WORKFLOW & HANDOFF -->
+  <section id="process" class="chapter">
+    <div class="reveal">
+      <div class="ch-top">
+        <span class="ch-tag">CHAPTER 04 — CRAFT, RULES &amp; DEV HANDOFF</span>
+      </div>
+      <div class="ch-head">
+        <h2>보여 주기 위한 시안이 아니라<br>구동되는 에셋으로 마감하다</h2>
+        <p>
+          AI 생성 도구의 속도만 빌리지 않고, 공식 경기 규칙 체크표와 개발 합성 규격을 함께 설계해
+          실제 앱에 바로 올릴 수 있는 품질로 전달했습니다.
+        </p>
       </div>
     </div>
 
-    <div class="proc-grid">
+    <div class="proc-grid reveal">
       <div class="proc-card">
-        <div class="proc-step">1</div>
+        <span class="proc-num">STEP 01</span>
         <h3>공식 경기 규칙 기반 QA</h3>
-        <p>KBO 9개 구장의 외야 구조·시간대 조명과 IFAB 축구 규정(유니폼·심판 복장·골대·VAR·오프사이드 동선)을 기준표로 정리하고, 전 프레임 확대 검수로 해부학·규칙 오류를 사전에 차단했습니다.</p>
+        <p>KBO 9개 구장 구조·시간대 조명과 IFAB 축구 규정(유니폼·심판 복장·골대·VAR·오프사이드 동선)을 기준표로 정리하고, 전 프레임 확대 검수로 해부학·규칙 오류를 차단했습니다.</p>
       </div>
       <div class="proc-card">
-        <div class="proc-step">2</div>
-        <h3>개발 친화적 합성 구조 설계</h3>
-        <p>야구 타자·투수는 720×450 고정 좌표계와 상의 마스크(base·accent) 516장을 분리해 구단별 중복 제작을 없앴고, 축구는 기본 경기장 ↔ 이벤트 우선순위(P1/P2/지속) 전환을 HTML 프로토타입으로 검증했습니다.</p>
+        <span class="proc-num">STEP 02</span>
+        <h3>개발 친화적 합성 구조</h3>
+        <p>야구 타자·투수는 720×450 고정 좌표와 상의 마스크 516장을 분리해 구단별 중복 제작을 없앴고, 축구는 기본 경기장 ↔ 우선순위(P1/P2/지속) 전환을 HTML 프로토타입으로 사전 검증했습니다.</p>
       </div>
       <div class="proc-card">
-        <div class="proc-step">3</div>
+        <span class="proc-num">STEP 03</span>
         <h3>경량화 · 규격화 · 전달 검수</h3>
-        <p>채팅 이벤트 6종은 60fps Lottie(99~199KB)로, 축구 27장면은 3.00초 동일 길이로 통일했습니다. 배지 16종·구장 25종까지 파일명·해상도·체크섬 검수를 거쳐 개발팀이 바로 적용하도록 전달했습니다.</p>
+        <p>채팅 6종은 60fps Lottie(99~199KB)로, 축구 27장면은 3.00초 동일 길이로 통일했습니다. 배지 16종·구장 25종까지 파일명·해상도·체크섬 검수를 거쳐 개발팀에 전달했습니다.</p>
       </div>
     </div>
 
-    <div class="spec-wrap">
+    <div class="spec-wrap reveal">
       <table class="spec-table">
         <thead>
           <tr>
@@ -922,29 +1064,29 @@ footer{padding:36px 0 50px;text-align:center;color:var(--sub);font-size:12.5px}
     </div>
   </section>
 </main>
-</div>
 
 <footer>
-  <div class="wrap">
-    Designed by 예주 · 야구·축구 LMT 인터랙티브 포트폴리오 (외부 열람용)
+  <div class="wrap foot-in">
+    <div><b>YEJU · LMT MOTION ARCHIVE</b> — 야구·축구 실시간 중계 그래픽 포트폴리오</div>
+    <div>외부 열람용 인터랙티브 미리보기</div>
   </div>
 </footer>
 
-<!-- Lightbox Modal with Prev/Next -->
+<!-- Curator Lightbox Modal -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
       <b id="modalTitle">이벤트 미리보기</b>
       <div class="modal-nav">
-        <button class="modal-close" id="modalPrev" type="button" title="이전 장면 (←)" aria-label="이전">‹</button>
-        <button class="modal-close" id="modalNext" type="button" title="다음 장면 (→)" aria-label="다음">›</button>
-        <button class="modal-close" id="modalClose" type="button" title="닫기 (ESC)" aria-label="닫기">×</button>
+        <button class="icon-btn" id="modalPrev" type="button" title="이전 장면 (←)" aria-label="이전">‹</button>
+        <button class="icon-btn" id="modalNext" type="button" title="다음 장면 (→)" aria-label="다음">›</button>
+        <button class="icon-btn" id="modalClose" type="button" title="닫기 (ESC)" aria-label="닫기">×</button>
       </div>
     </div>
     <div class="modal-media"><img id="modalImg" src="" alt=""></div>
     <div class="modal-foot">
       <span id="modalMeta">3.00초 · 16:10</span>
-      <button class="btn-primary" id="modalSendPhone" type="button">모바일 프레임에서 재생하기</button>
+      <button class="pill-btn solid" id="modalSendPhone" type="button">모바일 프레임에서 재생하기</button>
     </div>
   </div>
 </div>
@@ -954,28 +1096,71 @@ footer{padding:36px 0 50px;text-align:center;color:var(--sub);font-size:12.5px}
 <script>
 const $ = id => document.getElementById(id);
 
-/* ===================== 0. STICKY SCROLLSPY ===================== */
-const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
-const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const spy = new IntersectionObserver(entries => {
+/* ===================== 0. SCROLL THREAD, REVEAL, SCROLLSPY & 3D TILT ===================== */
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('scrollThread').style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+}, {passive:true});
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); revealObs.unobserve(en.target); } });
+}, {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const navLinks = Array.from(document.querySelectorAll('.dock a.nav-pill'));
+const spyTargets = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spyObs = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if(en.isIntersecting){
-      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
     }
   });
-}, {rootMargin:'-35% 0px -55% 0px'});
-sections.forEach(s => spy.observe(s));
+}, {rootMargin:'-30% 0px -58% 0px'});
+spyTargets.forEach(t => spyObs.observe(t));
+
+// Tactile subtle 3D tilt on Hero Exhibition Frame (Premotio inspired, restrained)
+const heroTilt = $('heroTilt');
+if(heroTilt && window.matchMedia('(hover:hover)').matches){
+  heroTilt.addEventListener('pointermove', e => {
+    const r = heroTilt.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    heroTilt.style.transform = `rotateX(${(-y * 3.5).toFixed(2)}deg) rotateY(${(x * 4.5).toFixed(2)}deg)`;
+  });
+  heroTilt.addEventListener('pointerleave', () => { heroTilt.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+}
+
+// Hero 3-Slide Exhibition Switcher
+const HERO_CAPS = [
+  '<b>01 · 야구 LMT</b> 잠실 밤 구장 위 투명 투수·타자 모션 및 상의 마스크 실시간 합성',
+  '<b>02 · 타격 임팩트</b> 일몰 구장 전환 + 13번 만화 임팩트 컷 타격 연출',
+  '<b>03 · 축구 LMT</b> 27종 이벤트 중 대표 득점 장면 (3.00초 규격)'
+];
+let heroIdx = 0, heroTimer = null;
+function setHeroSlide(i){
+  heroIdx = i;
+  document.querySelectorAll('.hero-slide').forEach(el => el.classList.toggle('active', +el.dataset.hslide === i));
+  document.querySelectorAll('#heroSwitcher button').forEach(b => b.classList.toggle('on', +b.dataset.hs === i));
+  $('heroCap').innerHTML = HERO_CAPS[i];
+}
+$('heroSwitcher').onclick = e => {
+  const b = e.target.closest('[data-hs]'); if(!b) return;
+  clearInterval(heroTimer);
+  setHeroSlide(+b.dataset.hs);
+  heroTimer = setInterval(() => setHeroSlide((heroIdx + 1) % 3), 5200);
+};
+heroTimer = setInterval(() => setHeroSlide((heroIdx + 1) % 3), 5200);
 
 /* ===================== 1. BASEBALL LMT ===================== */
 const BB_STADIUMS = [
   {id:'jamsil', name:'잠실야구장', times:['day','sunset','night']},
   {id:'gocheok', name:'고척스카이돔', times:['dome']},
   {id:'sajik', name:'사직야구장', times:['day','sunset','night']},
-  {id:'landers', name:'인천 SSG랜더스필드', times:['day','sunset','night']},
+  {id:'landers', name:'인천 랜더스필드', times:['day','sunset','night']},
   {id:'suwon', name:'수원 KT위즈파크', times:['day','sunset','night']},
   {id:'daegu', name:'대구 라이온즈파크', times:['day','sunset','night']},
   {id:'gwangju', name:'광주 챔피언스필드', times:['day','sunset','night']},
-  {id:'daejeon', name:'대전 한화생명볼파크', times:['day','sunset','night']},
+  {id:'daejeon', name:'대전 볼파크', times:['day','sunset','night']},
   {id:'changwon', name:'창원 NC파크', times:['day','sunset','night']},
 ];
 const BB_TIMES = {day:'낮', sunset:'일몰', night:'밤', dome:'돔구장(단일)'};
@@ -985,13 +1170,13 @@ const BB_MOTIONS = [
   {id:'miss', name:'우타 헛스윙'},
   {id:'bunt', name:'우타 번트'},
   {id:'pitcher_rhb', name:'투수 투구'},
-  {id:'none', name:'선수 숨김 (구장만)'},
+  {id:'none', name:'구장만 보기'},
 ];
 const BB_COLORS = [
-  {id:'white', name:'화이트 (원본)', hex:'#f1f5f9'},
-  {id:'navy', name:'네이비 원정', hex:'#0b2559'},
-  {id:'red', name:'레드 원정', hex:'#c6162e'},
-  {id:'blue', name:'블루 원정', hex:'#0c52b2'},
+  {id:'white', name:'화이트', hex:'#f1f5f9'},
+  {id:'navy', name:'네이비', hex:'#0b2559'},
+  {id:'red', name:'레드', hex:'#c6162e'},
+  {id:'blue', name:'블루', hex:'#0c52b2'},
 ];
 const BB_BADGES = [
   {id:'home_run', ko:'홈런', en:'HOME RUN'},
@@ -1012,8 +1197,8 @@ const BB_BADGES = [
   {id:'caught_stealing', ko:'도루 실패', en:'CAUGHT STEALING'},
 ];
 const BB_RUNS = [
-  {id:'preview_rhb', name:'수비수·이름표 배치 (우타자)'},
-  {id:'preview_lhb', name:'수비수·이름표 배치 (좌타자)'},
+  {id:'preview_rhb', name:'수비수·이름표 (우타자)'},
+  {id:'preview_lhb', name:'수비수·이름표 (좌타자)'},
   {id:'run_day', name:'주루 배경 · 낮'},
   {id:'run_sunset', name:'주루 배경 · 일몰'},
   {id:'run_night', name:'주루 배경 · 밤'},
@@ -1021,88 +1206,114 @@ const BB_RUNS = [
 ];
 
 const bbState = {mode:'stage', stadium:'jamsil', time:'night', motion:'idle', color:'navy', badge:null, run:'preview_rhb', dualPitcher:true};
-let bbBadgeTimer = null, bbDemoTimers = [], bbDemoRunning = false;
+let bbBadgeTimer = null, bbDemoTimers = [], bbDemoRunning = false, bbLightTimer = null;
 
-function stopBaseballDemo(){
+function stopBaseballSequences(){
   bbDemoRunning = false;
-  bbDemoTimers.forEach(t => clearTimeout(t));
-  bbDemoTimers = [];
-  $('bbDemoBtn').textContent = '▶ 경기 장면 자동 시연';
+  bbDemoTimers.forEach(t => clearTimeout(t)); bbDemoTimers = [];
+  clearInterval(bbLightTimer); bbLightTimer = null;
+  $('bbDemoBtn').textContent = '▶ 경기 장면 시연';
+  $('bbLightBtn').classList.remove('on');
+  $('bbLightBtn').textContent = '낮→일몰→밤 전환';
+}
+
+function crossfadeStadium(nextSrc){
+  const bg = $('bbBg'), prev = $('bbBgPrev');
+  if(bg.getAttribute('src') === nextSrc) return;
+  prev.src = bg.src;
+  bg.classList.remove('show');
+  bg.src = nextSrc;
+  requestAnimationFrame(() => requestAnimationFrame(() => bg.classList.add('show')));
 }
 
 function runBaseballDemo(){
-  if(bbDemoRunning){ stopBaseballDemo(); return; }
+  if(bbDemoRunning){ stopBaseballSequences(); return; }
+  stopBaseballSequences();
   bbDemoRunning = true;
   $('bbDemoBtn').textContent = '■ 시연 멈추기';
-
   const setMode = m => {
     bbState.mode = m;
     document.querySelectorAll('[data-bbmode]').forEach(b => b.classList.toggle('on', b.dataset.bbmode === m));
   };
-
-  // Step 1: 잠실 밤 · 타자 대기 + 마운드 투수
   setMode('stage');
   bbState.stadium = 'jamsil'; bbState.time = 'night'; bbState.motion = 'idle'; bbState.color = 'navy'; bbState.dualPitcher = true;
   showBaseballBadge(''); renderBaseballControls(); updateBaseballStage(true);
-  $('bbFootLeft').textContent = '시연 1/4: 잠실 밤 · 마운드 투구 & 우타 대기';
+  $('bbFootLeft').textContent = '시연 1/4 · 잠실 밤 마운드 투구 & 우타 대기';
 
-  // Step 2: 우타 타격 (만화 임팩트)
   bbDemoTimers.push(setTimeout(() => {
     bbState.motion = 'single'; bbState.color = 'red';
     renderBaseballControls(); updateBaseballStage(true);
-    $('bbFootLeft').textContent = '시연 2/4: 레드 원정 마스크 전환 → 우타 타격(만화 임팩트 컷)';
+    $('bbFootLeft').textContent = '시연 2/4 · 레드 원정 마스크 전환 → 우타 타격(만화 임팩트)';
   }, 2400));
 
-  // Step 3: 홈런 결과 배지 팝업
   bbDemoTimers.push(setTimeout(() => {
     showBaseballBadge('home_run');
-    $('bbFootLeft').textContent = '시연 3/4: 결과 배지 오버레이 연출 (홈런)';
+    $('bbFootLeft').textContent = '시연 3/4 · 홈런 결과 배지 연출';
   }, 4900));
 
-  // Step 4: 주루 보기 전환
   bbDemoTimers.push(setTimeout(() => {
     showBaseballBadge('');
     setMode('run'); bbState.run = 'preview_rhb';
     renderBaseballControls(); updateBaseballStage();
-    $('bbFootLeft').textContent = '시연 4/4: 주루 보기(수비수·주자 배치) 전환';
+    $('bbFootLeft').textContent = '시연 4/4 · 주루 보기(수비수·주자 배치) 전환';
   }, 7600));
 
-  // End & restore stage
   bbDemoTimers.push(setTimeout(() => {
     setMode('stage'); bbState.motion = 'idle'; bbState.color = 'navy';
     renderBaseballControls(); updateBaseballStage(true);
-    $('bbFootLeft').textContent = '구장·시간대·모션·팀 컬러를 바꿔 실시간 합성을 확인해 보세요.';
-    stopBaseballDemo();
+    $('bbFootLeft').textContent = '구장·시간대·모션·팀 컬러를 눌러 실시간 합성을 확인하세요.';
+    stopBaseballSequences();
   }, 10400));
+}
+
+function toggleLightStudy(){
+  if(bbLightTimer){ stopBaseballSequences(); return; }
+  stopBaseballSequences();
+  if(bbState.stadium === 'gocheok') bbState.stadium = 'jamsil';
+  if(bbState.mode === 'run'){
+    bbState.mode = 'stage';
+    document.querySelectorAll('[data-bbmode]').forEach(b => b.classList.toggle('on', b.dataset.bbmode === 'stage'));
+  }
+  const order = ['day','sunset','night'];
+  let idx = 0;
+  $('bbLightBtn').classList.add('on');
+  $('bbLightBtn').textContent = '■ 빛 변화 멈추기';
+  const step = () => {
+    bbState.time = order[idx % 3]; idx++;
+    renderBaseballControls(); updateBaseballStage();
+    $('bbFootLeft').textContent = `시간대 조명 변화 감상 중 · ${BB_TIMES[bbState.time]}`;
+  };
+  step();
+  bbLightTimer = setInterval(step, 2000);
 }
 
 function renderBaseballControls(){
   $('bbStadiumBtns').innerHTML = BB_STADIUMS.map(s =>
-    `<button class="chip-btn${s.id===bbState.stadium?' on':''}" data-st="${s.id}" type="button">${s.name}</button>`
+    `<button class="pill-btn${s.id===bbState.stadium?' on':''}" data-st="${s.id}" type="button">${s.name}</button>`
   ).join('');
 
   const curSt = BB_STADIUMS.find(s => s.id === bbState.stadium);
   if(!curSt.times.includes(bbState.time)) bbState.time = curSt.times[0];
   $('bbTimeBtns').innerHTML = curSt.times.map(t =>
-    `<button class="chip-btn${t===bbState.time?' on':''}" data-tm="${t}" type="button">${BB_TIMES[t]}</button>`
+    `<button class="pill-btn${t===bbState.time?' on':''}" data-tm="${t}" type="button">${BB_TIMES[t]}</button>`
   ).join('');
 
   $('bbMotionBtns').innerHTML = BB_MOTIONS.map(m =>
-    `<button class="chip-btn${m.id===bbState.motion?' on':''}" data-mt="${m.id}" type="button">${m.name}</button>`
+    `<button class="pill-btn${m.id===bbState.motion?' on':''}" data-mt="${m.id}" type="button">${m.name}</button>`
   ).join('');
 
   $('bbColorBtns').innerHTML = BB_COLORS.map(c =>
-    `<button class="chip-btn${c.id===bbState.color?' on':''}" data-cl="${c.id}" type="button" ${bbState.motion==='none'?'disabled':''}><span class="swatch" style="background:${c.hex}"></span>${c.name}</button>`
+    `<button class="pill-btn${c.id===bbState.color?' on':''}" data-cl="${c.id}" type="button" ${bbState.motion==='none'?'disabled':''}><span class="swatch" style="background:${c.hex}"></span>${c.name}</button>`
   ).join('');
 
   const quick = ['home_run','single','strikeout','walk_off','stolen_base','double_play'];
   $('bbQuickBadges').innerHTML = quick.map(id => {
     const b = BB_BADGES.find(x => x.id === id);
-    return `<button class="chip-btn${bbState.badge===id?' on':''}" data-qb="${id}" type="button">${b.ko}</button>`;
-  }).join('') + `<button class="chip-btn" data-qb="" type="button">배지 숨기기</button>`;
+    return `<button class="pill-btn${bbState.badge===id?' on':''}" data-qb="${id}" type="button">${b.ko}</button>`;
+  }).join('') + `<button class="pill-btn" data-qb="" type="button">지우기</button>`;
 
   $('bbRunBtns').innerHTML = BB_RUNS.map(r =>
-    `<button class="chip-btn${r.id===bbState.run?' on':''}" data-run="${r.id}" type="button">${r.name}</button>`
+    `<button class="pill-btn${r.id===bbState.run?' on':''}" data-run="${r.id}" type="button">${r.name}</button>`
   ).join('');
 }
 
@@ -1112,8 +1323,10 @@ function updateBaseballStage(forceReloadPlayer=false){
   $('bbCtrlRun').style.display = isRun ? 'block' : 'none';
   $('bbRunImg').style.display = isRun ? 'block' : 'none';
   $('bbBg').style.display = isRun ? 'none' : 'block';
+  $('bbBgPrev').style.display = isRun ? 'none' : 'block';
   $('bbReplayBtn').style.display = isRun ? 'none' : 'inline-flex';
   $('bbDualBtn').style.display = isRun ? 'none' : 'inline-flex';
+  $('bbLightBtn').style.display = isRun ? 'none' : 'inline-flex';
 
   if(isRun){
     const r = BB_RUNS.find(x => x.id === bbState.run);
@@ -1129,13 +1342,13 @@ function updateBaseballStage(forceReloadPlayer=false){
   const st = BB_STADIUMS.find(s => s.id === bbState.stadium);
   const mt = BB_MOTIONS.find(m => m.id === bbState.motion);
   const cl = BB_COLORS.find(c => c.id === bbState.color);
-  $('bbBg').src = `assets/baseball/stadiums/${st.id}_${bbState.time}.webp`;
+  crossfadeStadium(`assets/baseball/stadiums/${st.id}_${bbState.time}.webp`);
   $('bbTitle').textContent = `${st.name} · ${BB_TIMES[bbState.time]}`;
 
   const showDual = bbState.dualPitcher && bbState.motion !== 'pitcher_rhb' && bbState.motion !== 'none';
   $('bbPitcherBg').style.display = showDual ? 'block' : 'none';
-  $('bbDualBtn').textContent = `마운드 투수: ${bbState.dualPitcher ? '켜짐' : '꺼짐'}`;
   $('bbDualBtn').classList.toggle('on', bbState.dualPitcher);
+  $('bbDualBtn').textContent = bbState.dualPitcher ? '마운드 투수: 켜짐' : '마운드 투수: 꺼짐';
   if(showDual){
     const pColor = bbState.color === 'white' ? 'navy' : 'white';
     const pSrc = `assets/baseball/motions/pitcher_rhb_${pColor}.webp`;
@@ -1149,7 +1362,7 @@ function updateBaseballStage(forceReloadPlayer=false){
     $('bbPlayer').style.display = 'block';
     const src = `assets/baseball/motions/${bbState.motion}_${bbState.color}.webp`;
     $('bbPlayer').src = forceReloadPlayer ? `${src}?r=${Date.now()}` : src;
-    $('bbCaption').textContent = `${mt.name} · ${cl.name}`;
+    $('bbCaption').textContent = `${mt.name} · ${cl.name} 마스크`;
   }
 }
 
@@ -1158,10 +1371,7 @@ function showBaseballBadge(id){
   bbState.badge = id || null;
   document.querySelectorAll('.badge-card').forEach(el => el.classList.toggle('on', el.dataset.bid === id));
   renderBaseballControls();
-  if(!id){
-    $('bbBadgeWrap').classList.remove('show');
-    return;
-  }
+  if(!id){ $('bbBadgeWrap').classList.remove('show'); return; }
   if(bbState.mode === 'run'){
     bbState.mode = 'stage';
     document.querySelectorAll('[data-bbmode]').forEach(b => b.classList.toggle('on', b.dataset.bbmode === 'stage'));
@@ -1188,44 +1398,23 @@ $('bbBadgeGrid').innerHTML = BB_BADGES.map(b => `
 
 document.querySelectorAll('[data-bbmode]').forEach(btn => {
   btn.onclick = () => {
-    stopBaseballDemo();
+    stopBaseballSequences();
     bbState.mode = btn.dataset.bbmode;
     document.querySelectorAll('[data-bbmode]').forEach(b => b.classList.toggle('on', b === btn));
     updateBaseballStage();
   };
 });
-$('bbStadiumBtns').onclick = e => {
-  const b = e.target.closest('[data-st]'); if(!b) return;
-  stopBaseballDemo(); bbState.stadium = b.dataset.st; renderBaseballControls(); updateBaseballStage();
-};
-$('bbTimeBtns').onclick = e => {
-  const b = e.target.closest('[data-tm]'); if(!b) return;
-  stopBaseballDemo(); bbState.time = b.dataset.tm; renderBaseballControls(); updateBaseballStage();
-};
-$('bbMotionBtns').onclick = e => {
-  const b = e.target.closest('[data-mt]'); if(!b) return;
-  stopBaseballDemo(); bbState.motion = b.dataset.mt; renderBaseballControls(); updateBaseballStage(true);
-};
-$('bbColorBtns').onclick = e => {
-  const b = e.target.closest('[data-cl]'); if(!b || b.disabled) return;
-  stopBaseballDemo(); bbState.color = b.dataset.cl; renderBaseballControls(); updateBaseballStage(true);
-};
-$('bbQuickBadges').onclick = e => {
-  const b = e.target.closest('[data-qb]'); if(!b) return;
-  stopBaseballDemo(); showBaseballBadge(b.dataset.qb);
-};
-$('bbRunBtns').onclick = e => {
-  const b = e.target.closest('[data-run]'); if(!b) return;
-  stopBaseballDemo(); bbState.run = b.dataset.run; renderBaseballControls(); updateBaseballStage();
-};
-$('bbBadgeGrid').onclick = e => {
-  const c = e.target.closest('.badge-card'); if(!c) return;
-  stopBaseballDemo(); showBaseballBadge(c.dataset.bid);
-  $('bbStage').scrollIntoView({behavior:'smooth', block:'nearest'});
-};
+$('bbStadiumBtns').onclick = e => { const b = e.target.closest('[data-st]'); if(!b) return; stopBaseballSequences(); bbState.stadium = b.dataset.st; renderBaseballControls(); updateBaseballStage(); };
+$('bbTimeBtns').onclick = e => { const b = e.target.closest('[data-tm]'); if(!b) return; stopBaseballSequences(); bbState.time = b.dataset.tm; renderBaseballControls(); updateBaseballStage(); };
+$('bbMotionBtns').onclick = e => { const b = e.target.closest('[data-mt]'); if(!b) return; stopBaseballSequences(); bbState.motion = b.dataset.mt; renderBaseballControls(); updateBaseballStage(true); };
+$('bbColorBtns').onclick = e => { const b = e.target.closest('[data-cl]'); if(!b || b.disabled) return; stopBaseballSequences(); bbState.color = b.dataset.cl; renderBaseballControls(); updateBaseballStage(true); };
+$('bbQuickBadges').onclick = e => { const b = e.target.closest('[data-qb]'); if(!b) return; stopBaseballSequences(); showBaseballBadge(b.dataset.qb); };
+$('bbRunBtns').onclick = e => { const b = e.target.closest('[data-run]'); if(!b) return; stopBaseballSequences(); bbState.run = b.dataset.run; renderBaseballControls(); updateBaseballStage(); };
+$('bbBadgeGrid').onclick = e => { const c = e.target.closest('.badge-card'); if(!c) return; stopBaseballSequences(); showBaseballBadge(c.dataset.bid); $('bbStage').scrollIntoView({behavior:'smooth', block:'nearest'}); };
 $('bbReplayBtn').onclick = () => updateBaseballStage(true);
 $('bbDualBtn').onclick = () => { bbState.dualPitcher = !bbState.dualPitcher; updateBaseballStage(true); };
 $('bbDemoBtn').onclick = runBaseballDemo;
+$('bbLightBtn').onclick = toggleLightStudy;
 
 renderBaseballControls();
 updateBaseballStage();
@@ -1274,7 +1463,6 @@ const SOCCER_CATS = {
 const ALL_SOCCER = Object.entries(SOCCER_CATS).flatMap(([cid, c]) =>
   c.ev.map(e => ({...e, cid, catShort:c.short}))
 );
-
 const SC_TEAMS = {
   real:{home:{n:'리버풀', c:'#dc2626'}, away:{n:'맨시티', c:'#38bdf8'}},
   def:{home:{n:'홈 FC', c:'#ffffff'}, away:{n:'원정 FC', c:'#1f2f6b'}}
@@ -1395,9 +1583,8 @@ function clearSoccerOverlay(){
   $('pitchChip').style.display = 'flex';
   isHolding = false; activeEvKey = null; activePrio = 99;
   document.querySelectorAll('.evb').forEach(b => b.classList.remove('active'));
-  $('scStatusTxt').textContent = '기본 경기장 자동 순환 중 (볼 안전 → 점유 → 공격 → 위험한 공격)';
+  $('scStatusTxt').textContent = '기본 경기장 자동 순환 중';
 }
-
 function showSoccerBanner(title, sub, ms=3200){
   clearSoccerOverlay();
   $('toastBan').innerHTML = `<b>${title}</b><span>${sub}</span>`;
@@ -1414,10 +1601,9 @@ function showSoccerCover(title, sub){
 }
 
 function triggerSoccerEvent(e){
-  // Real P1 priority protection!
   if(activePrio === 1 && e.p > 1 && !isHolding){
     addLog(e.t, '로그만', `${e.line} (P1 재생 중 — 덮어쓰기 차단)`);
-    $('scStatusTxt').textContent = `P1 우선순위 보호: 「${e.n}」은 현재 핵심 장면 재생을 방해하지 않고 로그만 기록됨`;
+    $('scStatusTxt').textContent = `P1 보호: 「${e.n}」은 로그에만 기록`;
     return;
   }
   clearSoccerOverlay();
@@ -1437,13 +1623,13 @@ function triggerSoccerEvent(e){
   pt.className = 'prio-tag ' + (e.hold ? 'hold' : (e.p===1 ? 'p1' : ''));
   pt.textContent = e.hold ? '지속 · 종료 신호 대기' : (e.p===1 ? 'P1 즉시 덮어쓰기' : 'P2 · 3초 1회');
   addLog(e.t, e.hold ? '지속' : (e.p===1 ? 'P1' : 'P2'), `${tName?tName+' ':''}${e.line}${e.who?' · '+e.who:''}`);
-  $('scStatusTxt').textContent = `재생 중: ${e.n} (${e.hold ? '종료 신호까지 유지' : '3.00초 후 기본 경기장 복귀'})`;
+  $('scStatusTxt').textContent = `재생 중 · ${e.n}`;
   document.querySelectorAll('.evb').forEach(b => b.classList.toggle('active', b.dataset.k === e.k));
 
   if(e.hold && !autoMode){
     isHolding = true;
     $('holdBar').style.display = 'flex';
-    $('holdTxt').textContent = `「${e.n}」 종료 신호 올 때까지 유지 중`;
+    $('holdTxt').textContent = `「${e.n}」 유지 중`;
   } else {
     const t0 = performance.now();
     const tick = now => {
@@ -1462,7 +1648,7 @@ function triggerSoccerEvent(e){
 
 function renderSoccerControls(){
   $('scCatBtns').innerHTML = Object.entries(SOCCER_CATS).map(([cid, c]) =>
-    `<button class="chip-btn${cid===scCat?' on':''}" data-cat="${cid}" type="button">${c.tab}</button>`
+    `<button class="pill-btn${cid===scCat?' on':''}" data-cat="${cid}" type="button">${c.tab}</button>`
   ).join('');
   $('scEvGrid').innerHTML = SOCCER_CATS[scCat].ev.map(e => `
     <button class="evb${e.hold?' hold':(e.p===1?' p1':'')}${activeEvKey===e.k?' active':''}" data-k="${e.k}" type="button">
@@ -1475,14 +1661,14 @@ function renderSoccerControls(){
 function renderSoccerGallery(){
   const cats = [{id:'all', label:`전체 (${ALL_SOCCER.length})`}, ...Object.entries(SOCCER_CATS).map(([id,c])=>({id, label:c.tab}))];
   $('galFilterBtns').innerHTML = cats.map(c =>
-    `<button class="chip-btn${c.id===galCat?' on':''}" data-gcat="${c.id}" type="button">${c.label}</button>`
+    `<button class="pill-btn${c.id===galCat?' on':''}" data-gcat="${c.id}" type="button">${c.label}</button>`
   ).join('');
   const list = galCat === 'all' ? ALL_SOCCER : ALL_SOCCER.filter(e => e.cid === galCat);
   $('scGalGrid').innerHTML = list.map(e => `
     <div class="gal-card" data-gk="${e.k}">
       <div class="gal-thumb">
         <img src="assets/soccer/posters/soccer_${e.k}.webp" data-poster="assets/soccer/posters/soccer_${e.k}.webp" data-anim="assets/soccer/events/soccer_${e.k}.webp" alt="${e.n}" loading="lazy">
-        <span class="gal-play-tag">HOVER 재생</span>
+        <span class="gal-play-tag">HOVER</span>
       </div>
       <div class="gal-body">
         <b>${e.n}</b>
@@ -1494,7 +1680,7 @@ function renderSoccerGallery(){
 
 function stopAutoDemo(){
   autoMode = false; clearTimeout(autoTimer);
-  $('scAutoBtn').textContent = '▶ 대표 하이라이트 자동 재생';
+  $('scAutoBtn').textContent = '▶ 하이라이트 자동 재생';
 }
 function nextAutoStep(){
   if(!autoMode) return;
@@ -1504,16 +1690,8 @@ function nextAutoStep(){
   autoTimer = setTimeout(nextAutoStep, 4200);
 }
 
-$('scCatBtns').onclick = e => {
-  const b = e.target.closest('[data-cat]'); if(!b) return;
-  scCat = b.dataset.cat; renderSoccerControls();
-};
-$('scEvGrid').onclick = e => {
-  const b = e.target.closest('[data-k]'); if(!b) return;
-  stopAutoDemo();
-  const ev = ALL_SOCCER.find(x => x.k === b.dataset.k);
-  if(ev) triggerSoccerEvent(ev);
-};
+$('scCatBtns').onclick = e => { const b = e.target.closest('[data-cat]'); if(!b) return; scCat = b.dataset.cat; renderSoccerControls(); };
+$('scEvGrid').onclick = e => { const b = e.target.closest('[data-k]'); if(!b) return; stopAutoDemo(); const ev = ALL_SOCCER.find(x => x.k === b.dataset.k); if(ev) triggerSoccerEvent(ev); };
 $('scSysBtns').onclick = e => {
   const b = e.target.closest('[data-sys]'); if(!b) return;
   stopAutoDemo();
@@ -1536,25 +1714,15 @@ $('scAutoBtn').onclick = () => {
   $('scAutoBtn').textContent = '■ 자동 재생 멈추기';
   nextAutoStep();
 };
-$('tgCoord').onclick = function(){
-  useCoord = !useCoord; this.classList.toggle('on', useCoord);
-  $('tgCoordSub').textContent = useCoord ? '이동 경로 + 점선' : '구역 강조 + 공 고정';
-  baseStep();
-};
-$('tgColor').onclick = function(){
-  useColor = !useColor; this.classList.toggle('on', useColor);
-  $('tgColorSub').textContent = useColor ? '구역·UI 자동 반영' : '기본 화이트·네이비';
-  updateScoreHeader(); baseStep();
-};
+$('tgCoord').onclick = function(){ useCoord = !useCoord; this.classList.toggle('on', useCoord); $('tgCoordSub').textContent = useCoord ? '경로 + 점선' : '구역 강조'; baseStep(); };
+$('tgColor').onclick = function(){ useColor = !useColor; this.classList.toggle('on', useColor); $('tgColorSub').textContent = useColor ? '구역 자동 반영' : '화이트·네이비'; updateScoreHeader(); baseStep(); };
 
-// Gallery hover + Lightbox with Prev/Next & keyboard
+// Gallery hover + Curator Lightbox
 let modalIdx = 0;
 function openModalByKey(key){
   const idx = ALL_SOCCER.findIndex(x => x.k === key);
   if(idx < 0) return;
-  modalIdx = idx;
-  renderModal();
-  $('modal').classList.add('open');
+  modalIdx = idx; renderModal(); $('modal').classList.add('open');
 }
 function renderModal(){
   const ev = ALL_SOCCER[modalIdx];
@@ -1562,30 +1730,22 @@ function renderModal(){
   $('modalMeta').textContent = `3.00초 · 16:10 · ${ev.hold ? '지속(Hold) 이벤트' : (ev.p===1 ? 'P1 즉시 덮어쓰기' : 'P2 1회 재생')}`;
   $('modalImg').src = `assets/soccer/events/soccer_${ev.k}.webp?r=${Date.now()}`;
 }
-$('galFilterBtns').onclick = e => {
-  const b = e.target.closest('[data-gcat]'); if(!b) return;
-  galCat = b.dataset.gcat; renderSoccerGallery();
-};
+$('galFilterBtns').onclick = e => { const b = e.target.closest('[data-gcat]'); if(!b) return; galCat = b.dataset.gcat; renderSoccerGallery(); };
 $('scGalGrid').addEventListener('pointerenter', e => {
   const card = e.target.closest('.gal-card'); if(!card) return;
   const img = card.querySelector('img');
   if(img.src.indexOf(img.dataset.anim) === -1){
-    img.src = img.dataset.anim;
-    card.classList.add('playing');
+    img.src = img.dataset.anim; card.classList.add('playing');
     card.querySelector('.gal-play-tag').textContent = 'PLAYING';
   }
 }, true);
 $('scGalGrid').addEventListener('pointerleave', e => {
   const card = e.target.closest('.gal-card'); if(!card) return;
   const img = card.querySelector('img');
-  img.src = img.dataset.poster;
-  card.classList.remove('playing');
-  card.querySelector('.gal-play-tag').textContent = 'HOVER 재생';
+  img.src = img.dataset.poster; card.classList.remove('playing');
+  card.querySelector('.gal-play-tag').textContent = 'HOVER';
 }, true);
-$('scGalGrid').onclick = e => {
-  const card = e.target.closest('.gal-card'); if(!card) return;
-  openModalByKey(card.dataset.gk);
-};
+$('scGalGrid').onclick = e => { const card = e.target.closest('.gal-card'); if(card) openModalByKey(card.dataset.gk); };
 $('modalClose').onclick = () => $('modal').classList.remove('open');
 $('modalPrev').onclick = () => { modalIdx = (modalIdx - 1 + ALL_SOCCER.length) % ALL_SOCCER.length; renderModal(); };
 $('modalNext').onclick = () => { modalIdx = (modalIdx + 1) % ALL_SOCCER.length; renderModal(); };
@@ -1635,7 +1795,7 @@ $('lottieGrid').innerHTML = LOTTIE_ITEMS.map(item => `
         <b>${item.title}</b>
         <small>${item.desc} · ${item.size}</small>
       </div>
-      <button class="replay-btn" data-lt="${item.key}" type="button">다시 재생</button>
+      <button class="pill-btn" data-lt="${item.key}" type="button">재생</button>
     </div>
   </div>
 `).join('');
@@ -1662,10 +1822,10 @@ function initLotties(){
 $('lottieGrid').onclick = e => {
   const b = e.target.closest('[data-lt]'); if(!b) return;
   const a = lottieAnims[b.dataset.lt];
-  if(a){ ltPaused = false; $('ltPauseBtn').textContent = '일시정지'; a.goToAndPlay(0, true); }
+  if(a){ ltPaused = false; $('ltPauseBtn').textContent = '일시정지'; $('ltPauseBtn').classList.remove('on'); a.goToAndPlay(0, true); }
 };
 $('ltReplayAll').onclick = () => {
-  ltPaused = false; $('ltPauseBtn').textContent = '일시정지';
+  ltPaused = false; $('ltPauseBtn').textContent = '일시정지'; $('ltPauseBtn').classList.remove('on');
   Object.values(lottieAnims).forEach(a => a.goToAndPlay(0, true));
 };
 $('ltPauseBtn').onclick = () => {
@@ -1676,13 +1836,13 @@ $('ltPauseBtn').onclick = () => {
 };
 $('ltSlowBtn').onclick = () => {
   ltSlow = !ltSlow;
-  $('ltSlowBtn').textContent = ltSlow ? '0.5× 슬로우: 켜짐' : '0.5× 슬로우';
+  $('ltSlowBtn').textContent = ltSlow ? '0.5× 슬로우: 켜짐' : '0.5× 슬로우 모션';
   $('ltSlowBtn').classList.toggle('on', ltSlow);
   Object.values(lottieAnims).forEach(a => a.setSpeed(ltSlow ? 0.5 : 1));
 };
 $('ltChatBtn').onclick = () => {
   ltChatOn = !ltChatOn;
-  $('ltChatBtn').textContent = `채팅 배경: ${ltChatOn ? '켜짐' : '꺼짐'}`;
+  $('ltChatBtn').textContent = ltChatOn ? '채팅 배경 미리보기' : '채팅 배경 꺼짐';
   $('ltChatBtn').classList.toggle('on', ltChatOn);
   $('lottieGrid').classList.toggle('hide-chat', !ltChatOn);
 };
