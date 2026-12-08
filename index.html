@@ -13,8 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000000'/><path d='M16 7v18M7 16h18' stroke='%23ccff00' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
 <style>
 :root{
   --bg:#000000;
@@ -35,7 +35,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:'Pretendard','Inter',-apple-system,'Apple SD Gothic Neo',sans-serif;
+  font-family:'Pretendard Variable','Pretendard','Plus Jakarta Sans',-apple-system,'Apple SD Gothic Neo',sans-serif;
   font-size:15px;
   line-height:1.65;
   word-break:keep-all;
@@ -44,8 +44,9 @@ body{
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+code{font-family:'Plus Jakarta Sans','Pretendard Variable','Pretendard',sans-serif}
 img{display:block;max-width:100%}
-.en{font-family:'Inter','Pretendard',sans-serif}
+.en{font-family:'Plus Jakarta Sans','Pretendard Variable','Pretendard',sans-serif}
 
 /* Acid Lime + Emblem */
 .plus{
@@ -72,7 +73,7 @@ img{display:block;max-width:100%}
   display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
 .logo{
-  font-family:'Inter',sans-serif;font-size:17px;font-weight:800;font-style:italic;
+  font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:17px;font-weight:800;
   letter-spacing:-.02em;color:#fff;display:inline-flex;align-items:center;gap:4px;
 }
 .logo:hover .plus{transform:rotate(90deg)}
@@ -128,9 +129,9 @@ img{display:block;max-width:100%}
 .hero-kicker .dot{width:6px;height:6px;background:var(--lime);display:inline-block}
 .display-xl{
   margin:0;
-  font-family:'Inter','Pretendard',sans-serif;
-  font-size:clamp(48px,7.8vw,112px);
-  font-weight:300;line-height:1.02;letter-spacing:-.035em;color:#ffffff;
+  font-family:'Plus Jakarta Sans','Pretendard Variable','Pretendard',sans-serif;
+  font-size:clamp(46px,7.4vw,104px);
+  font-weight:700;line-height:1.04;letter-spacing:-.035em;color:#ffffff;
 }
 .hero-sub-row{
   display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
@@ -139,7 +140,7 @@ img{display:block;max-width:100%}
 .hero-lead{margin:0;max-width:600px;color:var(--sub);font-size:15.5px;line-height:1.78}
 .hero-lead b{color:#fff;font-weight:600}
 .hero-metrics{display:flex;gap:36px;flex-wrap:wrap}
-.hm .v{font-family:'Inter',sans-serif;font-size:28px;font-weight:600;color:#fff;line-height:1}
+.hm .v{font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:28px;font-weight:700;color:#fff;line-height:1}
 .hm .v span{color:var(--lime)}
 .hm .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin-top:6px}
 
@@ -184,8 +185,8 @@ img{display:block;max-width:100%}
 }
 .sec-kicker{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
 .sec-h2{
-  margin:0;font-family:'Inter','Pretendard',sans-serif;
-  font-size:clamp(34px,5vw,68px);font-weight:300;line-height:1.06;letter-spacing:-.035em;
+  margin:0;font-family:'Plus Jakarta Sans','Pretendard Variable','Pretendard',sans-serif;
+  font-size:clamp(34px,4.8vw,64px);font-weight:700;line-height:1.08;letter-spacing:-.035em;
 }
 .sec-desc{margin:0;color:var(--sub);font-size:15px;line-height:1.8}
 .sec-desc b{color:#fff;font-weight:600}
@@ -234,7 +235,7 @@ img{display:block;max-width:100%}
   margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--dm-line);
 }
 .ds-card-head b{font-size:13.5px;color:var(--dm-t1)}
-.ds-card-head span{font-size:11px;color:var(--dm-t3);font-family:'Inter',sans-serif}
+.ds-card-head span{font-size:11px;color:var(--dm-t3);font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 
 /* Elevation Row */
 .elev-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -244,7 +245,7 @@ img{display:block;max-width:100%}
 }
 .elev-box:hover{transform:translateY(-2px)}
 .elev-box b{display:block;font-size:11.5px;color:var(--dm-t1)}
-.elev-box code{display:block;font-family:'Inter',sans-serif;font-size:11px;color:var(--dm-brand);margin-top:4px}
+.elev-box code{display:block;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:11px;color:var(--dm-brand);margin-top:4px}
 .elev-box small{display:block;font-size:10px;color:var(--dm-t3);margin-top:2px}
 
 /* Real UI Buttons */
@@ -275,7 +276,7 @@ img{display:block;max-width:100%}
 .p8{
   border-radius:8px;padding:9px 8px;text-align:center;font-size:11px;font-weight:700;cursor:pointer;
 }
-.p8 code{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:2px;font-family:'Inter',sans-serif}
+.p8 code{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:2px;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 
 /* Real Figma Design System Boards Viewer */
 .board-viewer{border:1px solid var(--line);background:var(--surface);margin-bottom:56px}
@@ -364,7 +365,7 @@ img{display:block;max-width:100%}
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .screen-card .cap b{font-size:13.5px;font-weight:600;color:#fff}
-.screen-card .cap span{font-size:11px;color:var(--lime);font-family:'Inter',sans-serif}
+.screen-card .cap span{font-size:11px;color:var(--lime);font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 
 /* =====================================================================
    SECTION 02 — SOCCER LMT (LIVE IPHONE MOCKUP + 27 SCENES GRID)
@@ -379,7 +380,7 @@ img{display:block;max-width:100%}
 }
 .ios-status{
   display:flex;align-items:center;justify-content:space-between;
-  padding:2px 10px 10px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:#fff;
+  padding:2px 10px 10px;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:12px;font-weight:700;color:#fff;
 }
 .ios-icons{display:flex;align-items:center;gap:5px;font-size:10px;opacity:.9}
 .ios-bat{
@@ -402,7 +403,7 @@ img{display:block;max-width:100%}
 .sc-tm.r{justify-content:flex-end}
 .sc-dot{width:9px;height:9px;border-radius:50%;flex:none}
 .sc-mid{text-align:center}
-.sc-mid .num{font-family:'Inter',sans-serif;font-size:22px;font-weight:700;line-height:1}
+.sc-mid .num{font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:22px;font-weight:700;line-height:1}
 .sc-mid .clk{display:inline-block;margin-top:4px;font-size:10.5px;color:#86efac;background:rgba(34,197,94,.16);padding:1px 7px;border-radius:999px}
 .lmt{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;background:#1c5d35;overflow:hidden}
 .lmt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -478,7 +479,7 @@ img{display:block;max-width:100%}
 .ev-card.p1{border-left:2px solid #ff3b3b}
 .ev-card.hold{border-left:2px solid #f59e0b}
 .ev-card b{display:block;font-size:13px;font-weight:600}
-.ev-card span{display:block;font-size:10.5px;color:var(--sub);margin-top:2px;font-family:'Inter',sans-serif}
+.ev-card span{display:block;font-size:10.5px;color:var(--sub);margin-top:2px;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 .ev-card:hover span,.ev-card.active span{color:rgba(0,0,0,.68)}
 
 .sc-ctrl-foot{
@@ -498,7 +499,7 @@ img{display:block;max-width:100%}
 .gal-tile .th{position:relative;aspect-ratio:16/10;background:#090b0f;overflow:hidden}
 .gal-tile .th img{width:100%;height:100%;object-fit:cover}
 .gal-num{
-  position:absolute;left:10px;top:10px;font-family:'Inter',sans-serif;
+  position:absolute;left:10px;top:10px;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;
   font-size:11px;font-weight:700;background:#000;color:var(--lime);padding:2px 7px;
 }
 .gal-state{
@@ -552,7 +553,7 @@ img{display:block;max-width:100%}
   display:grid;grid-template-columns:10fr 24fr 32fr 34fr;gap:20px;
   padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:14px;
 }
-.spec-row .n{font-family:'Inter',sans-serif;color:var(--lime);font-weight:700;font-size:12px}
+.spec-row .n{font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;color:var(--lime);font-weight:700;font-size:12px}
 .spec-row b{font-weight:600}
 .spec-row .m{color:var(--ink2)}
 .spec-row .s{color:var(--sub);font-size:13px}
@@ -563,8 +564,8 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   padding-bottom:40px;border-bottom:1px solid var(--line);
 }
 .foot-big{
-  font-family:'Inter',sans-serif;font-size:clamp(38px,6.4vw,88px);
-  font-weight:300;line-height:1;letter-spacing:-.04em;
+  font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:clamp(38px,6.2vw,84px);
+  font-weight:700;line-height:1.02;letter-spacing:-.035em;
 }
 .foot-bot{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
