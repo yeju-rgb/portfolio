@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YEJU STUDIO — UI/UX Design System, VOC Iteration &amp; Sports Motion</title>
-<meta name="description" content="차예주 포트폴리오 · 실 개발팀 협업 기반 다크모드 디자인 시스템, 오목장 VOC V2→V3 개선, 축구 LMT 27종, 60fps 로띠, 풀 케이스 스터디 64P">
+<meta name="description" content="차예주 포트폴리오 · 실 개발팀 협업 기반 다크모드 디자인 시스템, 오목장 VOC V1→V2 개선(V3 진행중), 축구 LMT 27종, 60fps 로띠, 풀 케이스 스터디 64P">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YEJU STUDIO — UI/UX Design System, VOC & Motion Portfolio">
-<meta property="og:description" content="실 개발팀 협업 · 다크모드 디자인 시스템 & 실시간 색상 대응표 · 오목장 VOC V2→V3 · 축구 LMT 27종 · 60fps 로띠 · 포트폴리오 64P">
+<meta property="og:description" content="실 개발팀 협업 · 다크모드 디자인 시스템 & 실시간 색상 대응표 · 오목장 VOC V1→V2(V3 진행중) · 축구 LMT 27종 · 60fps 로띠 · 포트폴리오 64P">
 <meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%233355ff'/><stop offset='100%25' stop-color='%239333ea'/></linearGradient></defs><rect width='32' height='32' fill='%23000000'/><path d='M16 7v18M7 16h18' stroke='url(%23g)' stroke-width='3'/></svg>">
@@ -407,6 +407,15 @@ img{display:block;max-width:100%}
   background:linear-gradient(180deg,rgba(109,74,255,.16) 0%,rgba(43,78,255,.05) 100%);
   border-color:rgba(155,140,255,.62);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 36px rgba(109,74,255,.2);
+}
+.voc-card.in-prog{
+  cursor:default;
+  border-style:dashed;border-color:rgba(155,140,255,.34);
+  background:linear-gradient(180deg,rgba(109,74,255,.07) 0%,rgba(255,255,255,.015) 100%);
+}
+.voc-card.in-prog:hover{transform:none;border-color:rgba(155,140,255,.45)}
+.voc-badge.prog{
+  background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.45);color:#fcd34d;
 }
 .voc-badge{
   display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
@@ -845,12 +854,12 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
     <div class="hero-sub-row">
       <p class="hero-lead">
         <b>실제 개발팀과 직접 협업</b>하며 디자인 시스템·명세·전달 QA까지 실무 전 과정을 함께 만들고 있습니다.
-        <b>다크모드 시스템</b>과 <b>오목장 실제 VOC 개선(V2→V3)</b>, <b>축구 실시간 중계(LMT) 27종 모션</b>,
+        <b>다크모드 시스템</b>과 <b>오목장 실제 VOC 개선(V1→V2 완료 · V3 진행 중)</b>, <b>축구 실시간 중계(LMT) 27종 모션</b>,
         <b>60fps 로띠</b>, 그리고 웹/앱 케이스 스터디 <b>64P 아카이브</b>까지 분야를 가리지 않고 다양하게 도전하고 있습니다.
       </p>
       <div class="hero-metrics">
         <div class="hm"><div class="v">13<span>P</span></div><div class="k en">DARK MODE PAGES</div></div>
-        <div class="hm"><div class="v">V1<span>→V3</span></div><div class="k en">OMOKJANG VOC</div></div>
+        <div class="hm"><div class="v">V1<span>→V2</span></div><div class="k en">OMOKJANG VOC</div></div>
         <div class="hm"><div class="v">27<span>EA</span></div><div class="k en">SOCCER MOTIONS</div></div>
         <div class="hm"><div class="v">64<span>P</span></div><div class="k en">PORTFOLIO DECK</div></div>
       </div>
@@ -882,13 +891,13 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
 
         <article class="w-card" data-wcat="omok" data-jump="#omokjang">
           <div class="w-thumb">
-            <img src="assets/omok/v3_raid_play.webp" alt="오목장 VOC V2에서 V3 개선안">
+            <img src="assets/omok/v2_place.webp" alt="오목장 실제 VOC 개선 V1에서 V2">
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
             <div class="w-cat en">VOC ITERATION · 02</div>
-            <h3>오목장 실서비스 · V1 → V2 VOC → V3</h3>
-            <p>V1 104화면 구축 · 실제 VOC 반영 V2 5대 개선 · 낮 AI 레이드/밤 대결 V3 고도화</p>
+            <h3>오목장 실서비스 · V1 → V2 VOC 개선</h3>
+            <p>V1 104화면 구축 · 실제 VOC 반영 V2 5대 개선 완료 · V3(낮 레이드·밤 대결) 진행 중</p>
           </div>
         </article>
 
@@ -1098,21 +1107,22 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   </section>
 
   <!-- ===================================================================
-       SECTION 02 — OMOKJANG (V1 BASE → V2 REAL VOC → V3 DAY RAID / NIGHT DUEL)
+       SECTION 02 — OMOKJANG (V1 BASE → V2 REAL VOC COMPLETED · V3 IN PROGRESS)
        =================================================================== -->
   <section id="omokjang" class="section">
     <div class="sec-head reveal">
       <div>
         <div class="sec-kicker en">02 / LIVE SERVICE &amp; VOC ITERATION</div>
-        <h2 class="sec-h2">OMOKJANG<br>V1 → V2 → V3<span class="plus">+</span></h2>
+        <h2 class="sec-h2">OMOKJANG<br>V1 → V2 VOC<span class="plus">+</span></h2>
       </div>
       <p class="sec-desc">
-        초기 <b>오목장 V1(104화면)</b> 구축 후, 라이브 운영 중 수집된 <b>실제 유저 VOC</b>를 반영해 <b>V2 5대 사용성 개선(26화면 · 다크모드 확장)</b>을
-        완료하고, 낮 시간대 정체와 대국자 동기 문제를 해결하는 <b>V3(낮 레이드 · 밤 대결)</b> 구조 개선안까지 연속 설계했습니다.
+        초기 <b>오목장 V1(104화면)</b> 구축 후, 라이브 운영 중 수집된 <b>실제 유저 VOC</b>를 반영해
+        <b>V2 5대 사용성 개선(개발 전달 24화면 · 104화면 다크모드)</b>을 완료했습니다.
+        현재는 낮 시간대 정체와 대국자 동기 문제를 해결하는 <b>V3(낮 레이드 · 밤 대결)</b> 고도화 작업을 진행 중입니다.
       </p>
     </div>
 
-    <!-- 3-Step Interactive Evolution Cards (Clicking any card switches the 4 iPhones below!) -->
+    <!-- 3-Step Evolution Cards (V1 & V2 switch the 4 iPhones below · V3 marked In Progress) -->
     <div class="voc-grid reveal" id="omokStepCards">
       <div class="voc-card" data-over="v1">
         <span class="voc-badge en">V1 · BASE SERVICE (104P)</span>
@@ -1124,8 +1134,8 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
         </ul>
       </div>
 
-      <div class="voc-card" data-over="v2">
-        <span class="voc-badge en">V2 · REAL VOC ITERATION (26P)</span>
+      <div class="voc-card on" data-over="v2">
+        <span class="voc-badge en">V2 · REAL VOC ITERATION · 완료</span>
         <h3>오목장 V2 — 실제 VOC 5대 개선</h3>
         <ul class="voc-list">
           <li><b>착수하기 · 그만두기 전용 FAB</b> 및 <b>나가기 확인 버튼 순서 통일</b>(<code>머물기 / 나가기</code>)로 오터치·실수 몰수패 해소</li>
@@ -1134,29 +1144,27 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
         </ul>
       </div>
 
-      <div class="voc-card on" data-over="v3">
-        <span class="voc-badge en">V3 · NEXT PROPOSAL (DAY &amp; NIGHT)</span>
+      <div class="voc-card in-prog">
+        <span class="voc-badge prog en">V3 · IN PROGRESS · 진행 중</span>
         <h3>오목장 V3 — 낮 레이드 · 밤 대결</h3>
         <ul class="voc-list">
-          <li><b>낮 레이드 (02~18시)</b>: 전체 유저가 한 팀이 되어 <b>AI 15단계(입문·중급·보스)</b>를 함께 깨며 기여·팀 보상 획득</li>
-          <li><b>밤 대결 (18~02시)</b>: 이긴 대국자 <b>파이트머니 10%</b> + 진 대국자 <b>자기 베팅 50% 환급</b>으로 대국자 동기 강화</li>
-          <li><b>최소 변경 최대 효과</b>: 기존 V2 대국 구조를 유지한 채 <b>신규 3화면 + 변경 4화면</b>으로 개발 부담 최소화</li>
+          <li><b>낮 레이드 (02~18시)</b>: 사람 대결이 뜸한 낮 정체를 풀기 위해 전체 유저 협동 <b>AI 15단계 레이드</b> 구조 기획 중</li>
+          <li><b>밤 대결 (18~02시)</b>: 직접 두는 대국자 보상(<b>파이트머니 10% · 패배 절반 환급</b>) 개선안 설계 중</li>
+          <li><b>현재 상태</b>: 스토리보드·개발팀 협의 완료 후 <b>실화면 디자인 및 보스 캐릭터 고도화 진행 중</b></li>
         </ul>
       </div>
     </div>
 
-    <!-- Interactive V1 / V2 / V3 Titanium iPhone Pro Switcher -->
+    <!-- Interactive V1 / V2 Titanium iPhone Pro Switcher -->
     <div class="reveal">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px">
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="omokVerTabs">
           <button class="tag-btn" data-over="v1" type="button">V1 · 기본 서비스 (4)</button>
-          <button class="tag-btn" data-over="v2" type="button">V2 · VOC 개선 (4)</button>
-          <button class="tag-btn on" data-over="v3" type="button">V3 · 낮 레이드 · 밤 대결 (4)</button>
+          <button class="tag-btn on" data-over="v2" type="button">V2 · 실제 VOC 개선 (4)</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="ghost-btn" id="omokV2ExitBtn" type="button">V2 나가기 확인 (VOC)</button>
           <button class="lime-btn" id="omokV2BoardBtn" type="button">V2 개발전달 24화면 보드 +</button>
-          <button class="ghost-btn" id="omokOnboardBtn" type="button">V3 첫 입장 온보딩</button>
         </div>
       </div>
 
@@ -1395,9 +1403,9 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
       </div>
       <div class="spec-row">
         <span class="n">02</span>
-        <b>오목장 VOC V2 → V3</b>
-        <span class="m">V2 개발전달 24화면 · V3 낮 레이드/밤 대결</span>
-        <span class="s">실제 VOC 반영 사용성 개선 · AI 15단계 레이드 · 파이트머니/환급 구조</span>
+        <b>오목장 VOC V1 → V2</b>
+        <span class="m">V1 104화면 · V2 VOC 개선 24화면 (V3 진행 중)</span>
+        <span class="s">착수·그만두기 FAB · 나가기 버튼 순서 · 관전/베팅 시트 · 랭커 칭호 · 다크모드</span>
       </div>
       <div class="spec-row">
         <span class="n">03</span>
@@ -1650,7 +1658,7 @@ const COLOR_MAP_ROWS = [
   {cat:'screen', role:'오목장 · 연승 칩 (Win Streak)', where:'좌석 · 채팅 · 랭킹 · 프로필 연승 뱃지',
    l:[{h:'#FFF2F1', lbl:'면 #FFF2F1'},{h:'#D83C46', lbl:'글 #D83C46'}],
    d:[{h:'#3D1D22', lbl:'면 #3D1D22'},{h:'#FF6166', lbl:'글 #FF6166'}],
-   pill:{t:'↗ 20연승', l:{bg:'#FFF2F1',bd:'#D83C46',tx:'#D83C46'}, d:{bg:'#3D1D22',bd:'#FF6166',tx:'#FF6166'}}},
+   pill:{t:'↗ 200연승', l:{bg:'#FFF2F1',bd:'#D83C46',tx:'#D83C46'}, d:{bg:'#3D1D22',bd:'#FF6166',tx:'#FF6166'}}},
   {cat:'screen', role:'오목장 · 연패 / 정배·역배 칩', where:'연패 · 정배 · 역배 구분 뱃지',
    l:[{h:'#EDEEF1', lbl:'연패 #EDEEF1'},{h:'#1E3A8A', lbl:'정배 #1E3A8A'},{h:'#D9480F', lbl:'역배 #D9480F'}],
    d:[{h:'#242938', lbl:'연패 #242938'},{h:'#223052', lbl:'정배 #223052'},{h:'#D9480F', lbl:'역배 #D9480F'}],
@@ -1791,19 +1799,14 @@ const OMOK_VERSIONS = {
     {src:'assets/omok/v2_viewers.webp',  cap:'02 · 관전자 수 · 현황',   tag:'128명 노출',  ztitle:'오목장 V2 (VOC) · 방 안 관전자 수 노출 및 배팅 현황 UI'},
     {src:'assets/omok/v2_betsheet.webp', cap:'03 · 베팅 시트 개선',     tag:'정배 · 역배', ztitle:'오목장 V2 (VOC) · 베팅 시트 상태별 정리 (관전자·대국자·알부족)'},
     {src:'assets/omok/v2_ranker.webp',   cap:'04 · 랭커 칭호 3종',      tag:'오목왕·초고수', ztitle:'오목장 V2 (VOC) · 오목왕·초고수·은둔고수 랭커 칭호 뱃지 적용'}
-  ],
-  v3: [
-    {src:'assets/omok/v3_raid_play.webp',    cap:'01 · 낮 레이드 대국',  tag:'AI 15단계',     ztitle:'오목장 V3 · 낮 레이드 대국 (AI 15단계 진행 바 + 기존 V2 구조 유지)'},
-    {src:'assets/omok/v3_raid_clear.webp',   cap:'02 · 레이드 클리어',   tag:'기여도 보상',   ztitle:'오목장 V3 · 레이드 클리어 결과 (도전 +500 · 클리어 +1,500 · 18시 팀 보상)'},
-    {src:'assets/omok/v3_night_result.webp', cap:'03 · 밤 대결 결과',    tag:'파이트머니 10%', ztitle:'오목장 V3 · 밤 대결 결과 (승리 파이트머니 10% + 연승 저지 보상)'},
-    {src:'assets/omok/v3_history.webp',      cap:'04 · 오목알 내역',     tag:'신규 보상 5종',  ztitle:'오목장 V3 · 보유 오목알 내역 (레이드·팀보상·파이트머니·패배 절반 환급)'}
   ]
 };
-let curOmokVer = 'v3';
+let curOmokVer = 'v2';
 function renderOmokVer(ver){
+  if(!OMOK_VERSIONS[ver]) return;
   curOmokVer = ver;
   document.querySelectorAll('#omokVerTabs button').forEach(b => b.classList.toggle('on', b.dataset.over === ver));
-  document.querySelectorAll('#omokStepCards .voc-card').forEach(c => c.classList.toggle('on', c.dataset.over === ver));
+  document.querySelectorAll('#omokStepCards .voc-card[data-over]').forEach(c => c.classList.toggle('on', c.dataset.over === ver));
   $('omokScreensGrid').innerHTML = OMOK_VERSIONS[ver].map(s => `
     <div class="screen-card" data-zoom="${s.src}" data-ztitle="${s.ztitle}">
       <div class="iphone-shell">
@@ -1821,7 +1824,7 @@ function renderOmokVer(ver){
 }
 $('omokVerTabs').onclick = e => { const b = e.target.closest('[data-over]'); if(b) renderOmokVer(b.dataset.over); };
 $('omokStepCards').onclick = e => { const c = e.target.closest('[data-over]'); if(c) renderOmokVer(c.dataset.over); };
-renderOmokVer('v3');
+renderOmokVer('v2');
 
 $('omokScreensGrid').onclick = e => {
   const c = e.target.closest('[data-zoom]'); if(!c) return;
@@ -1829,7 +1832,6 @@ $('omokScreensGrid').onclick = e => {
 };
 $('omokV2ExitBtn').onclick = () => openImageModal('assets/omok/v2_exit.webp', '오목장 V2 (VOC) · 나가기 확인 버튼 순서 통일 (머물기 / 나가기)', '대국 중 실수 클릭으로 몰수패되는 실제 유저 VOC 해소');
 $('omokV2BoardBtn').onclick = () => openImageModal('assets/omok/omok_v2_board.webp', '오목장 V2 · 실제 VOC 반영 개발 전달 24화면 & 에셋 8종', '착수·그만두기 FAB · 랭커 칭호 · 관전자/베팅 시트 · 나가기 확인 버튼 순서 통일');
-$('omokOnboardBtn').onclick = () => openImageModal('assets/omok/v3_onboarding.webp', '오목장 V3 · 첫 입장 온보딩 안내 (10,000알 지급 · 낮 AI 레이드 / 밤 대결)', '신규 진입 유저를 위한 3줄 핵심 규칙 안내');
 
 /* ===================== 2. SOCCER LMT (27 MOTIONS + LIVE PITCH) ===================== */
 const SOCCER_CATS = {
