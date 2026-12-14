@@ -866,6 +866,13 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 .xmas-phone img{width:100%;display:block}
 .xmas-phone .xp-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
 @media (max-width:860px){.xmas-phone{max-width:360px;margin:0 auto}}
+
+.webev-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;perspective:1400px}
+.webev-label{font-size:11px;letter-spacing:.16em;color:var(--accent-text);margin-bottom:14px}
+.webev-law{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start}
+.webev-law a{box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.webev-grid .xmas-phone .xp-scroll{height:600px}
+@media (max-width:980px){.webev-grid{grid-template-columns:1fr}.webev-grid .xmas-phone{max-width:340px}}
 </style>
 </head>
 <body>
@@ -880,9 +887,8 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
       <a href="#works" class="active">Works</a>
       <a href="#design-system">Dark Mode</a>
       <a href="#pdf-deck">Portfolio 64P</a>
-      <a href="#lawfirm">Website</a>
-      <a href="#christmas">Event</a>
-      <a href="#omokjang">Omokjang</a>
+      <a href="#lawfirm">Web &amp; Event</a>
+            <a href="#omokjang">Omokjang</a>
     </nav>
   </div>
 </header>
@@ -1201,57 +1207,38 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="lawfirm" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">03 / WEBSITE DESIGN</div>
-        <h2 class="sec-h2">LAW FIRM<br>WEBSITE<span class="plus">+</span></h2>
+        <div class="sec-kicker en">03 / WEB &amp; EVENT DESIGN</div>
+        <h2 class="sec-h2">WEB &amp;<br>EVENT PAGE<span class="plus">+</span></h2>
       </div>
       <p class="sec-desc">
-        형사 전문 법률사무소의 <b>웹사이트 리뉴얼</b>을 디자인했습니다.
-        수사 단계별 업무분야, 대표변호사 소개, 성공사례·칼럼 상세 창, 온라인 상담 접수까지 <b>데스크톱·모바일 반응형</b>으로 구성했습니다.
+        형사 전문 <b>법률사무소 웹사이트 리뉴얼</b>(데스크톱·모바일 반응형)과
+        앱 안에서 쓰이는 <b>크리스마스 출석 이벤트 메인 페이지</b>를 디자인했습니다.
         <br><span style="color:var(--text-dim,#888);font-size:13px">* 의뢰처 보호를 위해 사무소명·변호사명·연락처 등은 가렸습니다.</span>
       </p>
     </div>
-    <div class="reveal" style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start">
-      <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+    <div class="webev-grid reveal">
+      <div class="webev-col">
+        <div class="webev-label en">LAW FIRM WEBSITE · RESPONSIVE</div>
+        <div class="webev-law">
+          <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="tilt" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
         <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy" style="width:100%;display:block">
       </a>
-      <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+          <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="tilt" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
         <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" loading="lazy" style="width:100%;display:block">
       </a>
-    </div>
-    <div class="reveal" style="margin-top:20px">
-      <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener">실제 사이트 열어보기 +</a>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       SECTION — CHRISTMAS ATTENDANCE EVENT
-       =================================================================== -->
-  <section id="christmas" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">04 / EVENT &amp; PROMOTION</div>
-        <h2 class="sec-h2">CHRISTMAS<br>EVENT<span class="plus">+</span></h2>
+        </div>
+        <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener" style="margin-top:20px">실제 사이트 열어보기 +</a>
       </div>
-      <p class="sec-desc">
-        크리스마스 시즌 <b>출석 이벤트 메인 페이지</b>와 배너·타이틀·오브젝트를 디자인하고,
-        앱에서 그릴 것과 이미지로 낼 것을 나눠 <b>3배수 WebP 에셋</b>으로 개발팀에 전달했습니다.
-      </p>
-    </div>
-    <div class="xmas-grid reveal">
-      <div class="xmas-phone tilt" title="스크롤해서 전체 화면 보기">
+      <div class="webev-col" id="christmas">
+        <div class="webev-label en">CHRISTMAS ATTENDANCE EVENT · APP PAGE</div>
+        <div class="xmas-phone tilt" title="스크롤해서 전체 화면 보기">
         <div class="xp-scroll"><img src="assets/christmas/main.webp" alt="크리스마스 출석 이벤트 메인 페이지 (360×1568)"></div>
         <span class="xp-hint en">SCROLL ↓</span>
       </div>
-      <div class="xmas-side">
-        <div class="xmas-banner tilt"><img src="assets/christmas/banner.webp" alt="출석 이벤트 배너"></div>
-        <div class="xmas-spec">
-          <div><span class="en">BANNER</span><b>360×80 · @3x WebP</b></div>
-          <div><span class="en">MAIN PAGE</span><b>360×1568 · 출석 현황 · 달력 · 경품</b></div>
-          <div><span class="en">HANDOFF</span><b>장당 300KB 이하 · 사용 안내 1장</b></div>
-        </div>
       </div>
     </div>
   </section>
+
 
   <!-- ===================================================================
        SECTION 02 — OMOKJANG (V1 BASE → V2 REAL VOC COMPLETED · V3 IN PROGRESS)
@@ -1259,7 +1246,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="omokjang" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">05 / LIVE SERVICE &amp; VOC ITERATION</div>
+        <div class="sec-kicker en">04 / LIVE SERVICE &amp; VOC ITERATION</div>
         <h2 class="sec-h2">OMOKJANG<br>V1 → V2 VOC<span class="plus">+</span></h2>
       </div>
       <p class="sec-desc">
@@ -1321,7 +1308,7 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="specs" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">06 / COLLABORATION &amp; HANDOFF</div>
+        <div class="sec-kicker en">05 / COLLABORATION &amp; HANDOFF</div>
         <h2 class="sec-h2">BUILT WITH<br>REAL TEAMS<span class="plus">+</span></h2>
       </div>
       <p class="sec-desc">
