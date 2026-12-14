@@ -873,6 +873,39 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 .webev-law a{box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
 .webev-grid .xmas-phone .xp-scroll{height:600px}
 @media (max-width:980px){.webev-grid{grid-template-columns:1fr}.webev-grid .xmas-phone{max-width:340px}}
+
+/* ===== editorial restyle (ref: bracket labels · sentence headlines · grain) ===== */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nav-cols{display:flex;gap:56px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important}
+.nav-cols .nc{display:flex;flex-direction:column;gap:2px}
+.nav-cols a{padding:0!important;background:none!important;font-size:13.5px;line-height:1.5;color:#c9ccd3}
+.nav-cols a:hover,.nav-cols a.active{color:#fff}
+.nc-k{font-size:11px;color:var(--sub);letter-spacing:.04em;margin-bottom:4px;display:block}
+.header-in{align-items:flex-start!important;padding-top:18px;padding-bottom:18px}
+.hero{padding-top:120px}
+.hero-kicker{letter-spacing:.02em;text-transform:none;font-weight:500}
+.display-xl{font-size:clamp(42px,6.4vw,92px);letter-spacing:-.045em;line-height:1.02;max-width:1000px}
+.display-xl .plus{background:none;-webkit-text-fill-color:var(--lime);color:var(--lime)}
+.hero-intro{margin-top:36px;max-width:560px}
+.hero-intro .ko{margin:0;color:#d9dbe0;font-size:16px;line-height:1.75}
+.hero-intro .en{margin:10px 0 0;color:var(--sub);font-size:13px}
+.scroll-cue{display:inline-block;margin:64px 0 72px;font-size:13px;color:var(--sub);text-decoration:none;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{50%{transform:translateY(6px);opacity:.6}}
+.br-label{font-size:12px;color:var(--sub);letter-spacing:.04em;width:100%;margin-bottom:6px}
+.hero-sub-row{border-top:1px solid var(--line);padding-top:32px}
+.feat-head{display:flex;justify-content:space-between;align-items:flex-end;margin:96px 0 32px}
+.feat-head .br-label{width:auto;margin:0}
+.feat-title{margin:0;font-size:clamp(40px,5.6vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.sec-kicker{letter-spacing:.02em!important;text-transform:none!important;color:var(--sub)!important;font-weight:500!important}
+.sec-h2{letter-spacing:-.045em!important;text-transform:none!important}
+.w-cat{letter-spacing:.08em}
+.foot-big{letter-spacing:-.045em}
+.foot-cols{display:flex;gap:72px;margin:40px 0 8px;padding-top:28px;border-top:1px solid var(--line)}
+.foot-cols div{display:flex;flex-direction:column;gap:4px}
+.foot-cols a{color:#c9ccd3;text-decoration:none;font-size:13.5px}
+.foot-cols a:hover{color:#fff}
+@media (max-width:760px){.nav-cols{gap:24px}.nav-cols .nc:first-child{display:none}.feat-head{margin-top:64px}.foot-cols{gap:40px}}
 </style>
 </head>
 <body>
@@ -883,12 +916,9 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 <header class="header">
   <div class="header-in">
     <a href="#top" class="logo">YEJU STUDIO<span class="plus">+</span></a>
-    <nav class="nav en" aria-label="Main Navigation">
-      <a href="#works" class="active">Works</a>
-      <a href="#design-system">Dark Mode</a>
-      <a href="#pdf-deck">Portfolio 64P</a>
-      <a href="#lawfirm">Web &amp; Event</a>
-            <a href="#omokjang">Omokjang</a>
+    <nav class="nav nav-cols en" aria-label="Main Navigation">
+      <div class="nc"><span class="nc-k">( Index )</span><a href="#about">About</a><a href="#works" class="active">Works</a><a href="#contact">Contact</a></div>
+      <div class="nc"><span class="nc-k">( Projects )</span><a href="#design-system">Dark Mode</a><a href="#pdf-deck">Portfolio 64P</a><a href="#lawfirm">Web &amp; Event</a><a href="#omokjang">Omokjang</a></div>
     </nav>
   </div>
 </header>
@@ -896,13 +926,18 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 <main id="top" class="wrap">
   <!-- HERO + WORKS SHOWCASE -->
   <section class="hero">
-    <div class="hero-kicker en"><span class="dot"></span>UI/UX · DESIGN SYSTEM · WEB PORTFOLIO</div>
+    <div class="hero-kicker en">( UI/UX Designer — Cha Yeju )</div>
     <h1 class="display-xl">
-      DESIGNED TO<br>
-      ACTUALLY WORK<span class="plus" id="heroPlus">+</span>
+      Good design ships—<br>I draw screens that<br>survive real users<span class="plus" id="heroPlus">.</span>
     </h1>
+    <div class="hero-intro">
+      <p class="ko">화면은 개발되어 사용자 손에 닿을 때 완성된다고 생각합니다.<br>디자인 시스템부터 명세·전달 QA까지, 실제로 돌아가는 화면을 만듭니다.</p>
+      <p class="en">From design systems to handoff QA — screens built to actually work.</p>
+    </div>
+    <a href="#about" class="scroll-cue en">Scroll down ↓</a>
 
-    <div class="hero-sub-row">
+    <div id="about" class="hero-sub-row">
+      <div class="br-label en">( About )</div>
       <p class="hero-lead">
         <b>실제 개발팀과 직접 협업</b>하며 디자인 시스템·명세·전달 QA까지 실무 전 과정을 함께 만들고 있습니다.
         <b>다크모드 디자인 시스템</b>과 <b>64P 케이스 스터디</b>, <b>반응형 웹사이트</b>, <b>시즌 이벤트</b>,
@@ -918,6 +953,10 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 
     <!-- WORKS FILTER + 3-COLUMN SPOTLIGHT GRID -->
     <div id="works" class="works-head">
+      <div class="feat-head">
+        <h2 class="feat-title en">Selected<br>Works.</h2>
+        <span class="br-label en">( 06 Projects )</span>
+      </div>
       <div class="works-filter en" id="worksFilter">
         <button class="tag-btn on" data-wf="all" type="button">ALL</button>
         <button class="tag-btn" data-wf="ds" type="button">DARK MODE</button>
@@ -1004,8 +1043,8 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="design-system" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">01 / DESIGN SYSTEM &amp; COMPONENTS</div>
-        <h2 class="sec-h2">DARK MODE<br>ARCHITECTURE<span class="plus">+</span></h2>
+        <div class="sec-kicker en">( 01 ) &nbsp;Design System</div>
+        <h2 class="sec-h2">Dark Mode<br>Architecture.</h2>
       </div>
       <p class="sec-desc">
         순검정(<code>#000</code>) 면과 순백(<code>#FFF</code>) 글자를 배제하고, <b>쿨 차콜(#1C202C)</b> 기반 4단계 표면 위계(L0→L3)와
@@ -1158,8 +1197,8 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="pdf-deck" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">02 / FULL CASE STUDY ARCHIVE</div>
-        <h2 class="sec-h2">PORTFOLIO DECK<br>64 SLIDES<span class="plus">+</span></h2>
+        <div class="sec-kicker en">( 02 ) &nbsp;Case Study Archive</div>
+        <h2 class="sec-h2">Portfolio Deck<br>64 Slides.</h2>
       </div>
       <p class="sec-desc">
         리서치·IA 설계·디자인 시스템·유저 테스트까지 전 과정을 담은 <b>차예주 포트폴리오 풀 덱(64P)</b>입니다.
@@ -1207,8 +1246,8 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="lawfirm" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">03 / WEB &amp; EVENT DESIGN</div>
-        <h2 class="sec-h2">WEB &amp;<br>EVENT PAGE<span class="plus">+</span></h2>
+        <div class="sec-kicker en">( 03 ) &nbsp;Web &amp; Event</div>
+        <h2 class="sec-h2">Web &amp;<br>Event Page.</h2>
       </div>
       <p class="sec-desc">
         형사 전문 <b>법률사무소 웹사이트 리뉴얼</b>(데스크톱·모바일 반응형)과
@@ -1246,8 +1285,8 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="omokjang" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">04 / LIVE SERVICE &amp; VOC ITERATION</div>
-        <h2 class="sec-h2">OMOKJANG<br>V1 → V2 VOC<span class="plus">+</span></h2>
+        <div class="sec-kicker en">( 04 ) &nbsp;Live Service · VOC</div>
+        <h2 class="sec-h2">Omokjang<br>V1 → V2.</h2>
       </div>
       <p class="sec-desc">
         <b>V1(104화면)</b> 운영 중 모인 <b>실제 유저 VOC</b>로 <b>V2 사용성 5가지</b>를 개선했고,
@@ -1308,8 +1347,8 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
   <section id="specs" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">05 / COLLABORATION &amp; HANDOFF</div>
-        <h2 class="sec-h2">BUILT WITH<br>REAL TEAMS<span class="plus">+</span></h2>
+        <div class="sec-kicker en">( 05 ) &nbsp;Collaboration</div>
+        <h2 class="sec-h2">Built with<br>Real Teams.</h2>
       </div>
       <p class="sec-desc">
         혼자 보기 좋은 시안에서 끝나지 않고, <b>실제 개발팀과 호흡을 맞추며</b> 명세·예외·규격·QA까지 책임집니다.
@@ -1361,9 +1400,13 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-big">MAKE IT<br>WORK<span class="plus">+</span></div>
+    <div class="foot-top" id="contact">
+      <div class="foot-big">Let's make it<br>work together.</div>
       <a href="#top" class="lime-btn">BACK TO TOP ↑</a>
+    </div>
+    <div class="foot-cols en">
+      <div><span class="nc-k">( Pages )</span><a href="#about">About</a><a href="#works">Works</a><a href="#design-system">Dark Mode</a><a href="#pdf-deck">Portfolio 64P</a><a href="#lawfirm">Web &amp; Event</a><a href="#omokjang">Omokjang</a></div>
+      <div><span class="nc-k">( Links )</span><a href="https://github.com/yeju-rgb/portfolio" target="_blank" rel="noopener">GitHub ↗</a><a href="work/law-firm/" target="_blank" rel="noopener">Law Firm Site ↗</a></div>
     </div>
     <div class="foot-bot">
       <span>CHA YE JU · UI/UX Design System, VOC Iteration &amp; Web Portfolio</span>
@@ -1399,7 +1442,7 @@ window.addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const ratio = max > 0 ? window.scrollY / max : 0;
   $('scrollBar').style.width = (ratio * 100) + '%';
-  $('heroPlus').style.transform = `rotate(${(ratio * 180).toFixed(1)}deg)`;
+  // hero mark rotation removed (editorial restyle)
 }, {passive:true});
 
 const revealObs = new IntersectionObserver(entries => {
