@@ -21,10 +21,10 @@
   --surface:#0c0d10;
   --surface2:#17191d;
   --surface3:#22252b;
-  --lime:#7c6cff;
-  --accent-grad:linear-gradient(135deg,#2b4eff 0%,#6d4aff 52%,#9b51ff 100%);
-  --accent-border:#6d4aff;
-  --accent-text:#9b8cff;
+  --lime:#5b74b8;
+  --accent-grad:linear-gradient(135deg,#1e2f5c 0%,#2c4277 52%,#3b5591 100%);
+  --accent-border:#2c4277;
+  --accent-text:#93a6d4;
   --ink:#ffffff;
   --ink2:#d0d4dc;
   --sub:#838996;
@@ -108,24 +108,24 @@ img{display:block;max-width:100%}
   border-color:rgba(255,255,255,.32);color:#ffffff;transform:translateY(-1px);
 }
 .tag-btn.on{
-  background:linear-gradient(135deg,rgba(43,78,255,.84) 0%,rgba(109,74,255,.82) 52%,rgba(155,81,255,.88) 100%);
-  border-color:rgba(205,192,255,.52);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.46), 0 8px 24px rgba(109,74,255,.38);
+  background:linear-gradient(135deg,rgba(30,47,92,.84) 0%,rgba(44,66,119,.82) 52%,rgba(59,85,145,.88) 100%);
+  border-color:rgba(190,203,232,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.46), 0 8px 24px rgba(44,66,119,.38);
   color:#ffffff;font-weight:700;
 }
 
 .lime-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:linear-gradient(135deg,rgba(43,78,255,.84) 0%,rgba(109,74,255,.82) 52%,rgba(155,81,255,.88) 100%);
+  background:linear-gradient(135deg,rgba(30,47,92,.84) 0%,rgba(44,66,119,.82) 52%,rgba(59,85,145,.88) 100%);
   backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
-  border:1px solid rgba(210,198,255,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.46), 0 10px 28px rgba(109,74,255,.36);
+  border:1px solid rgba(195,207,235,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.46), 0 10px 28px rgba(44,66,119,.36);
   color:#ffffff;
   font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
   padding:10px 20px;border-radius:10px;
   transition:filter .18s var(--ease),box-shadow .2s var(--ease),transform .18s var(--ease);
 }
-.lime-btn:hover{filter:brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 12px 32px rgba(124,90,255,.48);transform:translateY(-1px)}
+.lime-btn:hover{filter:brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 12px 32px rgba(59,85,145,.48);transform:translateY(-1px)}
 
 .ghost-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -139,9 +139,9 @@ img{display:block;max-width:100%}
   transition:background .2s var(--ease),color .2s var(--ease),border-color .2s,box-shadow .2s,transform .18s var(--ease);
 }
 .ghost-btn:hover,.ghost-btn.on{
-  background:linear-gradient(135deg,rgba(43,78,255,.82) 0%,rgba(109,74,255,.80) 52%,rgba(155,81,255,.86) 100%);
-  border-color:rgba(205,192,255,.52);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.44), 0 8px 24px rgba(109,74,255,.36);
+  background:linear-gradient(135deg,rgba(30,47,92,.82) 0%,rgba(44,66,119,.80) 52%,rgba(59,85,145,.86) 100%);
+  border-color:rgba(190,203,232,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44), 0 8px 24px rgba(44,66,119,.36);
   color:#ffffff;font-weight:700;transform:translateY(-1px);
 }
 
@@ -353,9 +353,9 @@ img{display:block;max-width:100%}
 }
 .cm-tab:hover{color:var(--dm-t1);border-color:var(--dm-modal-line)}
 .cm-tab.on{
-  background:linear-gradient(135deg,rgba(43,78,255,.86) 0%,rgba(109,74,255,.84) 52%,rgba(155,81,255,.88) 100%);
-  color:#ffffff;border-color:rgba(205,192,255,.52);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 18px rgba(109,74,255,.32);
+  background:linear-gradient(135deg,rgba(30,47,92,.86) 0%,rgba(44,66,119,.84) 52%,rgba(59,85,145,.88) 100%);
+  color:#ffffff;border-color:rgba(190,203,232,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 18px rgba(44,66,119,.32);
 }
 .cm-wrap{overflow-x:auto;border:1px solid var(--dm-line);border-radius:10px}
 .cm-table{width:100%;border-collapse:collapse;font-size:12px;min-width:740px}
@@ -402,18 +402,18 @@ img{display:block;max-width:100%}
   display:flex;flex-direction:column;gap:12px;cursor:pointer;
   transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease);
 }
-.voc-card:hover{border-color:rgba(155,140,255,.45);transform:translateY(-3px)}
+.voc-card:hover{border-color:rgba(147,166,212,.45);transform:translateY(-3px)}
 .voc-card.on{
-  background:linear-gradient(180deg,rgba(109,74,255,.16) 0%,rgba(43,78,255,.05) 100%);
-  border-color:rgba(155,140,255,.62);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 36px rgba(109,74,255,.2);
+  background:linear-gradient(180deg,rgba(44,66,119,.16) 0%,rgba(30,47,92,.05) 100%);
+  border-color:rgba(147,166,212,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 36px rgba(44,66,119,.2);
 }
 .voc-card.in-prog{
   cursor:default;
-  border-style:dashed;border-color:rgba(155,140,255,.34);
-  background:linear-gradient(180deg,rgba(109,74,255,.07) 0%,rgba(255,255,255,.015) 100%);
+  border-style:dashed;border-color:rgba(147,166,212,.34);
+  background:linear-gradient(180deg,rgba(44,66,119,.07) 0%,rgba(255,255,255,.015) 100%);
 }
-.voc-card.in-prog:hover{transform:none;border-color:rgba(155,140,255,.45)}
+.voc-card.in-prog:hover{transform:none;border-color:rgba(147,166,212,.45)}
 .voc-badge.is-wip{
   background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.45);color:#fcd34d;
 }
@@ -421,7 +421,7 @@ img{display:block;max-width:100%}
   display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
   font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   padding:4px 10px;border-radius:8px;
-  background:rgba(109,74,255,.18);border:1px solid rgba(155,140,255,.35);color:#c4b8ff;
+  background:rgba(44,66,119,.18);border:1px solid rgba(147,166,212,.35);color:#c4b8ff;
 }
 .voc-card h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#fff}
 .voc-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--ink2);line-height:1.6}
@@ -452,8 +452,8 @@ img{display:block;max-width:100%}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.45);
 }
 .deck-overlay-nav button:hover{
-  background:linear-gradient(135deg,rgba(43,78,255,.88) 0%,rgba(109,74,255,.86) 52%,rgba(155,81,255,.9) 100%);
-  border-color:rgba(210,198,255,.55);
+  background:linear-gradient(135deg,rgba(30,47,92,.88) 0%,rgba(44,66,119,.86) 52%,rgba(59,85,145,.9) 100%);
+  border-color:rgba(195,207,235,.55);
 }
 .deck-foot{
   display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
@@ -474,7 +474,7 @@ img{display:block;max-width:100%}
   transition:opacity .16s,border-color .16s,transform .16s;
 }
 .deck-th:hover{opacity:.88;transform:translateY(-2px)}
-.deck-th.on{opacity:1;border-color:#9b8cff;box-shadow:0 0 0 1px #6d4aff}
+.deck-th.on{opacity:1;border-color:#93a6d4;box-shadow:0 0 0 1px #2c4277}
 .deck-th img{width:100%;height:100%;object-fit:cover}
 .deck-th span{
   position:absolute;left:4px;bottom:4px;font-size:9.5px;font-weight:700;
@@ -678,9 +678,9 @@ img{display:block;max-width:100%}
   padding:11px 13px;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .16s;
 }
 .ev-card:hover,.ev-card.active{
-  background:linear-gradient(135deg,rgba(43,78,255,.84) 0%,rgba(109,74,255,.82) 52%,rgba(155,81,255,.88) 100%);
-  color:#ffffff;border-color:rgba(205,192,255,.52);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42), 0 8px 20px rgba(109,74,255,.32);
+  background:linear-gradient(135deg,rgba(30,47,92,.84) 0%,rgba(44,66,119,.82) 52%,rgba(59,85,145,.88) 100%);
+  color:#ffffff;border-color:rgba(190,203,232,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42), 0 8px 20px rgba(44,66,119,.32);
   transform:translateY(-1px);
 }
 .ev-card.p1{border-left:2px solid #ff3b3b}
@@ -823,17 +823,17 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
 }
 
 /* ===================== 3D · REFINED LAYER (12-14) ===================== */
-body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(43,78,255,.14),transparent 60%),#000}
+body{background:radial-gradient(1200px 700px at 85% -10%,rgba(44,66,119,.20),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(30,47,92,.14),transparent 60%),#000}
 .hero{position:relative}
 .hero::before{content:"";position:absolute;right:-6%;top:-40px;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(155,81,255,.55) 22%,rgba(43,78,255,.35) 48%,transparent 70%);filter:blur(6px);opacity:.55;animation:orb 14s ease-in-out infinite alternate}
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(59,85,145,.55) 22%,rgba(30,47,92,.35) 48%,transparent 70%);filter:blur(6px);opacity:.55;animation:orb 14s ease-in-out infinite alternate}
 @keyframes orb{to{transform:translate(-40px,30px) scale(1.06)}}
-.display-xl{background:linear-gradient(180deg,#fff 0%,#fff 55%,#b9b3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 40px rgba(109,74,255,.25))}
+.display-xl{background:linear-gradient(180deg,#fff 0%,#fff 55%,#b7c3e0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 40px rgba(44,66,119,.25))}
 .works-grid{perspective:1400px}
 .w-card,.tilt{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
 .w-card{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 20px 50px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.08)}
-.w-card:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 40px 80px -24px rgba(109,74,255,.45),0 0 0 1px rgba(155,140,255,.35)}
+.w-card:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 40px 80px -24px rgba(44,66,119,.45),0 0 0 1px rgba(147,166,212,.35)}
 .w-card .w-thumb{transform:translateZ(30px)}
 .w-card .w-body{transform:translateZ(18px)}
 .w-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
@@ -914,7 +914,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .modal .modal-box{transform:translateY(12px) scale(.985);transition:transform .28s var(--ease);border-radius:16px;overflow:hidden}
 .modal.open:not(.closing) .modal-box{transform:none}
 #modalClose{cursor:pointer;position:relative;z-index:2}
-#modalClose:focus-visible,.tag-btn:focus-visible,a:focus-visible{outline:2px solid #9b8cff;outline-offset:3px}
+#modalClose:focus-visible,.tag-btn:focus-visible,a:focus-visible{outline:2px solid #93a6d4;outline-offset:3px}
 .w-card,.tilt{transition:transform .5s var(--ease),box-shadow .35s ease!important}
 .w-card .w-thumb img{transition:transform .6s var(--ease)}
 .w-card:hover .w-thumb img{transform:scale(1.03)}
@@ -960,10 +960,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         그리고 <b>오목장 실제 VOC 개선</b>까지 앱과 웹을 오가며 다양하게 도전하고 있습니다.
       </p>
       <div class="hero-metrics">
-        <div class="hm"><div class="v">13<span>P</span></div><div class="k en">DARK MODE PAGES</div></div>
-        <div class="hm"><div class="v">V1<span>→V2</span></div><div class="k en">OMOKJANG VOC</div></div>
-        <div class="hm"><div class="v">RWD<span>WEB</span></div><div class="k en">WEBSITE REDESIGN</div></div>
-        <div class="hm"><div class="v">64<span>P</span></div><div class="k en">PORTFOLIO DECK</div></div>
+        <div class="hm"><div class="v">13<span>P</span></div><div class="k en">다크모드 페이지</div></div>
+        <div class="hm"><div class="v">V1<span>→V2</span></div><div class="k en">오목장 VOC 개선</div></div>
+        <div class="hm"><div class="v">RWD<span>WEB</span></div><div class="k en">반응형 웹사이트</div></div>
+        <div class="hm"><div class="v">64<span>P</span></div><div class="k en">포트폴리오</div></div>
       </div>
     </div>
 
@@ -974,12 +974,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         <span class="br-label en">( 프로젝트 6개 )</span>
       </div>
       <div class="works-filter en" id="worksFilter">
-        <button class="tag-btn on" data-wf="all" type="button">ALL</button>
-        <button class="tag-btn" data-wf="ds" type="button">DARK MODE</button>
-        <button class="tag-btn" data-wf="deck" type="button">PORTFOLIO 64P</button>
-        <button class="tag-btn" data-wf="web" type="button">WEBSITE</button>
-        <button class="tag-btn" data-wf="event" type="button">EVENT</button>
-        <button class="tag-btn" data-wf="omok" type="button">OMOKJANG</button>
+        <button class="tag-btn on" data-wf="all" type="button">전체</button>
+        <button class="tag-btn" data-wf="ds" type="button">다크모드</button>
+        <button class="tag-btn" data-wf="deck" type="button">포트폴리오 64P</button>
+        <button class="tag-btn" data-wf="web" type="button">웹사이트</button>
+        <button class="tag-btn" data-wf="event" type="button">이벤트</button>
+        <button class="tag-btn" data-wf="omok" type="button">오목장</button>
       </div>
 
       <div class="works-grid" id="worksGrid">
@@ -989,7 +989,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">DESIGN SYSTEM · 01</div>
+            <div class="w-cat en">디자인 시스템 · 01</div>
             <h3>다크모드 시스템 &amp; 실시간 색상 대응표</h3>
             <p>#1C202C 표면 위계(L0~L3) · 라이트↔다크 41행 1:1 매핑 · 전체 13페이지 적용</p>
           </div>
@@ -1000,7 +1000,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">APP DARK MODE · 02</div>
+            <div class="w-cat en">앱 다크모드 · 02</div>
             <h3>전체 13개 페이지 다크모드 전환 · QA</h3>
             <p>홈·매치채팅·올킬·계산기·랭킹·커뮤니티·오목장 전수 변환 및 예외 유지 규칙 수립</p>
           </div>
@@ -1011,7 +1011,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">CASE STUDY DECK · 03</div>
+            <div class="w-cat en">케이스 스터디 · 03</div>
             <h3>포트폴리오 풀 아카이브 64P</h3>
             <p>삼성카드 모니모 · KBO 공식 앱 리뉴얼 · Canon RF 렌즈 월드 전 슬라이드 인터랙티브 뷰어</p>
           </div>
@@ -1022,7 +1022,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">WEBSITE · 04</div>
+            <div class="w-cat en">웹사이트 · 04</div>
             <h3>법률사무소 웹사이트 리뉴얼</h3>
             <p>수사 단계별 업무분야 · 성공사례 상세 창 · 온라인 상담 · 데스크톱/모바일 반응형</p>
           </div>
@@ -1033,7 +1033,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">EVENT · 05</div>
+            <div class="w-cat en">이벤트 · 05</div>
             <h3>크리스마스 출석 이벤트</h3>
             <p>앱 이벤트 메인 페이지 · 출석 현황 · 달력 · 경품 · 3배수 WebP 개발 전달</p>
           </div>
@@ -1044,7 +1044,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">VOC ITERATION · 06</div>
+            <div class="w-cat en">VOC 개선 · 06</div>
             <h3>오목장 실서비스 · V1 → V2 VOC 개선</h3>
             <p>V1 104화면 구축 · 실제 VOC 반영 V2 5대 개선 완료 · V3(낮 도장깨기·밤 대결) 진행 중</p>
           </div>
