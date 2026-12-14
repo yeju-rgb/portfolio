@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{
-  --navy:#0B2B45; --navy2:#071E33; --navy3:#123B5C;
+:root{--r3:4px;
+  --navy:#16283A; --navy2:#0E1B28; --navy3:#22384C;
   --ink:#111827; --body:#374151; --gray:#6B7280; --dim:#9CA3AF;
   --line:#E5E7EB; --bg:#F4F6F8; --white:#fff;
   --sans:"Pretendard",-apple-system,system-ui,"Helvetica Neue","Segoe UI",sans-serif;
@@ -85,7 +85,7 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 .hero .media{position:absolute;inset:0}
 .hero .media img,.hero .media video{width:100%;height:100%;object-fit:cover}
 .hero .media video{position:absolute;inset:0}
-.hero .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,51,.35) 0%,rgba(7,30,51,.25) 50%,rgba(7,30,51,.75) 100%)}
+.hero .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,40,.35) 0%,rgba(14,27,40,.25) 50%,rgba(14,27,40,.75) 100%)}
 .hero .in{position:relative;padding:0 32px;max-width:1500px}
 .hero .tag{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);font-size:13.5px;letter-spacing:.04em;backdrop-filter:blur(8px);margin-bottom:28px}
 .hero .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
@@ -130,7 +130,7 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 
 /* lawyer */
 .lawyer .grid{display:grid;grid-template-columns:minmax(380px,600px) 1fr;gap:clamp(48px,6.25vw,120px);align-items:center}
-.lcard{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(180deg,#1A4B70 0%,#0B2B45 60%,#071E33 100%)}
+.lcard{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(180deg,#2A4257 0%,#16283A 60%,#0E1B28 100%)}
 .lcard .wm{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-family:var(--serif);font-size:clamp(90px,9vw,170px);color:rgba(255,255,255,.07);letter-spacing:.02em;line-height:1;pointer-events:none}
 .lcard img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:none}
 .lcard .cap{position:absolute;left:32px;top:32px;color:#fff}
@@ -148,8 +148,8 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 
 /* why */
 .why{position:relative;color:#fff;overflow:hidden}
-.why .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1546874177-9e664107314e?q=80&w=2400&auto=format&fit=crop") center/cover no-repeat}
-.why .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,30,51,.95) 0%,rgba(7,30,51,.82) 55%,rgba(7,30,51,.7) 100%)}
+.why .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1546874177-9e664107314e?q=80&w=1400&auto=format&fit=crop") center/cover no-repeat}
+.why .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,27,40,.95) 0%,rgba(14,27,40,.82) 55%,rgba(14,27,40,.7) 100%)}
 .why .wrap{position:relative}
 .why h2{color:#fff}
 .why .sub{color:rgba(255,255,255,.7);max-width:560px;font-size:18px}
@@ -163,7 +163,7 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 /* cases */
 .cases .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .ccard{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:#fff;transition:.3s;display:flex;flex-direction:column}
-.ccard:hover{box-shadow:0 20px 50px rgba(11,43,69,.1);transform:translateY(-4px)}
+.ccard:hover{box-shadow:0 20px 50px rgba(22,40,58,.1);transform:translateY(-4px)}
 .ccard figure{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--bg)}
 .ccard img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .ccard:hover img{transform:scale(1.04)}
@@ -181,7 +181,7 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 .insight .ttl small{display:block;font-family:var(--sans);font-size:15px;color:var(--gray);letter-spacing:0;margin-top:14px}
 .insight .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .icard{background:#fff;border-radius:var(--r2);padding:36px 38px 40px;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transition:.3s}
-.icard:hover{box-shadow:0 20px 50px rgba(11,43,69,.08);transform:translateY(-4px)}
+.icard:hover{box-shadow:0 20px 50px rgba(22,40,58,.08);transform:translateY(-4px)}
 .icard .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);letter-spacing:.04em}
 .icard h3{font-size:clamp(22px,1.5vw,28px);line-height:1.35}
 .icard p{color:var(--body);font-size:15.5px}
@@ -202,8 +202,8 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 .f .agree input{width:16px;height:16px;margin-top:3px}
 .f .pill{width:100%;justify-content:center;margin-top:6px;padding:18px}
 .loc{border-radius:var(--r2);overflow:hidden;position:relative;background:var(--navy);color:#fff;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end}
-.loc .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1532649097480-b67d52743b69?q=80&w=1600&auto=format&fit=crop") center/cover;opacity:.55}
-.loc .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,51,.1),rgba(7,30,51,.95))}
+.loc .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1532649097480-b67d52743b69?q=80&w=1400&auto=format&fit=crop") center/cover;opacity:.55}
+.loc .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,40,.1),rgba(14,27,40,.95))}
 .loc .in{position:relative;padding:clamp(32px,2.9vw,52px)}
 .loc h3{font-size:26px;margin:14px 0 22px}
 .loc dl{display:grid;grid-template-columns:90px 1fr;gap:10px 16px;font-size:15.5px}
@@ -222,7 +222,7 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 
 /* quick */
 .quick{position:fixed;right:24px;bottom:24px;z-index:40;display:grid;gap:8px}
-.quick a{width:64px;padding:12px 0 10px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;gap:4px;font-size:11px;font-weight:600;box-shadow:0 10px 30px rgba(7,30,51,.25);transition:.2s}
+.quick a{width:64px;padding:12px 0 10px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;gap:4px;font-size:11px;font-weight:600;box-shadow:0 10px 30px rgba(14,27,40,.25);transition:.2s}
 .quick a:hover{background:var(--navy3)}
 .quick a.k{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .quick a.top{background:#fff;color:var(--navy);border:1px solid var(--line);padding:10px 0}
@@ -263,7 +263,7 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 
 /* ===== 12/01 피드백 반영 ===== */
 /* 히어로 설명 글씨 잘 보이게 */
-.hero .media::after{background:radial-gradient(ellipse 60% 50% at 50% 52%,rgba(7,30,51,.55) 0%,rgba(7,30,51,0) 100%),linear-gradient(180deg,rgba(7,30,51,.45) 0%,rgba(7,30,51,.35) 50%,rgba(7,30,51,.8) 100%)}
+.hero .media::after{background:radial-gradient(ellipse 60% 50% at 50% 52%,rgba(14,27,40,.55) 0%,rgba(14,27,40,0) 100%),linear-gradient(180deg,rgba(14,27,40,.45) 0%,rgba(14,27,40,.35) 50%,rgba(14,27,40,.8) 100%)}
 .hero p{color:#fff;font-size:clamp(17px,1.2vw,21px);font-weight:500;line-height:1.7;text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 18px rgba(0,0,0,.4)}
 /* 상담 신청 버튼: 테두리를 따라 빛이 도는 효과 */
 .pill.spin{position:relative;overflow:hidden;isolation:isolate;border-color:transparent;background:transparent;--fill:var(--navy)}
@@ -290,9 +290,148 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 .bcard li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:1.5px;background:var(--navy)}
 @media (max-width:1024px){.biz-grid{grid-template-columns:1fr}.bcard>div{padding:24px 22px 28px}}
 /* 성공사례: 처분 결과를 가운데 크게 */
-.ccard figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,51,.35),rgba(7,30,51,.6));transition:.4s}
+.ccard figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,40,.35),rgba(14,27,40,.6));transition:.4s}
 .ccard .res{left:0;top:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:none;border-radius:0;padding:0 20px;color:#fff;font-size:clamp(28px,2.5vw,44px);font-weight:800;letter-spacing:-.02em;text-align:center;text-shadow:0 2px 20px rgba(0,0,0,.35)}
 @media (max-width:768px){.ccard .res{font-size:26px}}
+
+/* ===== 12/14 사건 단계 탭 분리 시안 ===== */
+.tabs{display:flex;gap:0;align-items:flex-end}
+.grp{display:flex;flex-direction:column}
+.gbtns{display:flex;gap:6px}
+.glabel{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--dim);padding:0 22px 2px}
+.g1 .glabel{color:var(--navy)}
+.g2 .glabel{color:#4B7BA3}
+.g2 button.on{color:#2F6690;border-color:#2F6690}
+.side-switch{display:none}
+/* A: 한 줄 + 세로 구분선 */
+/* B: 입장 먼저 고르기 */
+/* C: 두 줄 알약 */
+body.vc .tabs{flex-direction:column;align-items:stretch;gap:12px;border-bottom:0;background:#fff;border-radius:var(--r);padding:22px 26px;overflow:visible}
+body.vc .grp{flex-direction:row;align-items:center;gap:20px}
+body.vc .grp+.grp{padding-top:12px;border-top:1px dashed var(--line)}
+body.vc .glabel{width:110px;flex:none;padding:0;font-size:14px;letter-spacing:0}
+body.vc .gbtns{flex-wrap:wrap;gap:8px}
+body.vc .tabs button{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;margin:0}
+body.vc .g1 button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+body.vc .g2 button.on{background:#2F6690;border-color:#2F6690;color:#fff}
+@media (max-width:760px){
+ body.vc .grp{flex-direction:column;align-items:flex-start;gap:10px}
+ body.vc .glabel{width:auto}
+}
+
+/* ===== 12/14 디자인 요소 추가 ===== */
+.tabs button{display:inline-flex;align-items:center;gap:8px}
+.ti{width:18px;height:18px;flex:none;opacity:.7}
+.tabs button.on .ti{opacity:1}
+.glabel{display:flex;align-items:center;gap:6px}
+.glabel i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.glabel em{font-style:normal;font-size:11px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-grid;place-items:center;background:currentColor;color:#fff}
+.glabel em{background:rgba(22,40,58,.1);color:var(--navy)}
+.g2 .glabel em{background:rgba(47,102,144,.12);color:#2F6690}
+.panel{position:relative}
+.panel figure{position:relative}
+.ftag{position:absolute;z-index:2;left:20px;top:20px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;color:#fff;background:rgba(22,40,58,.85);backdrop-filter:blur(8px)}
+.ftag.g2t{background:rgba(47,102,144,.88)}
+.panel.g2p .num{color:#2F6690}
+.panel.g2p li::before{background:#2F6690}
+.panel.g2p .chips span{background:#EAF1F7;border-color:#D3E2EE;color:#2F6690}
+/* 시안별 */
+body.vc .tabs{box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(22,40,58,.06)}
+body.vc .tabs button:hover{border-color:var(--navy)}
+body.vc .tabs button.on .ti{color:#fff}
+body.vc .glabel{width:150px}
+@media (max-width:760px){.ftag{left:12px;top:12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){}
+
+/* ===== 12/14 C안 확정 · 계층 정리 ===== */
+body.vc .tabs{gap:0;padding:8px 24px;margin-bottom:36px;border:1px solid var(--line);box-shadow:none}
+body.vc .grp{gap:16px;padding:12px 0}
+body.vc .grp+.grp{padding-top:12px;border-top:1px solid var(--line)}
+body.vc .glabel{width:128px;font-size:13px;font-weight:600}
+body.vc .glabel em{font-size:10.5px;min-width:16px;height:16px;padding:0 4px}
+body.vc .gbtns{gap:6px}
+body.vc .tabs button{padding:7px 14px;font-size:14px;font-weight:500;gap:6px;color:var(--body);background:transparent}
+body.vc .tabs button.on{font-weight:600}
+body.vc .ti{width:15px;height:15px}
+.ftag{font-size:12px;font-weight:600;padding:6px 11px;left:16px;top:16px}
+@media (max-width:760px){
+ body.vc .tabs{padding:6px 16px;margin-bottom:28px}
+ body.vc .grp{flex-direction:column;align-items:stretch;gap:8px;padding:12px 0}
+ body.vc .gbtns{flex-wrap:wrap}
+ body.vc .tabs button{padding:6px 11px;font-size:13px}
+ body.vc .ti{width:14px;height:14px}
+ .ftag{left:12px;top:12px;font-size:11.5px;padding:5px 10px}
+}
+
+/* ===== 12/14 업무분야 카드 호버 반전 ===== */
+.bcard{transition:background .35s,border-color .35s,box-shadow .35s}
+.bcard h3,.bcard p,.bcard li,.bcard .chips span{transition:color .35s,background .35s,border-color .35s}
+.bcard li::before{transition:background .35s}
+.bcard:hover{background:var(--navy);border-color:var(--navy);box-shadow:0 18px 40px rgba(22,40,58,.18)}
+.bcard:hover h3{color:#fff}
+.bcard:hover p,.bcard:hover li{color:rgba(255,255,255,.78)}
+.bcard:hover li::before{background:#fff}
+.bcard:hover .chips span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+@media (hover:none){.bcard:hover{background:#fff;border-color:var(--line);box-shadow:none}.bcard:hover h3{color:var(--ink)}.bcard:hover p,.bcard:hover li{color:var(--body)}.bcard:hover li::before{background:var(--navy)}.bcard:hover .chips span{background:var(--bg);border-color:var(--line);color:var(--body)}}
+
+/* ===== 12/14 탭 영역 다듬기: 카드 박스 제거, 남색 한 가지로 ===== */
+body.vc .tabs{background:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:0;box-shadow:none}
+body.vc .grp{padding:18px 0;gap:24px}
+body.vc .grp+.grp{border-top:1px solid var(--line);padding-top:18px}
+body.vc .glabel{width:160px;display:block;font-size:15px;font-weight:700;color:var(--ink)!important}
+body.vc .glabel small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:13px;color:var(--gray);margin-bottom:2px;letter-spacing:0}
+body.vc .tabs button{border:0;background:rgba(22,40,58,.05);color:var(--body);padding:8px 15px}
+body.vc .tabs button:hover{border:0;background:rgba(22,40,58,.1);color:var(--navy)}
+body.vc .g1 button.on,body.vc .g2 button.on{background:var(--navy);color:#fff}
+.ftag.g2t{background:rgba(255,255,255,.92);color:var(--navy)}
+.panel.g2p .num{color:var(--navy)}
+.panel.g2p li::before{background:var(--navy)}
+.panel.g2p .chips span{background:var(--bg);border-color:var(--line);color:var(--body)}
+@media (max-width:760px){body.vc .grp{gap:10px;padding:14px 0}body.vc .glabel{width:auto}}
+
+/* ===== 12/14 About 라운드 줄이기 ===== */
+.about .facts li{border-radius:12px}
+.collage figure{border-radius:12px}
+@media (min-width:1025px){.about .grid{grid-template-columns:1.15fr 1fr;gap:clamp(40px,4vw,72px)}.collage{gap:14px}}
+
+/* ===== 12/14 라운드 통일: 큰 사진 8 · 카드 6 · 버튼/태그 4 ===== */
+:root{--r:6px;--r2:8px}
+.about .facts li{border-radius:6px}
+.collage figure{border-radius:8px}
+.pill,.pill.spin::after,.pm-cta a{border-radius:var(--r3)}
+.pill.spin::after{border-radius:2px}
+.chips span,.pm-tags li,.hero .tag,.ccard .res,.ftag,body.vc .tabs button{border-radius:var(--r3)}
+.burger,.quick a,.f input,.f select,.f textarea{border-radius:6px}
+@media (max-width:767px){.pm-box{border-radius:8px 8px 0 0}}
+
+/* ===== 12/14 간격 축소 · About 블랙 반전 ===== */
+.sec{padding:clamp(72px,6.4vw,120px) 0}
+.about{background:#0E1B28;color:#fff}
+.about h2{color:#fff}
+.about p{color:rgba(255,255,255,.62)}
+.about .facts li{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.about .facts b{color:#fff}
+.about .facts span{color:rgba(255,255,255,.5)}
+.about .collage figure{background:#16283A}
+
+
+/* ===== 12/14 About 스크롤·호버 효과 ===== */
+.about .ab{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.about.in .ab{opacity:1;transform:none}
+.about .collage figure{--py:0px;transition:opacity 1s cubic-bezier(.2,.7,.2,1),clip-path 1.1s cubic-bezier(.2,.7,.2,1),box-shadow .5s;clip-path:inset(100% 0 0 0);opacity:.4;position:relative}
+.about.in .collage figure{clip-path:inset(0 0 0 0);opacity:1}
+.about .collage figure:nth-child(1){transform:translateY(calc(60px + var(--py)))}
+.about .collage figure:nth-child(2){transform:translateY(var(--py))}
+.about .collage figure:nth-child(3){transform:translateY(calc(-60px + var(--py)))}
+.about .collage img{filter:grayscale(.35) brightness(.85);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.about .collage figure:hover img{transform:scale(1.07);filter:none}
+.about .collage figure:hover{box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.about .collage:hover figure:not(:hover) img{filter:grayscale(.8) brightness(.55)}
+.about .facts li{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s}
+.about .facts li:hover{transform:translateY(-4px);background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35)}
+.about .facts li b{position:relative}
+@media (max-width:760px){.about .collage figure:nth-child(1){transform:translateY(calc(30px + var(--py)))}.about .collage figure:nth-child(3){transform:translateY(calc(-30px + var(--py)))}}
+@media (prefers-reduced-motion:reduce){.about .ab,.about .collage figure{opacity:1;transform:none!important;clip-path:none;transition:none}}
 </style>
 
 <style id="post-modal-css">
@@ -371,8 +510,8 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 <!-- 1. HERO -->
 <section class="hero full">
   <div class="media">
-    <img src="https://images.unsplash.com/photo-1546874177-9e664107314e?q=80&w=2400&auto=format&fit=crop" alt="">
-    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1546874177-9e664107314e?q=80&w=2400&auto=format&fit=crop">
+    <img src="https://images.unsplash.com/photo-1546874177-9e664107314e?q=80&w=1400&auto=format&fit=crop" alt="">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1546874177-9e664107314e?q=80&w=1400&auto=format&fit=crop">
       <source src="https://videos.pexels.com/video-files/31251626/13346678_1920_1080_30fps.mp4" type="video/mp4">
     </video>
   </div>
@@ -389,23 +528,23 @@ h3{font-size:clamp(22px,1.4vw,27px)}
 </section>
 
 <!-- 2. ABOUT -->
-<section class="sec about" id="about">
+<section class="sec about dark" id="about">
   <div class="wrap">
     <div class="grid">
       <div>
-        <p class="label">About Us</p>
-        <h2>정확한 분석 위에 세워진 변호,<br>대형로펌의 전략을 개인 의뢰인에게<br>OO이 만들어갑니다</h2>
-        <p>형사 사건은 첫 조사에서 방향이 정해집니다. OO은 사건을 맡은 대표변호사가 조사 동석부터 선고까지 직접 진행하며, 수사기관의 시선을 아는 경험으로 한 발 앞서 준비합니다.</p>
-        <ul class="facts">
+        <p class="label ab" style="transition-delay:0s">About Us</p>
+        <h2 class="ab" style="transition-delay:.1s">정확한 분석 위에 세워진 변호,<br>대형로펌의 전략을 개인 의뢰인에게<br>OO이 만들어갑니다</h2>
+        <p class="ab" style="transition-delay:.2s">형사 사건은 첫 조사에서 방향이 정해집니다. OO은 사건을 맡은 대표변호사가 조사 동석부터 선고까지 직접 진행하며, 수사기관의 시선을 아는 경험으로 한 발 앞서 준비합니다.</p>
+        <ul class="facts ab" style="transition-delay:.3s">
           <li><b>형사전문변호사 등록</b><span>대한변호사협회 공식 등록</span></li>
           <li><b>대형로펌 대표변호사 역임</b><span>대형 법무법인 기업자문센터장</span></li>
           <li><b>수사·재판 양쪽 경험</b><span>검사직무대리 · 국선변호인</span></li>
         </ul>
       </div>
       <div class="collage">
-        <figure><img src="https://images.unsplash.com/photo-1767972463877-b64ba4283cd0?q=80&w=900&auto=format&fit=crop" alt=""></figure>
-        <figure><img src="https://images.unsplash.com/photo-1780396070926-5abdd2a7928a?q=80&w=900&auto=format&fit=crop" alt=""></figure>
-        <figure><img src="https://images.unsplash.com/photo-1638537690617-ebc561143de0?q=80&w=900&auto=format&fit=crop" alt=""></figure>
+        <figure style="transition-delay:.15s"><img src="https://images.unsplash.com/photo-1767972463877-b64ba4283cd0?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+        <figure style="transition-delay:.3s"><img src="https://images.unsplash.com/photo-1780396070926-5abdd2a7928a?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+        <figure style="transition-delay:.45s"><img src="https://images.unsplash.com/photo-1638537690617-ebc561143de0?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
       </div>
     </div>
   </div>
@@ -422,13 +561,21 @@ h3{font-size:clamp(22px,1.4vw,27px)}
       <p>지금 어느 단계에 있든, 그 단계에서 가장 먼저 해야 할 일부터 함께 준비합니다.</p>
     </div>
     <div class="tabs" id="tabs">
-      <button class="on" data-t="0">수사 단계</button>
-      <button data-t="1">구속·영장·보석</button>
-      <button data-t="2">재판·항소</button>
+      <div class="grp g1 on"><span class="glabel"><small>For the accused</small>피의자·피고인</span><div class="gbtns">
+        <button class="on" data-t="0"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>수사 단계</button>
+        <button data-t="1"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>구속·영장·보석</button>
+        <button data-t="2"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>재판·항소</button>
+      </div></div>
+      <div class="grp g2"><span class="glabel"><small>For the victim</small>피해자·고소인</span><div class="gbtns">
+        <button data-t="3"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>고소·고발</button>
+        <button data-t="4"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg>조사 동행</button>
+        <button data-t="5"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>이의신청·항고·재정신청</button>
+        <button data-t="6"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2.1 2.1 0 0 0-3 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a4 4 0 0 0 2.6.6H22v8"/><path d="m21 15-6-6M2 4h3l7.5 7.5a1 1 0 0 1-3 3L7 12H2"/></svg>합의 대리</button>
+      </div></div>
     </div>
     <div class="panels">
-      <article class="panel on">
-        <figure><img src="https://images.unsplash.com/photo-1638537690581-dc2192bfc7dd?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+      <article class="panel on g1p">
+        <figure><span class="ftag g1t">피의자·피고인 대응</span><img src="https://images.unsplash.com/photo-1638537690581-dc2192bfc7dd?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
         <div>
           <span class="num">01 — INVESTIGATION</span>
           <h3>경찰·검찰 조사</h3>
@@ -437,8 +584,8 @@ h3{font-size:clamp(22px,1.4vw,27px)}
           <div class="chips"><span>피의자 조사</span><span>진술 거부권</span><span>증거보전</span><span>불기소</span></div>
         </div>
       </article>
-      <article class="panel">
-        <figure><img src="https://images.unsplash.com/photo-1780396209853-a771d772e56d?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+      <article class="panel g1p">
+        <figure><span class="ftag g1t">피의자·피고인 대응</span><img src="https://images.unsplash.com/photo-1780396209853-a771d772e56d?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
         <div>
           <span class="num">02 — DETENTION</span>
           <h3>영장실질심사·보석</h3>
@@ -447,14 +594,54 @@ h3{font-size:clamp(22px,1.4vw,27px)}
           <div class="chips"><span>영장실질심사</span><span>구속적부심</span><span>보석</span></div>
         </div>
       </article>
-      <article class="panel">
-        <figure><img src="https://images.unsplash.com/photo-1758541213979-fe8c9996e197?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+      <article class="panel g1p">
+        <figure><span class="ftag g1t">피의자·피고인 대응</span><img src="https://images.unsplash.com/photo-1758541213979-fe8c9996e197?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
         <div>
           <span class="num">03 — TRIAL</span>
           <h3>공판·항소</h3>
           <p>법정에서는 증거와 논리로 싸웁니다. 공판 변론부터 양형, 항소심 무죄까지 포기하지 않는 변호를 이어갑니다.</p>
           <ul><li>공판 변론과 증인신문</li><li>양형 자료 수집과 재판부 설득</li><li>항소·상고심 대응</li></ul>
           <div class="chips"><span>공판</span><span>양형</span><span>항소심</span><span>무죄</span></div>
+        </div>
+      </article>
+      <article class="panel g2p">
+        <figure><span class="ftag g2t">피해자·고소인 대응</span><img src="https://images.unsplash.com/photo-1767972463877-b64ba4283cd0?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+        <div>
+          <span class="num">04 — COMPLAINT</span>
+          <h3>고소·고발</h3>
+          <p>피해 사실이 수사로 이어지려면 처음 내는 고소장이 정확해야 합니다. 사실관계와 증거를 정리해 수사기관이 바로 움직일 수 있는 고소장을 준비합니다.</p>
+          <ul><li>피해 사실 정리와 적용 죄명 검토</li><li>고소장·고발장 작성과 제출</li><li>증거 자료 정리와 보완</li></ul>
+          <div class="chips"><span>고소장</span><span>고발</span><span>증거 정리</span></div>
+        </div>
+      </article>
+      <article class="panel g2p">
+        <figure><span class="ftag g2t">피해자·고소인 대응</span><img src="https://images.unsplash.com/photo-1780396070926-5abdd2a7928a?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+        <div>
+          <span class="num">05 — ACCOMPANY</span>
+          <h3>조사 동행</h3>
+          <p>피해자 조사도 혼자 받기 어렵습니다. 변호인이 조사에 함께 들어가 진술을 돕고, 필요한 보호 조치를 요청합니다.</p>
+          <ul><li>피해자·참고인 조사 동행</li><li>진술 준비와 사실관계 정리</li><li>신변 보호 등 필요한 조치 요청</li></ul>
+          <div class="chips"><span>피해자 조사</span><span>참고인 조사</span><span>진술 조력</span></div>
+        </div>
+      </article>
+      <article class="panel g2p">
+        <figure><span class="ftag g2t">피해자·고소인 대응</span><img src="https://images.unsplash.com/photo-1638537690617-ebc561143de0?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+        <div>
+          <span class="num">06 — OBJECTION</span>
+          <h3>이의신청·항고·재정신청</h3>
+          <p>불송치·불기소로 끝났다고 끝난 것이 아닙니다. 결정 이유를 검토해 이의신청과 항고, 재정신청으로 다시 판단을 받습니다.</p>
+          <ul><li>경찰 불송치 결정 이의신청</li><li>검찰 불기소 처분 항고</li><li>법원 재정신청</li></ul>
+          <div class="chips"><span>불송치 이의신청</span><span>항고</span><span>재정신청</span></div>
+        </div>
+      </article>
+      <article class="panel g2p">
+        <figure><span class="ftag g2t">피해자·고소인 대응</span><img src="https://images.unsplash.com/photo-1585862705417-671ae64f0eb7?q=80&w=1400&auto=format&fit=crop" alt=""></figure>
+        <div>
+          <span class="num">07 — SETTLEMENT</span>
+          <h3>합의 대리</h3>
+          <p>상대방과 직접 마주하지 않아도 됩니다. 변호인이 대신 협의해 피해에 맞는 합의 조건을 끌어내고 합의서까지 정리합니다.</p>
+          <ul><li>상대방과의 합의 협의 대리</li><li>피해 규모에 맞는 합의금 검토</li><li>합의서 작성과 처벌불원서 검토</li></ul>
+          <div class="chips"><span>합의금</span><span>합의서</span><span>처벌불원</span></div>
         </div>
       </article>
     </div>
@@ -688,8 +875,11 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const b=document.getElementById('burger'),m=document.getElementById('mnav');
 b.addEventListener('click',()=>{m.classList.toggle('open');hd.classList.toggle('on',m.classList.contains('open')||scrollY>innerHeight-120)});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');onScroll()}));
-const tabs=[...document.querySelectorAll('#tabs button')],panels=[...document.querySelectorAll('.panel')];
-tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('on'));panels.forEach(p=>p.classList.remove('on'));t.classList.add('on');panels[+t.dataset.t].classList.add('on')}));
+const tabs=[...document.querySelectorAll('#tabs button')],panels=[...document.querySelectorAll('.panel')],grps=[...document.querySelectorAll('#tabs .grp')],sw=[...document.querySelectorAll('#sideSwitch button')];
+function showTab(t){tabs.forEach(x=>x.classList.remove('on'));panels.forEach(p=>p.classList.remove('on'));t.classList.add('on');panels[+t.dataset.t].classList.add('on');const g=t.closest('.grp');grps.forEach(x=>x.classList.toggle('on',x===g));sw.forEach((s,i)=>s.classList.toggle('on',grps[i]===g))}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t)));
+sw.forEach((s,i)=>s.addEventListener('click',()=>showTab(grps[i].querySelector('button'))));
+document.body.classList.add("vc");
 </script>
 <!-- 성공사례·칼럼 상세 창 -->
 <div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-t" hidden><div class="pm-box"><button class="pm-x" type="button" aria-label="닫기">×</button><div class="pm-in" id="pm-in"></div></div></div>
@@ -739,6 +929,17 @@ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remo
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('article[data-post]')) { e.preventDefault(); detail(POSTS[+e.target.getAttribute('data-post')]); }
   });
 })();
+</script>
+<script>
+{const ab=document.getElementById('about');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(ab){
+  const chk=()=>{const r=ab.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0){ab.classList.add('in');removeEventListener('scroll',chk)}};
+  addEventListener('scroll',chk,{passive:true});addEventListener('load',chk);chk();
+  if(!rm){const fs=[...ab.querySelectorAll('.collage figure')],sp=[-40,30,-20];let t=0;
+   const run=()=>{t=0;const r=ab.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;fs.forEach((f,i)=>f.style.setProperty('--py',(p*sp[i]).toFixed(1)+'px'))};
+   addEventListener('scroll',()=>{if(!t){t=requestAnimationFrame(run)}},{passive:true});run();}
+ }}
 </script>
 </body>
 </html>
