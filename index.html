@@ -858,6 +858,14 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
 .xmas-spec b{font-size:14px;font-weight:600}
 @media (max-width:860px){.xmas-grid{grid-template-columns:1fr}.xmas-stage{max-width:360px;margin:0 auto}.xmas-spec{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hero::before,.xmas-stage .xm-tree{animation:none}}
+
+.xmas-phone{position:relative;border-radius:36px;padding:10px;background:linear-gradient(145deg,#3a3d45,#15171b);
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 60px 100px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08),0 30px 80px -40px rgba(40,180,110,.5)}
+.xmas-phone .xp-scroll{height:640px;overflow-y:auto;border-radius:28px;scrollbar-width:none;background:#06331f}
+.xmas-phone .xp-scroll::-webkit-scrollbar{display:none}
+.xmas-phone img{width:100%;display:block}
+.xmas-phone .xp-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
+@media (max-width:860px){.xmas-phone{max-width:360px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -1225,21 +1233,20 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),tr
         <h2 class="sec-h2">CHRISTMAS<br>EVENT<span class="plus">+</span></h2>
       </div>
       <p class="sec-desc">
-        크리스마스 시즌 <b>출석 이벤트</b>의 배너·타이틀·배경·오브젝트를 디자인하고,
+        크리스마스 시즌 <b>출석 이벤트 메인 페이지</b>와 배너·타이틀·오브젝트를 디자인하고,
         앱에서 그릴 것과 이미지로 낼 것을 나눠 <b>3배수 WebP 에셋</b>으로 개발팀에 전달했습니다.
       </p>
     </div>
     <div class="xmas-grid reveal">
-      <div class="xmas-stage tilt">
-        <img class="xm-bg" src="assets/christmas/bg.webp" alt="출석 이벤트 배경">
-        <img class="xm-title" src="assets/christmas/title.webp" alt="출석이벤트 타이틀">
-        <img class="xm-tree" src="assets/christmas/tree.webp" alt="트리 오브젝트">
+      <div class="xmas-phone tilt" title="스크롤해서 전체 화면 보기">
+        <div class="xp-scroll"><img src="assets/christmas/main.webp" alt="크리스마스 출석 이벤트 메인 페이지 (360×1568)"></div>
+        <span class="xp-hint en">SCROLL ↓</span>
       </div>
       <div class="xmas-side">
         <div class="xmas-banner tilt"><img src="assets/christmas/banner.webp" alt="출석 이벤트 배너"></div>
         <div class="xmas-spec">
           <div><span class="en">BANNER</span><b>360×80 · @3x WebP</b></div>
-          <div><span class="en">PAGE</span><b>배경 · 타이틀 · 트리 레이어 분리</b></div>
+          <div><span class="en">MAIN PAGE</span><b>360×1568 · 출석 현황 · 달력 · 경품</b></div>
           <div><span class="en">HANDOFF</span><b>장당 300KB 이하 · 사용 안내 1장</b></div>
         </div>
       </div>
