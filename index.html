@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YEJU STUDIO — UI/UX Design System, VOC Iteration &amp; Sports Motion</title>
-<meta name="description" content="차예주 포트폴리오 · 실 개발팀 협업 기반 다크모드 디자인 시스템, 오목장 VOC V1→V2 개선(V3 진행중), 축구 LMT 27종, 60fps 로띠, 풀 케이스 스터디 64P">
+<meta name="description" content="차예주 포트폴리오 · 실 개발팀 협업 기반 다크모드 디자인 시스템, 풀 케이스 스터디 64P, 반응형 웹사이트, 시즌 이벤트, 오목장 VOC V1→V2 개선">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YEJU STUDIO — UI/UX Design System, VOC & Motion Portfolio">
-<meta property="og:description" content="실 개발팀 협업 · 다크모드 디자인 시스템 & 실시간 색상 대응표 · 오목장 VOC V1→V2(V3 진행중) · 축구 LMT 27종 · 60fps 로띠 · 포트폴리오 64P">
+<meta property="og:description" content="실 개발팀 협업 · 다크모드 디자인 시스템 & 실시간 색상 대응표 · 포트폴리오 64P · 웹사이트 리뉴얼 · 시즌 이벤트 · 오목장 VOC V1→V2">
 <meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%233355ff'/><stop offset='100%25' stop-color='%239333ea'/></linearGradient></defs><rect width='32' height='32' fill='%23000000'/><path d='M16 7v18M7 16h18' stroke='url(%23g)' stroke-width='3'/></svg>">
@@ -821,6 +821,43 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   .elev-row,.pick8-grid{grid-template-columns:repeat(2,1fr)}
   .spec-row{grid-template-columns:1fr;gap:4px}
 }
+
+/* ===================== 3D · REFINED LAYER (12-14) ===================== */
+body{background:radial-gradient(1200px 700px at 85% -10%,rgba(109,74,255,.20),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(43,78,255,.14),transparent 60%),#000}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;right:-6%;top:-40px;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(155,81,255,.55) 22%,rgba(43,78,255,.35) 48%,transparent 70%);filter:blur(6px);opacity:.55;animation:orb 14s ease-in-out infinite alternate}
+@keyframes orb{to{transform:translate(-40px,30px) scale(1.06)}}
+.display-xl{background:linear-gradient(180deg,#fff 0%,#fff 55%,#b9b3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 40px rgba(109,74,255,.25))}
+.works-grid{perspective:1400px}
+.w-card,.tilt{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.w-card{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 20px 50px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.08)}
+.w-card:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 40px 80px -24px rgba(109,74,255,.45),0 0 0 1px rgba(155,140,255,.35)}
+.w-card .w-thumb{transform:translateZ(30px)}
+.w-card .w-body{transform:translateZ(18px)}
+.w-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.10),transparent 45%);opacity:0;transition:opacity .3s}
+.w-card:hover::after{opacity:1}
+.w-card{position:relative}
+.section .sec-h2{background:linear-gradient(180deg,#fff,#cfcaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* christmas */
+.xmas-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:center;perspective:1400px}
+.xmas-stage{position:relative;aspect-ratio:360/560;border-radius:28px;overflow:hidden;background:#06331f;
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.xmas-stage .xm-bg{position:absolute;inset:0;width:100%;height:auto;transform:translateZ(0)}
+.xmas-stage .xm-title{position:absolute;left:10%;top:10%;width:80%;transform:translateZ(60px);filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.xmas-stage .xm-tree{position:absolute;left:50%;top:34%;width:52%;transform:translate(-50%,0) translateZ(90px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-10px}}
+.xmas-side{display:grid;gap:24px}
+.xmas-banner{border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.xmas-banner img{width:100%;display:block}
+.xmas-spec{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.xmas-spec div{padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.xmas-spec span{display:block;font-size:11px;letter-spacing:.14em;color:var(--accent-text);margin-bottom:6px}
+.xmas-spec b{font-size:14px;font-weight:600}
+@media (max-width:860px){.xmas-grid{grid-template-columns:1fr}.xmas-stage{max-width:360px;margin:0 auto}.xmas-spec{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hero::before,.xmas-stage .xm-tree{animation:none}}
 </style>
 </head>
 <body>
@@ -833,12 +870,11 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
     <a href="#top" class="logo">YEJU STUDIO<span class="plus">+</span></a>
     <nav class="nav en" aria-label="Main Navigation">
       <a href="#works" class="active">Works</a>
-      <a href="#design-system">Design System</a>
-      <a href="#omokjang">Omokjang</a>
-      <a href="#soccer">Soccer LMT</a>
-      <a href="#lottie">Lottie</a>
+      <a href="#design-system">Dark Mode</a>
       <a href="#pdf-deck">Portfolio 64P</a>
-      <a href="#lawfirm">Law Firm Web</a>
+      <a href="#lawfirm">Website</a>
+      <a href="#christmas">Event</a>
+      <a href="#omokjang">Omokjang</a>
     </nav>
   </div>
 </header>
@@ -846,7 +882,7 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
 <main id="top" class="wrap">
   <!-- HERO + WORKS SHOWCASE -->
   <section class="hero">
-    <div class="hero-kicker en"><span class="dot"></span>UI/UX DESIGN SYSTEM &amp; SPORTS MOTION PORTFOLIO</div>
+    <div class="hero-kicker en"><span class="dot"></span>UI/UX · DESIGN SYSTEM · WEB PORTFOLIO</div>
     <h1 class="display-xl">
       DESIGNED TO<br>
       ACTUALLY WORK<span class="plus" id="heroPlus">+</span>
@@ -855,13 +891,13 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
     <div class="hero-sub-row">
       <p class="hero-lead">
         <b>실제 개발팀과 직접 협업</b>하며 디자인 시스템·명세·전달 QA까지 실무 전 과정을 함께 만들고 있습니다.
-        <b>다크모드 시스템</b>과 <b>오목장 실제 VOC 개선(V1→V2 완료 · V3 진행 중)</b>, <b>축구 실시간 중계(LMT) 27종 모션</b>,
-        <b>60fps 로띠</b>, 그리고 웹/앱 케이스 스터디 <b>64P 아카이브</b>까지 분야를 가리지 않고 다양하게 도전하고 있습니다.
+        <b>다크모드 디자인 시스템</b>과 <b>64P 케이스 스터디</b>, <b>반응형 웹사이트</b>, <b>시즌 이벤트</b>,
+        그리고 <b>오목장 실제 VOC 개선</b>까지 앱과 웹을 오가며 다양하게 도전하고 있습니다.
       </p>
       <div class="hero-metrics">
         <div class="hm"><div class="v">13<span>P</span></div><div class="k en">DARK MODE PAGES</div></div>
         <div class="hm"><div class="v">V1<span>→V2</span></div><div class="k en">OMOKJANG VOC</div></div>
-        <div class="hm"><div class="v">27<span>EA</span></div><div class="k en">SOCCER MOTIONS</div></div>
+        <div class="hm"><div class="v">RWD<span>WEB</span></div><div class="k en">WEBSITE REDESIGN</div></div>
         <div class="hm"><div class="v">64<span>P</span></div><div class="k en">PORTFOLIO DECK</div></div>
       </div>
     </div>
@@ -870,11 +906,11 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
     <div id="works" class="works-head">
       <div class="works-filter en" id="worksFilter">
         <button class="tag-btn on" data-wf="all" type="button">ALL</button>
-        <button class="tag-btn" data-wf="ds" type="button">DESIGN SYSTEM</button>
-        <button class="tag-btn" data-wf="omok" type="button">OMOKJANG VOC</button>
-        <button class="tag-btn" data-wf="soccer" type="button">SOCCER LMT</button>
-        <button class="tag-btn" data-wf="lottie" type="button">60FPS LOTTIE</button>
+        <button class="tag-btn" data-wf="ds" type="button">DARK MODE</button>
         <button class="tag-btn" data-wf="deck" type="button">PORTFOLIO 64P</button>
+        <button class="tag-btn" data-wf="web" type="button">WEBSITE</button>
+        <button class="tag-btn" data-wf="event" type="button">EVENT</button>
+        <button class="tag-btn" data-wf="omok" type="button">OMOKJANG</button>
       </div>
 
       <div class="works-grid" id="worksGrid">
@@ -889,64 +925,59 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
             <p>#1C202C 표면 위계(L0~L3) · 라이트↔다크 41행 1:1 매핑 · 전체 13페이지 적용</p>
           </div>
         </article>
-
-        <article class="w-card" data-wcat="omok" data-jump="#omokjang">
-          <div class="w-thumb">
-            <img src="assets/omok/v2_place.webp" alt="오목장 실제 VOC 개선 V1에서 V2">
-            <span class="w-plus">+</span>
-          </div>
-          <div class="w-body">
-            <div class="w-cat en">VOC ITERATION · 02</div>
-            <h3>오목장 실서비스 · V1 → V2 VOC 개선</h3>
-            <p>V1 104화면 구축 · 실제 VOC 반영 V2 5대 개선 완료 · V3(낮 레이드·밤 대결) 진행 중</p>
-          </div>
-        </article>
-
-        <article class="w-card" data-wcat="soccer" data-jump="#soccer">
-          <div class="w-thumb">
-            <img src="assets/soccer/posters/soccer_goal.webp" data-poster="assets/soccer/posters/soccer_goal.webp" data-anim="assets/soccer/events/soccer_goal.webp" alt="축구 LMT 골 이벤트 모션">
-            <span class="w-plus">+</span>
-          </div>
-          <div class="w-body">
-            <div class="w-cat en">SOCCER LMT · 03</div>
-            <h3>축구 실시간 중계 27종 이벤트 모션</h3>
-            <p>IFAB 공식 규칙 전 프레임 검수 · 3.00초 규격 통일 · 기본 경기장 ↔ 우선순위 전환</p>
-          </div>
-        </article>
-
-        <article class="w-card" data-wcat="lottie" data-jump="#lottie">
-          <div class="w-thumb" style="background:#11141c;display:flex;align-items:center;justify-content:center">
-            <div id="worksLottieThumb" style="width:170px;height:170px"></div>
-            <span class="w-plus">+</span>
-          </div>
-          <div class="w-body">
-            <div class="w-cat en">60FPS LOTTIE · 04</div>
-            <h3>매치채팅 2D 4컷 이벤트 모션 6종</h3>
-            <p>골·레드카드·옐로카드·PK·골 취소·VAR · 99~199KB 초경량 60fps Lottie JSON</p>
-          </div>
-        </article>
-
         <article class="w-card" data-wcat="ds" data-jump="#dark-screens">
           <div class="w-thumb">
             <img src="assets/darkmode/app_home_dark.webp" alt="다크모드 앱 홈 화면">
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">APP DARK MODE · 05</div>
+            <div class="w-cat en">APP DARK MODE · 02</div>
             <h3>전체 13개 페이지 다크모드 전환 · QA</h3>
             <p>홈·매치채팅·올킬·계산기·랭킹·커뮤니티·오목장 전수 변환 및 예외 유지 규칙 수립</p>
           </div>
         </article>
-
         <article class="w-card" data-wcat="deck" data-jump="#pdf-deck">
           <div class="w-thumb">
             <img src="assets/pdf/slide_01.webp" alt="차예주 포트폴리오 풀 덱 64P">
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">CASE STUDY DECK · 06</div>
+            <div class="w-cat en">CASE STUDY DECK · 03</div>
             <h3>포트폴리오 풀 아카이브 64P</h3>
             <p>삼성카드 모니모 · KBO 공식 앱 리뉴얼 · Canon RF 렌즈 월드 전 슬라이드 인터랙티브 뷰어</p>
+          </div>
+        </article>
+        <article class="w-card" data-wcat="web" data-jump="#lawfirm">
+          <div class="w-thumb">
+            <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 리뉴얼">
+            <span class="w-plus">+</span>
+          </div>
+          <div class="w-body">
+            <div class="w-cat en">WEBSITE · 04</div>
+            <h3>법률사무소 웹사이트 리뉴얼</h3>
+            <p>수사 단계별 업무분야 · 성공사례 상세 창 · 온라인 상담 · 데스크톱/모바일 반응형</p>
+          </div>
+        </article>
+        <article class="w-card" data-wcat="event" data-jump="#christmas">
+          <div class="w-thumb">
+            <img src="assets/christmas/thumb.webp" alt="크리스마스 출석 이벤트">
+            <span class="w-plus">+</span>
+          </div>
+          <div class="w-body">
+            <div class="w-cat en">EVENT · 05</div>
+            <h3>크리스마스 출석 이벤트</h3>
+            <p>배너 · 타이틀 · 배경 · 오브젝트 디자인 · 3배수 WebP 개발 전달</p>
+          </div>
+        </article>
+        <article class="w-card" data-wcat="omok" data-jump="#omokjang">
+          <div class="w-thumb">
+            <img src="assets/omok/v2_place.webp" alt="오목장 실제 VOC 개선 V1에서 V2">
+            <span class="w-plus">+</span>
+          </div>
+          <div class="w-body">
+            <div class="w-cat en">VOC ITERATION · 06</div>
+            <h3>오목장 실서비스 · V1 → V2 VOC 개선</h3>
+            <p>V1 104화면 구축 · 실제 VOC 반영 V2 5대 개선 완료 · V3(낮 레이드·밤 대결) 진행 중</p>
           </div>
         </article>
       </div>
@@ -1108,12 +1139,120 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   </section>
 
   <!-- ===================================================================
+       SECTION 05 — FULL PORTFOLIO PDF DECK (64 SLIDES INTERACTIVE VIEWER)
+       =================================================================== -->
+  <section id="pdf-deck" class="section">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">02 / FULL CASE STUDY ARCHIVE</div>
+        <h2 class="sec-h2">PORTFOLIO DECK<br>64 SLIDES<span class="plus">+</span></h2>
+      </div>
+      <p class="sec-desc">
+        리서치·IA 설계·디자인 시스템·유저 테스트까지 전 과정을 담은 <b>차예주 포트폴리오 풀 덱(64P)</b>입니다.
+        <b>삼성카드 모니모 · KBO 공식 앱 리뉴얼 · Canon RF 렌즈 월드</b> 3개 프로젝트를 슬라이드별로 바로 넘겨 볼 수 있습니다.
+      </p>
+    </div>
+
+    <div class="deck-shell reveal">
+      <div class="deck-bar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="deckChapTabs">
+          <button class="tag-btn on" data-chap="0" type="button">INTRO · PROFILE (01–03)</button>
+          <button class="tag-btn" data-chap="1" type="button">01 · MONIMO (04–22)</button>
+          <button class="tag-btn" data-chap="2" type="button">02 · KBO APP (23–45)</button>
+          <button class="tag-btn" data-chap="3" type="button">03 · CANON RF (46–64)</button>
+        </div>
+        <button class="lime-btn" id="deckZoomBtn" type="button">전체화면 크게 보기 +</button>
+      </div>
+
+      <div class="deck-stage-wrap" id="deckStage">
+        <img id="deckMainImg" src="assets/pdf/slide_01.webp" alt="차예주 포트폴리오 슬라이드 1">
+        <div class="deck-overlay-nav">
+          <button class="tag-btn" id="deckPrevOverlay" type="button" aria-label="이전 슬라이드">←</button>
+          <button class="tag-btn" id="deckNextOverlay" type="button" aria-label="다음 슬라이드">→</button>
+        </div>
+      </div>
+
+      <div class="deck-foot">
+        <div>
+          <span class="deck-counter" id="deckCounter"><span>01</span> / 64</span>
+          <span style="margin-left:12px;font-size:12.5px;color:var(--sub)" id="deckChapTitle">INTRO · PROFILE &amp; INDEX</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="ghost-btn" id="deckPrevBtn" type="button">← PREV</button>
+          <button class="ghost-btn" id="deckNextBtn" type="button">NEXT →</button>
+        </div>
+      </div>
+
+      <div class="deck-strip" id="deckStrip"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 07 — LAW FIRM WEBSITE (CLIENT NAME MASKED)
+       =================================================================== -->
+  <section id="lawfirm" class="section">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">03 / WEBSITE DESIGN</div>
+        <h2 class="sec-h2">LAW FIRM<br>WEBSITE<span class="plus">+</span></h2>
+      </div>
+      <p class="sec-desc">
+        형사 전문 법률사무소의 <b>웹사이트 리뉴얼</b>을 디자인했습니다.
+        수사 단계별 업무분야, 대표변호사 소개, 성공사례·칼럼 상세 창, 온라인 상담 접수까지 <b>데스크톱·모바일 반응형</b>으로 구성했습니다.
+        <br><span style="color:var(--text-dim,#888);font-size:13px">* 의뢰처 보호를 위해 사무소명·변호사명·연락처 등은 가렸습니다.</span>
+      </p>
+    </div>
+    <div class="reveal" style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start">
+      <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+        <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy" style="width:100%;display:block">
+      </a>
+      <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+        <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" loading="lazy" style="width:100%;display:block">
+      </a>
+    </div>
+    <div class="reveal" style="margin-top:20px">
+      <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener">실제 사이트 열어보기 +</a>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION — CHRISTMAS ATTENDANCE EVENT
+       =================================================================== -->
+  <section id="christmas" class="section">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">04 / EVENT &amp; PROMOTION</div>
+        <h2 class="sec-h2">CHRISTMAS<br>EVENT<span class="plus">+</span></h2>
+      </div>
+      <p class="sec-desc">
+        크리스마스 시즌 <b>출석 이벤트</b>의 배너·타이틀·배경·오브젝트를 디자인하고,
+        앱에서 그릴 것과 이미지로 낼 것을 나눠 <b>3배수 WebP 에셋</b>으로 개발팀에 전달했습니다.
+      </p>
+    </div>
+    <div class="xmas-grid reveal">
+      <div class="xmas-stage tilt">
+        <img class="xm-bg" src="assets/christmas/bg.webp" alt="출석 이벤트 배경">
+        <img class="xm-title" src="assets/christmas/title.webp" alt="출석이벤트 타이틀">
+        <img class="xm-tree" src="assets/christmas/tree.webp" alt="트리 오브젝트">
+      </div>
+      <div class="xmas-side">
+        <div class="xmas-banner tilt"><img src="assets/christmas/banner.webp" alt="출석 이벤트 배너"></div>
+        <div class="xmas-spec">
+          <div><span class="en">BANNER</span><b>360×80 · @3x WebP</b></div>
+          <div><span class="en">PAGE</span><b>배경 · 타이틀 · 트리 레이어 분리</b></div>
+          <div><span class="en">HANDOFF</span><b>장당 300KB 이하 · 사용 안내 1장</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
        SECTION 02 — OMOKJANG (V1 BASE → V2 REAL VOC COMPLETED · V3 IN PROGRESS)
        =================================================================== -->
   <section id="omokjang" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">02 / LIVE SERVICE &amp; VOC ITERATION</div>
+        <div class="sec-kicker en">05 / LIVE SERVICE &amp; VOC ITERATION</div>
         <h2 class="sec-h2">OMOKJANG<br>V1 → V2 VOC<span class="plus">+</span></h2>
       </div>
       <p class="sec-desc">
@@ -1174,195 +1313,6 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   </section>
 
   <!-- ===================================================================
-       SECTION 03 — SOCCER LMT (27 EVENT MOTIONS + LIVE MOBILE PITCH)
-       =================================================================== -->
-  <section id="soccer" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">03 / LIVE MATCH TRACKER</div>
-        <h2 class="sec-h2">SOCCER LMT<br>27 MOTIONS<span class="plus">+</span></h2>
-      </div>
-      <p class="sec-desc">
-        평소에는 공 좌표와 공격 구역을 그리는 기본 경기장이 동작하고, 이벤트 발생 시 <b>3.00초 모션 27종</b>이
-        우선순위(<b>P1 즉시 덮어쓰기 · P2 1회 · 지속 Hold</b>)에 따라 전환됩니다.
-      </p>
-    </div>
-
-    <div class="soccer-top reveal">
-      <!-- Live iPhone Pro Prototype -->
-      <div class="iphone-shell" style="max-width:372px;width:100%">
-        <div class="iphone-bezel">
-          <div class="iphone-screen iphone-app-screen">
-            <div class="iphone-island"></div>
-            <div class="ios-status">
-              <span>9:41</span>
-              <span class="ios-icons">5G <span class="ios-bat"></span></span>
-            </div>
-            <div class="app-nav-bar">
-              <span>←</span>
-              <span>프리미어리그 중계</span>
-              <span class="live-dot">LIVE</span>
-            </div>
-
-            <div class="sc-score">
-              <div class="sc-tm"><span class="sc-dot" id="dotH"></span><span id="nameH">리버풀</span></div>
-              <div class="sc-mid">
-                <div class="num" id="scoreNum">0 : 0</div>
-                <span class="clk" id="clockTxt">전반 12'</span>
-              </div>
-              <div class="sc-tm r"><span id="nameA">맨시티</span><span class="sc-dot" id="dotA"></span></div>
-            </div>
-
-            <div class="lmt" id="lmt">
-              <div class="prog" id="prog"></div>
-              <svg viewBox="0 0 1120 700" id="courtSvg"></svg>
-              <div class="pitch-chip" id="pitchChip"></div>
-              <div class="prio-tag" id="prioTag"></div>
-              <img class="g" id="scMotionImg" alt="">
-              <div class="ov" id="ov"></div>
-              <div class="toast-ban" id="toastBan"></div>
-              <div class="dim-cover" id="dimCover"><div class="dim-box" id="dimBox"></div></div>
-            </div>
-
-            <div class="hold-bar" id="holdBar">
-              <span id="holdTxt">유지 중</span>
-              <button id="holdEndBtn" type="button">종료 신호</button>
-            </div>
-
-            <div class="phone-toggles">
-              <div class="tg on" id="tgCoord">
-                <div><b>공 좌표</b><small id="tgCoordSub">경로+점선</small></div>
-                <span class="tg-dot"></span>
-              </div>
-              <div class="tg on" id="tgColor">
-                <div><b>팀 컬러</b><small id="tgColorSub">구역 반영</small></div>
-                <span class="tg-dot"></span>
-              </div>
-            </div>
-
-            <div class="phone-log" id="scLog">
-              <div class="empty-log">오른쪽 이벤트를 누르면 앱 화면에서 재생됩니다</div>
-            </div>
-            <div class="iphone-homebar"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Soccer Controls -->
-      <div>
-        <div class="sc-cat-row" id="scCatBtns"></div>
-        <div class="sc-ev-grid" id="scEvGrid"></div>
-
-        <div class="sc-ctrl-foot">
-          <span style="font-size:12.5px;color:var(--sub)" id="scStatusTxt">기본 경기장 자동 순환 중</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="lime-btn" id="scAutoBtn" type="button">▶ 하이라이트 자동 재생</button>
-            <button class="ghost-btn" id="scResetBtn" type="button">기본 경기장</button>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:6px;flex-wrap:wrap" id="scSysBtns">
-          <button class="tag-btn" data-sys="pre" type="button">경기 전 덮개</button>
-          <button class="tag-btn" data-sys="net" type="button">연결 끊김 · 재연결</button>
-          <button class="tag-btn" data-sys="fix" type="button">득점 정정</button>
-          <button class="tag-btn" data-sys="add" type="button">추가시간 +4분</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Full 27 Scenes Spotlight Contact Grid -->
-    <div class="reveal">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
-        <h3 style="margin:0;font-size:20px;font-weight:600">27장면 전체 아카이브 <span class="plus">+</span></h3>
-        <span style="font-size:12.5px;color:var(--sub)">마우스 호버 시 3.00초 재생 · 클릭 시 확대(←/→ 이동)</span>
-      </div>
-      <div class="sc-cat-row" id="galFilterBtns"></div>
-      <div class="sc-gal" id="scGalGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       SECTION 04 — MATCH CHAT 60FPS LOTTIE 6
-       =================================================================== -->
-  <section id="lottie" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">04 / MATCH CHAT OVERLAY</div>
-        <h2 class="sec-h2">60FPS LOTTIE<br>6 MOTIONS<span class="plus">+</span></h2>
-      </div>
-      <p class="sec-desc">
-        핵심 이벤트 순간 채팅방 위에 겹쳐 띄우는 <b>2D 4컷 모션 6종</b>입니다.
-        파일당 <b>99~199KB</b> 초경량 JSON으로 제작해 다크·라이트 채팅 배경 모두에서 60fps로 매끄럽게 구동됩니다.
-      </p>
-    </div>
-
-    <div class="reveal">
-      <div class="lt-bar">
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="lime-btn" id="ltReplayAll" type="button">REPLAY ALL</button>
-          <button class="ghost-btn" id="ltPauseBtn" type="button">PAUSE</button>
-          <button class="ghost-btn" id="ltSlowBtn" type="button">0.5× SLOW</button>
-          <button class="ghost-btn on" id="ltChatBtn" type="button">CHAT BG</button>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="tag-btn on" data-lbg="dark" type="button">DARK CHAT</button>
-          <button class="tag-btn" data-lbg="light" type="button">LIGHT CHAT</button>
-        </div>
-      </div>
-      <div class="lt-grid" id="lottieGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       SECTION 05 — FULL PORTFOLIO PDF DECK (64 SLIDES INTERACTIVE VIEWER)
-       =================================================================== -->
-  <section id="pdf-deck" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">05 / FULL CASE STUDY ARCHIVE</div>
-        <h2 class="sec-h2">PORTFOLIO DECK<br>64 SLIDES<span class="plus">+</span></h2>
-      </div>
-      <p class="sec-desc">
-        리서치·IA 설계·디자인 시스템·유저 테스트까지 전 과정을 담은 <b>차예주 포트폴리오 풀 덱(64P)</b>입니다.
-        <b>삼성카드 모니모 · KBO 공식 앱 리뉴얼 · Canon RF 렌즈 월드</b> 3개 프로젝트를 슬라이드별로 바로 넘겨 볼 수 있습니다.
-      </p>
-    </div>
-
-    <div class="deck-shell reveal">
-      <div class="deck-bar">
-        <div style="display:flex;gap:6px;flex-wrap:wrap" id="deckChapTabs">
-          <button class="tag-btn on" data-chap="0" type="button">INTRO · PROFILE (01–03)</button>
-          <button class="tag-btn" data-chap="1" type="button">01 · MONIMO (04–22)</button>
-          <button class="tag-btn" data-chap="2" type="button">02 · KBO APP (23–45)</button>
-          <button class="tag-btn" data-chap="3" type="button">03 · CANON RF (46–64)</button>
-        </div>
-        <button class="lime-btn" id="deckZoomBtn" type="button">전체화면 크게 보기 +</button>
-      </div>
-
-      <div class="deck-stage-wrap" id="deckStage">
-        <img id="deckMainImg" src="assets/pdf/slide_01.webp" alt="차예주 포트폴리오 슬라이드 1">
-        <div class="deck-overlay-nav">
-          <button class="tag-btn" id="deckPrevOverlay" type="button" aria-label="이전 슬라이드">←</button>
-          <button class="tag-btn" id="deckNextOverlay" type="button" aria-label="다음 슬라이드">→</button>
-        </div>
-      </div>
-
-      <div class="deck-foot">
-        <div>
-          <span class="deck-counter" id="deckCounter"><span>01</span> / 64</span>
-          <span style="margin-left:12px;font-size:12.5px;color:var(--sub)" id="deckChapTitle">INTRO · PROFILE &amp; INDEX</span>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button class="ghost-btn" id="deckPrevBtn" type="button">← PREV</button>
-          <button class="ghost-btn" id="deckNextBtn" type="button">NEXT →</button>
-        </div>
-      </div>
-
-      <div class="deck-strip" id="deckStrip"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
        SECTION 06 — COLLABORATION, CHALLENGE & DELIVERABLE SPECS
        =================================================================== -->
   <section id="specs" class="section">
@@ -1373,7 +1323,7 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
       </div>
       <p class="sec-desc">
         혼자 보기 좋은 시안에서 끝나지 않고, <b>실제 개발팀과 호흡을 맞추며</b> 명세·예외·규격·QA까지 책임집니다.
-        기존 앱 UI/UX에 머무르지 않고 <b>시스템·모션·게임형 UX·AI 제작 파이프라인</b>까지 다양한 영역으로 꾸준히 넓히고 있습니다.
+        기존 앱 UI/UX에 머무르지 않고 <b>시스템·게임형 UX·웹·AI 제작 파이프라인</b>까지 다양한 영역으로 꾸준히 넓히고 있습니다.
       </p>
     </div>
 
@@ -1391,7 +1341,7 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
       <div class="collab-card">
         <div class="num en">03 · CROSS-DOMAIN CHALLENGE</div>
         <h3>다양한 분야에 꾸준한 도전</h3>
-        <p>모바일 앱 UI/UX를 넘어 <b>다크모드 아키텍처, 실시간 스포츠 모션(LMT), 60fps 로띠, 미니게임 기획·UI, AI 제작 워크플로우, 웹 리디자인</b>까지 영역을 확장 중입니다.</p>
+        <p>모바일 앱 UI/UX를 넘어 <b>다크모드 아키텍처, 미니게임 기획·UI, 시즌 이벤트, AI 제작 워크플로우, 웹 리디자인</b>까지 영역을 확장 중입니다.</p>
       </div>
     </div>
 
@@ -1410,44 +1360,10 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
       </div>
       <div class="spec-row">
         <span class="n">03</span>
-        <b>축구 LMT &amp; 매치채팅 로띠</b>
-        <span class="m">축구 27종(3.00초) · 60fps 로띠 6종(99~199KB)</span>
-        <span class="s">IFAB 규칙 전 프레임 검수 · 기본 경기장 ↔ P1/P2/Hold 전환 규격</span>
-      </div>
-      <div class="spec-row">
-        <span class="n">04</span>
         <b>케이스 스터디 풀 덱 64P</b>
         <span class="m">Monimo 19P · KBO 앱 23P · Canon RF 19P</span>
         <span class="s">문제 정의 · 데스크/유저 리서치 · IA · 디자인 시스템 · 유저 테스트 검증</span>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       SECTION 07 — LAW FIRM WEBSITE (CLIENT NAME MASKED)
-       =================================================================== -->
-  <section id="lawfirm" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">07 / WEBSITE DESIGN</div>
-        <h2 class="sec-h2">LAW FIRM<br>WEBSITE<span class="plus">+</span></h2>
-      </div>
-      <p class="sec-desc">
-        형사 전문 법률사무소의 <b>웹사이트 리뉴얼</b>을 디자인했습니다.
-        수사 단계별 업무분야, 대표변호사 소개, 성공사례·칼럼 상세 창, 온라인 상담 접수까지 <b>데스크톱·모바일 반응형</b>으로 구성했습니다.
-        <br><span style="color:var(--text-dim,#888);font-size:13px">* 의뢰처 보호를 위해 사무소명·변호사명·연락처 등은 가렸습니다.</span>
-      </p>
-    </div>
-    <div class="reveal" style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start">
-      <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
-        <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy" style="width:100%;display:block">
-      </a>
-      <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
-        <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" loading="lazy" style="width:100%;display:block">
-      </a>
-    </div>
-    <div class="reveal" style="margin-top:20px">
-      <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener">실제 사이트 열어보기 +</a>
     </div>
   </section>
 
@@ -1460,7 +1376,7 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
       <a href="#top" class="lime-btn">BACK TO TOP ↑</a>
     </div>
     <div class="foot-bot">
-      <span>CHA YE JU · UI/UX Design System, VOC Iteration &amp; Sports Motion Portfolio</span>
+      <span>CHA YE JU · UI/UX Design System, VOC Iteration &amp; Web Portfolio</span>
       <span class="en">DESIGNED &amp; COLLABORATED BY YEJU</span>
     </div>
   </div>
@@ -1485,8 +1401,6 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-<script src="assets/soccer/lottie/lottie_bundle.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -1863,6 +1777,7 @@ $('omokScreensGrid').onclick = e => {
 $('omokV2ExitBtn').onclick = () => openImageModal('assets/omok/v2_exit.webp', '오목장 V2 (VOC) · 나가기 확인 버튼 순서 통일 (머물기 / 나가기)', '대국 중 실수 클릭으로 몰수패되는 실제 유저 VOC 해소');
 $('omokV2BoardBtn').onclick = () => openImageModal('assets/omok/omok_v2_board.webp', '오목장 V2 · 실제 VOC 반영 개발 전달 24화면 & 에셋 8종', '착수·그만두기 FAB · 랭커 칭호 · 관전자/베팅 시트 · 나가기 확인 버튼 순서 통일');
 
+if(document.getElementById('soccer')){
 /* ===================== 2. SOCCER LMT (27 MOTIONS + LIVE PITCH) ===================== */
 const SOCCER_CATS = {
   b:{tab:'득점·슈팅 (8)', short:'득점·슈팅', ev:[
@@ -2150,8 +2065,9 @@ $('scAutoBtn').onclick = () => {
 $('tgCoord').onclick = function(){ useCoord = !useCoord; this.classList.toggle('on', useCoord); $('tgCoordSub').textContent = useCoord ? '경로 + 점선' : '구역 강조'; baseStep(); };
 $('tgColor').onclick = function(){ useColor = !useColor; this.classList.toggle('on', useColor); $('tgColorSub').textContent = useColor ? '구역 자동 반영' : '화이트·네이비'; updateScoreHeader(); baseStep(); };
 
+}
 // Modal (Soccer + High-Res Image)
-let modalMode = 'soccer', modalIdx = 0;
+let modalMode = 'image', modalIdx = 0;
 function openSoccerModal(key){
   const idx = ALL_SOCCER.findIndex(x => x.k === key);
   if(idx < 0) return;
@@ -2208,11 +2124,9 @@ $('modalSendPhone').onclick = () => {
   $('lmt').scrollIntoView({behavior:'smooth', block:'center'});
 };
 
-updateScoreHeader();
-renderSoccerControls();
-renderSoccerGallery();
-initPitch();
+if(document.getElementById('soccer')){updateScoreHeader();renderSoccerControls();renderSoccerGallery();initPitch();}
 
+if(document.getElementById('lottieGrid')){
 /* ===================== 3. SOCCER CHAT 60FPS LOTTIE ===================== */
 const LOTTIE_ITEMS = [
   {key:'soccer_01_goal_4cut', title:'골! (GOAL)', size:'199KB', chats:['방금 크로스 미쳤다!!','와 들어갔어 골이다!!']},
@@ -2300,6 +2214,7 @@ document.querySelectorAll('[data-lbg]').forEach(btn => {
 });
 initLotties();
 
+}
 /* ===================== 4. 64-SLIDE PORTFOLIO PDF DECK VIEWER ===================== */
 const DECK_TOTAL = 64;
 const DECK_CHAPS = [
@@ -2371,6 +2286,20 @@ $('deckNextOverlay').onclick = e => { e.stopPropagation(); setDeckSlide(deckIdx 
 $('deckStage').onclick = () => openPdfModal();
 $('deckZoomBtn').onclick = () => openPdfModal();
 setDeckSlide(1);
+
+/* 3D tilt (12-14) */
+(function(){
+  if(matchMedia('(hover:none),(prefers-reduced-motion:reduce)').matches) return;
+  document.querySelectorAll('.w-card,.tilt').forEach(el=>{
+    const max = el.classList.contains('w-card') ? 7 : 10;
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      el.style.transform=`rotateY(${(x-.5)*max}deg) rotateX(${(.5-y)*max}deg) translateY(-4px)`;
+      el.style.setProperty('--mx',x*100+'%'); el.style.setProperty('--my',y*100+'%');
+    });
+    el.addEventListener('mouseleave',()=>{el.style.transform='';});
+  });
+})();
 </script>
 </body>
 </html>
