@@ -924,6 +924,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .tag-btn:active,.lime-btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero::before{display:none!important}
+
+/* color map: stacked cards on mobile */
+@media (max-width:640px){
+ .cm-wrap{overflow:visible;border:0}
+ .cm-table{min-width:0}
+ .cm-table thead{display:none}
+ .cm-table,.cm-table tbody{display:block}
+ .cm-table tr{display:grid;grid-template-columns:1fr 20px 1fr;gap:8px 6px;padding:12px;margin-bottom:10px;border:1px solid var(--dm-line);border-radius:10px;background:var(--dm-l0)}
+ .cm-table td{display:block;padding:0;border:0;background:none!important}
+ .cm-table td.cm-role{grid-column:1/-1}
+ .cm-table td.cm-arr{align-self:end;text-align:center;padding-bottom:4px;color:var(--dm-t3)}
+ .cm-table td:nth-child(2)::before,.cm-table td:nth-child(4)::before{display:block;font-size:10px;color:var(--dm-t3);margin-bottom:4px}
+ .cm-table td:nth-child(2)::before{content:"라이트"}
+ .cm-table td:nth-child(4)::before{content:"다크"}
+ .cm-table td:nth-child(5){grid-column:1/-1}
+ .cm-table td:nth-child(5)::before{content:"적용 예시";display:block;font-size:10px;color:var(--dm-t3);margin-bottom:4px}
+}
 </style>
 </head>
 <body>
