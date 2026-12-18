@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YEJU STUDIO — UI/UX Design System, VOC Iteration &amp; Sports Motion</title>
-<meta name="description" content="차예주 포트폴리오 · 실 개발팀 협업 기반 다크모드 디자인 시스템, 풀 케이스 스터디 64P, 반응형 웹사이트, 시즌 이벤트, 오목장 VOC V1→V2 개선">
+<title>YEJU STUDIO — UI/UX 디자이너 차예주</title>
+<meta name="description" content="차예주 포트폴리오 · 관찰에서 시작해 구현까지, 사용자 곁의 작은 불편을 고치는 UI/UX 디자이너 · 다크모드 · 이벤트 · 웹사이트 · AI 구현 · 개인 프로젝트">
 <meta property="og:type" content="website">
-<meta property="og:title" content="YEJU STUDIO — UI/UX Design System, VOC & Motion Portfolio">
-<meta property="og:description" content="실 개발팀 협업 · 다크모드 디자인 시스템 & 실시간 색상 대응표 · 포트폴리오 64P · 웹사이트 리뉴얼 · 시즌 이벤트 · 오목장 VOC V1→V2">
+<meta property="og:title" content="YEJU STUDIO — UI/UX 디자이너 차예주">
+<meta property="og:description" content="관찰에서 시작해 구현까지, 사용자 곁의 작은 불편을 고치는 디자이너">
 <meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%233355ff'/><stop offset='100%25' stop-color='%239333ea'/></linearGradient></defs><rect width='32' height='32' fill='%23000000'/><path d='M16 7v18M7 16h18' stroke='url(%23g)' stroke-width='3'/></svg>">
@@ -941,6 +941,37 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
  .cm-table td:nth-child(5){grid-column:1/-1}
  .cm-table td:nth-child(5)::before{content:"적용 예시";display:block;font-size:10px;color:var(--dm-t3);margin-bottom:4px}
 }
+/* ===== 12-18 clean pass: typography gradients removed (white) ===== */
+.plus,.hm .v span,.display-xl .plus{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+.display-xl,.section .sec-h2{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important}
+.case-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 44px}
+.case-step{padding:24px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.case-step .k{font-size:12px;color:var(--sub);margin-bottom:10px;display:block}
+.case-step p{margin:0;font-size:15px;line-height:1.7;color:#e6e8ec}
+.ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ai-card{padding:28px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.ai-card .num{font-size:12px;color:var(--sub)}
+.ai-card h3{margin:8px 0 10px;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.ai-card p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.ai-card.wide{grid-column:1/-1}
+.ai-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+.ai-shots img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:44px}
+.pj-card{padding:26px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .2s}
+.pj-card:hover,.pj-card.on{border-color:var(--line-strong)}
+.pj-card .num{font-size:12px;color:var(--sub)}
+.pj-card h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.pj-card .pr{margin:0;font-size:14px;line-height:1.7;color:var(--ink2)}
+.pj-card .pr b{color:#fff;font-weight:600}
+.pj-res{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap}
+.pj-res div{display:flex;flex-direction:column}
+.pj-res .v{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.02em;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
+.pj-res .k{font-size:12px;color:var(--sub)}
+.solo-phone{max-width:360px;margin:0 auto}
+.ev-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:center}
+.ev-note{display:flex;flex-direction:column;gap:14px}
+.ev-note p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+@media (max-width:980px){.case-row,.pj-grid,.ai-grid,.ai-shots{grid-template-columns:1fr}.ev-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -953,7 +984,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
     <a href="#top" class="logo">YEJU STUDIO<span class="plus">+</span></a>
     <nav class="nav nav-cols en" aria-label="Main Navigation">
       <div class="nc"><span class="nc-k">( 목차 )</span><a href="#about">소개</a><a href="#works" class="active">작업</a><a href="#contact">연락</a></div>
-      <div class="nc"><span class="nc-k">( 프로젝트 )</span><a href="#design-system">다크모드</a><a href="#pdf-deck">포트폴리오 64P</a><a href="#lawfirm">웹 · 이벤트</a><a href="#omokjang">오목장</a></div>
+      <div class="nc"><span class="nc-k">( 프로젝트 )</span><a href="#design-system">다크모드</a><a href="#christmas">이벤트</a><a href="#lawfirm">웹사이트</a><a href="#ai-build">AI 구현</a><a href="#personal">개인 프로젝트</a></div>
     </nav>
   </div>
 </header>
@@ -963,108 +994,94 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <section class="hero">
     <div class="hero-kicker en">( UI/UX 디자이너 — 차예주 )</div>
     <h1 class="display-xl">
-      실제로 쓰이는 화면,<br>개발까지 닿는 디자인을<br>만듭니다<span class="plus" id="heroPlus">.</span>
+      관찰에서 시작해 구현까지,<br>사용자 곁의 작은 불편을<br>고치는 디자이너<span class="plus" id="heroPlus">.</span>
     </h1>
     <div class="hero-intro">
-      <p class="ko">화면은 개발되어 사용자 손에 닿을 때 완성된다고 생각합니다.<br>디자인 시스템부터 명세·전달 QA까지, 실제로 돌아가는 화면을 만듭니다.</p>
+      <p class="ko">사용자가 말하지 않는 불편을 먼저 살피고,<br>디자인에서 멈추지 않고 AI로 직접 만들어 확인합니다.</p>
     </div>
     <a href="#about" class="scroll-cue en">아래로 ↓</a>
 
     <div id="about" class="hero-sub-row">
       <div class="br-label en">( 소개 )</div>
       <p class="hero-lead">
-        <b>실제 개발팀과 직접 협업</b>하며 디자인 시스템·명세·전달 QA까지 실무 전 과정을 함께 만들고 있습니다.
-        <b>다크모드 디자인 시스템</b>과 <b>64P 케이스 스터디</b>, <b>반응형 웹사이트</b>, <b>시즌 이벤트</b>,
-        그리고 <b>오목장 실제 VOC 개선</b>까지 앱과 웹을 오가며 다양하게 도전하고 있습니다.
+        도도랩스에서 <b>스포츠 커뮤니티 앱의 UI/UX 디자이너</b>로 일하고 있습니다(2026.08 – 현재).
+        <b>앱 다크모드</b>와 <b>이벤트 페이지</b>, <b>웹사이트</b>를 디자인하고,
+        회사 웹사이트·프로토타입·전달 도구는 <b>AI와 함께 직접 코드로 만들어</b> 개발팀과 맞춥니다.
       </p>
       <div class="hero-metrics">
-        <div class="hm"><div class="v">13<span>P</span></div><div class="k en">다크모드 페이지</div></div>
-        <div class="hm"><div class="v">V1<span>→V2</span></div><div class="k en">오목장 VOC 개선</div></div>
-        <div class="hm"><div class="v">RWD<span>WEB</span></div><div class="k en">반응형 웹사이트</div></div>
-        <div class="hm"><div class="v">64<span>P</span></div><div class="k en">포트폴리오</div></div>
+        <div class="hm"><div class="v">13<span>P</span></div><div class="k en">다크모드 전환</div></div>
+        <div class="hm"><div class="v">4<span>건</span></div><div class="k en">AI 구현 사례</div></div>
+        <div class="hm"><div class="v">86<span>%</span></div><div class="k en">과업 성공률 · 모니모</div></div>
+        <div class="hm"><div class="v">93<span>%</span></div><div class="k en">사용 의향 · KBO</div></div>
       </div>
     </div>
 
-    <!-- WORKS FILTER + 3-COLUMN SPOTLIGHT GRID -->
     <div id="works" class="works-head">
       <div class="feat-head">
         <h2 class="feat-title en">주요<br>작업.</h2>
-        <span class="br-label en">( 프로젝트 6개 )</span>
+        <span class="br-label en">( 프로젝트 5개 )</span>
       </div>
       <div class="works-filter en" id="worksFilter">
         <button class="tag-btn on" data-wf="all" type="button">전체</button>
-        <button class="tag-btn" data-wf="ds" type="button">다크모드</button>
-        <button class="tag-btn" data-wf="deck" type="button">포트폴리오 64P</button>
-        <button class="tag-btn" data-wf="web" type="button">웹사이트</button>
-        <button class="tag-btn" data-wf="event" type="button">이벤트</button>
-        <button class="tag-btn" data-wf="omok" type="button">오목장</button>
+        <button class="tag-btn" data-wf="work" type="button">실무</button>
+        <button class="tag-btn" data-wf="ai" type="button">AI 구현</button>
+        <button class="tag-btn" data-wf="personal" type="button">개인 프로젝트</button>
       </div>
 
       <div class="works-grid" id="worksGrid">
-        <article class="w-card" data-wcat="ds" data-jump="#design-system">
+        <article class="w-card" data-wcat="work" data-jump="#design-system">
           <div class="w-thumb">
-            <img src="assets/thumbs/ds.webp" alt="다크모드 컴포넌트 및 색상 대응표">
+            <img src="assets/thumbs/dark.webp" alt="다크모드 앱 화면">
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">디자인 시스템 · 01</div>
-            <h3>다크모드 시스템 &amp; 실시간 색상 대응표</h3>
-            <p>#1C202C 표면 위계(L0~L3) · 라이트↔다크 41행 1:1 매핑 · 전체 13페이지 적용</p>
+            <div class="w-cat en">실무 · 01</div>
+            <h3>앱 다크모드 디자인</h3>
+            <p>밤에 경기를 보는 사용자의 눈부심을 줄이기 위해 앱 13개 페이지를 다크모드로 바꿨습니다.</p>
           </div>
         </article>
-        <article class="w-card" data-wcat="ds" data-jump="#dark-screens">
-          <div class="w-thumb">
-            <img src="assets/thumbs/dark.webp" alt="다크모드 앱 홈 화면">
-            <span class="w-plus">+</span>
-          </div>
-          <div class="w-body">
-            <div class="w-cat en">앱 다크모드 · 02</div>
-            <h3>전체 13개 페이지 다크모드 전환 · QA</h3>
-            <p>홈·매치채팅·올킬·계산기·랭킹·커뮤니티·오목장 전수 변환 및 예외 유지 규칙 수립</p>
-          </div>
-        </article>
-        <article class="w-card" data-wcat="deck" data-jump="#pdf-deck">
-          <div class="w-thumb">
-            <img src="assets/thumbs/deck.webp" alt="차예주 포트폴리오 풀 덱 64P">
-            <span class="w-plus">+</span>
-          </div>
-          <div class="w-body">
-            <div class="w-cat en">케이스 스터디 · 03</div>
-            <h3>포트폴리오 풀 아카이브 64P</h3>
-            <p>삼성카드 모니모 · KBO 공식 앱 리뉴얼 · Canon RF 렌즈 월드 전 슬라이드 인터랙티브 뷰어</p>
-          </div>
-        </article>
-        <article class="w-card" data-wcat="web" data-jump="#lawfirm">
-          <div class="w-thumb">
-            <img src="assets/thumbs/web.webp" alt="법률사무소 웹사이트 리뉴얼">
-            <span class="w-plus">+</span>
-          </div>
-          <div class="w-body">
-            <div class="w-cat en">웹사이트 · 04</div>
-            <h3>법률사무소 웹사이트 리뉴얼</h3>
-            <p>수사 단계별 업무분야 · 성공사례 상세 창 · 온라인 상담 · 데스크톱/모바일 반응형</p>
-          </div>
-        </article>
-        <article class="w-card" data-wcat="event" data-jump="#christmas">
+        <article class="w-card" data-wcat="work" data-jump="#christmas">
           <div class="w-thumb">
             <img src="assets/thumbs/event.webp" alt="크리스마스 출석 이벤트">
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">이벤트 · 05</div>
+            <div class="w-cat en">실무 · 02</div>
             <h3>크리스마스 출석 이벤트</h3>
-            <p>앱 이벤트 메인 페이지 · 출석 현황 · 달력 · 경품 · 3배수 WebP 개발 전달</p>
+            <p>앱 안에서 쓰는 12월 출석 이벤트 메인 페이지입니다.</p>
           </div>
         </article>
-        <article class="w-card" data-wcat="omok" data-jump="#omokjang">
+        <article class="w-card" data-wcat="work" data-jump="#lawfirm">
           <div class="w-thumb">
-            <img src="assets/thumbs/omok.webp" alt="오목장 실제 VOC 개선 V1에서 V2">
+            <img src="assets/thumbs/web.webp" alt="법률사무소 웹사이트">
             <span class="w-plus">+</span>
           </div>
           <div class="w-body">
-            <div class="w-cat en">VOC 개선 · 06</div>
-            <h3>오목장 실서비스 · V1 → V2 VOC 개선</h3>
-            <p>V1 104화면 구축 · 실제 VOC 반영 V2 5대 개선 완료 · V3(낮 도장깨기·밤 대결) 진행 중</p>
+            <div class="w-cat en">웹사이트 · 03</div>
+            <h3>법률사무소 웹사이트 리뉴얼</h3>
+            <p>형사 전문 법률사무소 사이트를 데스크톱·모바일 반응형으로 리뉴얼했습니다.</p>
+          </div>
+        </article>
+        <article class="w-card" data-wcat="ai" data-jump="#ai-build">
+          <div class="w-thumb">
+            <img src="assets/thumbs/ai.webp" alt="회사 웹사이트 리뉴얼 화면">
+            <span class="w-plus">+</span>
+          </div>
+          <div class="w-body">
+            <div class="w-cat en">AI 구현 · 04</div>
+            <h3>AI로 직접 구현</h3>
+            <p>회사 웹사이트, 폰에서 확인하는 프로토타입, 개발 전달 자동화, API 명세 대조까지 직접 만들었습니다.</p>
+          </div>
+        </article>
+        <article class="w-card" data-wcat="personal" data-jump="#personal">
+          <div class="w-thumb">
+            <img src="assets/thumbs/personal.webp" alt="개인 프로젝트 3종 표지">
+            <span class="w-plus">+</span>
+          </div>
+          <div class="w-body">
+            <div class="w-cat en">개인 프로젝트 · 05</div>
+            <h3>모니모 · KBO · 캐논</h3>
+            <p>리서치로 문제를 정의하고, 사용자 테스트로 개선 효과를 확인한 케이스 스터디 3개입니다.</p>
           </div>
         </article>
       </div>
@@ -1077,13 +1094,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <section id="design-system" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 01 ) &nbsp;디자인 시스템</div>
-        <h2 class="sec-h2">다크모드<br>디자인 시스템.</h2>
+        <div class="sec-kicker en">( 01 ) &nbsp;실무 · 앱 다크모드</div>
+        <h2 class="sec-h2">앱 다크모드<br>디자인.</h2>
       </div>
       <p class="sec-desc">
-        순검정(<code>#000</code>) 면과 순백(<code>#FFF</code>) 글자를 배제하고, <b>쿨 차콜(#1C202C)</b> 기반 4단계 표면 위계(L0→L3)와
-        8개 컬러 패밀리, 12대 핵심 컴포넌트 규격을 설계해 앱 전체 13개 페이지에 일관 적용했습니다.
+        스포츠 커뮤니티 앱의 다크모드를 바탕 색부터 컴포넌트까지 정하고, 앱 13개 페이지에 적용했습니다.
       </p>
+    </div>
+
+    <div class="case-row reveal">
+      <div class="case-step"><span class="k">( 문제 )</span><p>경기를 밤에 보는 사용자가 많은데, 밝은 화면이 눈부셨습니다.</p></div>
+      <div class="case-step"><span class="k">( 판단 )</span><p>순검정 바탕에 순백 글자는 대비가 너무 강해 오래 보면 눈이 피로하고 글자가 번져 보입니다. 그래서 순검정 대신 바탕·카드·팝업을 단계별 회색(#1C202C → #242938 → #2C3244)으로 나눴습니다.</p></div>
+      <div class="case-step"><span class="k">( 결과 )</span><p>앱 13개 페이지를 다크모드로 바꾸고 라이트↔다크 색상 대응표를 만들었습니다. 지금 개발 중입니다.</p></div>
     </div>
 
     <!-- Live Interactive Component Playground -->
@@ -1225,208 +1247,151 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
     </div>
   </section>
 
-  <!-- ===================================================================
-       SECTION 05 — FULL PORTFOLIO PDF DECK (64 SLIDES INTERACTIVE VIEWER)
-       =================================================================== -->
-  <section id="pdf-deck" class="section">
+  <!-- ===== 02 EVENT ===== -->
+  <section id="christmas" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 02 ) &nbsp;케이스 스터디</div>
-        <h2 class="sec-h2">포트폴리오<br>64장.</h2>
+        <div class="sec-kicker en">( 02 ) &nbsp;실무 · 이벤트</div>
+        <h2 class="sec-h2">크리스마스<br>출석 이벤트.</h2>
+      </div>
+      <p class="sec-desc">앱 안에서 쓰는 12월 출석 이벤트 메인 페이지입니다. 출석 현황, 달력, 복권, 경품을 한 화면에 담았습니다.</p>
+    </div>
+    <div class="ev-grid reveal">
+      <div class="xmas-phone tilt" title="스크롤해서 전체 화면 보기">
+        <div class="xp-scroll"><img src="assets/christmas/main.webp" alt="크리스마스 출석 이벤트 메인 페이지 (360×1568)"></div>
+        <span class="xp-hint en">SCROLL ↓</span>
+      </div>
+      <div class="ev-note">
+        <div class="webev-label en">CHRISTMAS ATTENDANCE EVENT · APP PAGE</div>
+        <img src="assets/christmas/banner.webp" alt="출석 이벤트 진입 배너" style="width:100%;border-radius:14px;border:1px solid var(--line)">
+        <p>앱 홈에서 들어오는 배너와 이벤트 메인 페이지입니다. 휴대폰 화면 안을 스크롤하면 페이지 전체를 볼 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 WEBSITE ===== -->
+  <section id="lawfirm" class="section">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">( 03 ) &nbsp;웹사이트</div>
+        <h2 class="sec-h2">법률사무소<br>웹사이트.</h2>
       </div>
       <p class="sec-desc">
-        리서치·IA 설계·디자인 시스템·유저 테스트까지 전 과정을 담은 <b>차예주 포트폴리오 풀 덱(64P)</b>입니다.
-        <b>삼성카드 모니모 · KBO 공식 앱 리뉴얼 · Canon RF 렌즈 월드</b> 3개 프로젝트를 슬라이드별로 바로 넘겨 볼 수 있습니다.
+        형사 전문 법률사무소 웹사이트를 데스크톱·모바일 반응형으로 리뉴얼했습니다.
+        <br><span style="color:var(--sub);font-size:13px">* 의뢰처 보호를 위해 사무소명·변호사명·연락처 등은 가렸습니다.</span>
       </p>
+    </div>
+    <div class="reveal">
+      <div class="webev-law">
+        <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="tilt" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+          <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 데스크톱 화면" style="width:100%;display:block">
+        </a>
+        <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="tilt" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+          <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" style="width:100%;display:block">
+        </a>
+      </div>
+      <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener" style="margin-top:20px">실제 사이트 열어보기 +</a>
+    </div>
+  </section>
+
+  <!-- ===== 04 AI BUILD ===== -->
+  <section id="ai-build" class="section">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">( 04 ) &nbsp;AI 활용</div>
+        <h2 class="sec-h2">AI로<br>직접 구현합니다.</h2>
+      </div>
+      <p class="sec-desc">디자인을 화면으로만 넘기지 않고, AI와 함께 코드로 직접 만들어 실제 기기와 실제 데이터로 확인합니다.</p>
+    </div>
+    <div class="ai-grid reveal">
+      <div class="ai-card wide">
+        <div class="num en">01</div>
+        <h3>회사 웹사이트 리뉴얼</h3>
+        <p>도도랩스 회사 웹사이트를 AI와 함께 HTML·CSS·JS로 직접 만들었습니다. 페이지 10개에 영상과 스크롤 모션을 넣고, 빌드 없이 바로 올릴 수 있는 배포 패키지로 전달했습니다.</p>
+        <div class="ai-shots">
+          <img src="assets/ai/dodolabs_home.webp" alt="도도랩스 웹사이트 메인" loading="lazy">
+          <img src="assets/ai/dodolabs_company.webp" alt="도도랩스 웹사이트 회사 소개" loading="lazy">
+        </div>
+      </div>
+      <div class="ai-card">
+        <div class="num en">02</div>
+        <h3>폰에서 바로 확인하는 프로토타입</h3>
+        <p>화면 흐름을 직접 눌러 볼 수 있는 웹 페이지로 만들고, QR로 폰에서 열어 확인했습니다. 글자 크기, 누르는 영역, 화면 전환을 실제 기기에서 먼저 점검합니다.</p>
+      </div>
+      <div class="ai-card">
+        <div class="num en">03</div>
+        <h3>개발 전달 자동화</h3>
+        <p>3배수 WebP 변환, 용량 검사, 로띠(JSON) 생성, ZIP 검수를 스크립트로 만들었습니다. 로띠 256개처럼 많은 에셋도 같은 기준으로 빠짐없이 전달합니다.</p>
+      </div>
+      <div class="ai-card wide">
+        <div class="num en">04</div>
+        <h3>API 명세와 디자인 대조</h3>
+        <p>AI 도구로 서버가 보내는 데이터(필드, 빈 값, 오류 문구)와 시안을 대조해, 화면에 빠진 상태와 문구를 개발 전에 찾아 정리합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 PERSONAL PROJECTS + DECK ===== -->
+  <section id="personal" class="section">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">( 05 ) &nbsp;개인 프로젝트</div>
+        <h2 class="sec-h2">개인<br>프로젝트.</h2>
+      </div>
+      <p class="sec-desc">리서치로 문제를 정의하고, 정보 구조와 화면을 다시 설계한 뒤 사용자 테스트로 확인한 케이스 스터디입니다. 카드를 누르면 아래에서 슬라이드를 볼 수 있습니다.</p>
+    </div>
+
+    <div class="pj-grid reveal" id="pjCards">
+      <div class="pj-card" data-chap="0">
+        <div class="num en">01 · 삼성카드 모니모</div>
+        <h3>카드 관리 구간 개선</h3>
+        <p class="pr"><b>문제</b> 바로 써야 하는 카드 기능과 이벤트성 정보가 섞여 있어 원하는 기능을 찾기 어려웠습니다.</p>
+        <p class="pr"><b>해결</b> 기능을 목적별로 묶어 정보 구조를 다시 설계했습니다.</p>
+        <div class="pj-res"><div><span class="v">22→86%</span><span class="k">과업 성공률</span></div><div><span class="v">25→85%</span><span class="k">긍정 응답률</span></div></div>
+      </div>
+      <div class="pj-card" data-chap="1">
+        <div class="num en">02 · KBO 공식 앱</div>
+        <h3>티켓 양도·양수 리뉴얼</h3>
+        <p class="pr"><b>문제</b> 공식 앱 밖의 2차 거래에서 암표와 사기 위험이 컸습니다.</p>
+        <p class="pr"><b>해결</b> 공식 앱 안에서 안전하게 티켓을 양도·양수하는 흐름을 설계했습니다.</p>
+        <div class="pj-res"><div><span class="v">93.3%</span><span class="k">실제 사용 의향</span></div><div><span class="v">73.3%</span><span class="k">거래 신뢰도 · 15명</span></div></div>
+      </div>
+      <div class="pj-card" data-chap="2">
+        <div class="num en">03 · Canon RF Lens World</div>
+        <h3>브랜드 웹 리디자인</h3>
+        <p class="pr"><b>문제</b> 콘텐츠 구조가 흩어져 있어 렌즈 정보를 탐색하기 어려웠습니다.</p>
+        <p class="pr"><b>해결</b> 브랜드 무드와 정보 가독성의 균형을 맞춰 탐색 구조를 다시 짰습니다.</p>
+        <div class="pj-res"><div><span class="v">83.3%</span><span class="k">시각적 불편 없음</span></div><div><span class="v">55.6%</span><span class="k">브랜드 전달 5점 · 18명</span></div></div>
+      </div>
     </div>
 
     <div class="deck-shell reveal">
       <div class="deck-bar">
         <div style="display:flex;gap:6px;flex-wrap:wrap" id="deckChapTabs">
-          <button class="tag-btn on" data-chap="0" type="button">INTRO · PROFILE (01–03)</button>
-          <button class="tag-btn" data-chap="1" type="button">01 · MONIMO (04–22)</button>
-          <button class="tag-btn" data-chap="2" type="button">02 · KBO APP (23–45)</button>
-          <button class="tag-btn" data-chap="3" type="button">03 · CANON RF (46–64)</button>
+          <button class="tag-btn on" data-chap="0" type="button">01 · 모니모</button>
+          <button class="tag-btn" data-chap="1" type="button">02 · KBO</button>
+          <button class="tag-btn" data-chap="2" type="button">03 · 캐논</button>
         </div>
-        <button class="lime-btn" id="deckZoomBtn" type="button">전체화면 크게 보기 +</button>
+        <button class="lime-btn" id="deckZoomBtn" type="button">크게 보기 +</button>
       </div>
-
       <div class="deck-stage-wrap" id="deckStage">
-        <img id="deckMainImg" src="assets/pdf/slide_01.webp" alt="차예주 포트폴리오 슬라이드 1">
+        <img id="deckMainImg" src="assets/pdf/slide_04.webp" alt="모니모 케이스 스터디 슬라이드">
         <div class="deck-overlay-nav">
           <button class="tag-btn" id="deckPrevOverlay" type="button" aria-label="이전 슬라이드">←</button>
           <button class="tag-btn" id="deckNextOverlay" type="button" aria-label="다음 슬라이드">→</button>
         </div>
       </div>
-
       <div class="deck-foot">
         <div>
-          <span class="deck-counter" id="deckCounter"><span>01</span> / 64</span>
-          <span style="margin-left:12px;font-size:12.5px;color:var(--sub)" id="deckChapTitle">INTRO · PROFILE &amp; INDEX</span>
+          <span class="deck-counter" id="deckCounter"><span>01</span> / 19</span>
+          <span style="margin-left:12px;font-size:12.5px;color:var(--sub)" id="deckChapTitle"></span>
         </div>
         <div style="display:flex;gap:8px">
-          <button class="ghost-btn" id="deckPrevBtn" type="button">← PREV</button>
-          <button class="ghost-btn" id="deckNextBtn" type="button">NEXT →</button>
+          <button class="ghost-btn" id="deckPrevBtn" type="button">← 이전</button>
+          <button class="ghost-btn" id="deckNextBtn" type="button">다음 →</button>
         </div>
       </div>
-
       <div class="deck-strip" id="deckStrip"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       SECTION 07 — LAW FIRM WEBSITE (CLIENT NAME MASKED)
-       =================================================================== -->
-  <section id="lawfirm" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">( 03 ) &nbsp;웹 · 이벤트</div>
-        <h2 class="sec-h2">웹사이트 ·<br>이벤트 페이지.</h2>
-      </div>
-      <p class="sec-desc">
-        형사 전문 <b>법률사무소 웹사이트 리뉴얼</b>(데스크톱·모바일 반응형)과
-        앱 안에서 쓰이는 <b>크리스마스 출석 이벤트 메인 페이지</b>를 디자인했습니다.
-        <br><span style="color:var(--text-dim,#888);font-size:13px">* 의뢰처 보호를 위해 사무소명·변호사명·연락처 등은 가렸습니다.</span>
-      </p>
-    </div>
-    <div class="webev-grid reveal">
-      <div class="webev-col">
-        <div class="webev-label en">LAW FIRM WEBSITE · RESPONSIVE</div>
-        <div class="webev-law">
-          <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="tilt" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
-        <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy" style="width:100%;display:block">
-      </a>
-          <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="tilt" style="display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
-        <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" loading="lazy" style="width:100%;display:block">
-      </a>
-        </div>
-        <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener" style="margin-top:20px">실제 사이트 열어보기 +</a>
-      </div>
-      <div class="webev-col" id="christmas">
-        <div class="webev-label en">CHRISTMAS ATTENDANCE EVENT · APP PAGE</div>
-        <div class="xmas-phone tilt" title="스크롤해서 전체 화면 보기">
-        <div class="xp-scroll"><img src="assets/christmas/main.webp" alt="크리스마스 출석 이벤트 메인 페이지 (360×1568)"></div>
-        <span class="xp-hint en">SCROLL ↓</span>
-      </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===================================================================
-       SECTION 02 — OMOKJANG (V1 BASE → V2 REAL VOC COMPLETED · V3 IN PROGRESS)
-       =================================================================== -->
-  <section id="omokjang" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">( 04 ) &nbsp;실서비스 · VOC</div>
-        <h2 class="sec-h2">오목장<br>V1 → V2.</h2>
-      </div>
-      <p class="sec-desc">
-        <b>V1(104화면)</b> 운영 중 모인 <b>실제 유저 VOC</b>로 <b>V2 사용성 5가지</b>를 개선했고,
-        낮 정체를 푸는 <b>V3(낮 도장깨기 · 밤 대결)</b>를 진행 중입니다.
-      </p>
-    </div>
-
-    <!-- 3-Step Evolution Cards (V1 & V2 switch the 4 iPhones below · V3 marked In Progress) -->
-    <div class="voc-grid reveal" id="omokStepCards">
-      <div class="voc-card" data-over="v1">
-        <span class="voc-badge en">V1 · BASE SERVICE (104P)</span>
-        <h3>오목장 V1 — 코어 대국 · 베팅 구조</h3>
-        <ul class="voc-list">
-          <li><b>실시간 1:1 관전 대국</b> · 채팅 · 베팅 104화면 설계</li>
-          <li><b>월간 랭킹 · 보유 오목알</b> 보상 루프</li>
-        </ul>
-      </div>
-
-      <div class="voc-card on" data-over="v2">
-        <span class="voc-badge en">V2 · REAL VOC ITERATION · 완료</span>
-        <h3>오목장 V2 — 실제 VOC 5대 개선</h3>
-        <ul class="voc-list">
-          <li><b>착수·그만두기 버튼</b>, 나가기 버튼 순서 통일로 오터치 해소</li>
-          <li><b>관전자 수·베팅 현황 UI</b>, 랭커 칭호 3종, 다크모드</li>
-        </ul>
-      </div>
-
-      <div class="voc-card in-prog">
-        <span class="voc-badge is-wip en">V3 · IN PROGRESS · 진행 중</span>
-        <h3>오목장 V3 — 낮 도장깨기 · 밤 대결</h3>
-        <ul class="voc-list">
-          <li><b>낮 도장깨기</b>: 전체 유저 협동 AI 15단계</li>
-          <li><b>밤 대결</b>: 대국자 보상 개선</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Interactive V1 / V2 Titanium iPhone Pro Switcher -->
-    <div class="reveal">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap" id="omokVerTabs">
-          <button class="tag-btn" data-over="v1" type="button">V1 · 기본 서비스 (4)</button>
-          <button class="tag-btn on" data-over="v2" type="button">V2 · 실제 VOC 개선 (4)</button>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="ghost-btn" id="omokV2ExitBtn" type="button">V2 나가기 확인 (VOC)</button>
-          <button class="lime-btn" id="omokV2BoardBtn" type="button">V2 개발전달 24화면 보드 +</button>
-        </div>
-      </div>
-
-      <div class="app-screens-grid" id="omokScreensGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       SECTION 06 — COLLABORATION, CHALLENGE & DELIVERABLE SPECS
-       =================================================================== -->
-  <section id="specs" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">( 05 ) &nbsp;협업</div>
-        <h2 class="sec-h2">실제 팀과<br>함께 만들었습니다.</h2>
-      </div>
-      <p class="sec-desc">
-        혼자 보기 좋은 시안에서 끝나지 않고, <b>실제 개발팀과 호흡을 맞추며</b> 명세·예외·규격·QA까지 책임집니다.
-        기존 앱 UI/UX에 머무르지 않고 <b>시스템·게임형 UX·웹·AI 제작 파이프라인</b>까지 다양한 영역으로 꾸준히 넓히고 있습니다.
-      </p>
-    </div>
-
-    <div class="collab-grid reveal">
-      <div class="collab-card">
-        <div class="num en">01 · REAL DEV COLLABORATION</div>
-        <h3>실 개발팀과 밀착 협업</h3>
-        <p>API 명세와 화면 흐름을 대조해 <b>상태·예외·에러 케이스</b>를 선제 정리하고, 3배수 WebP·SVG·Lottie JSON·색상 대응표 등 <b>바로 구현 가능한 산출물</b>로 전달합니다.</p>
-      </div>
-      <div class="collab-card">
-        <div class="num en">02 · VOC-DRIVEN ITERATION</div>
-        <h3>실제 VOC 기반 빠른 개선</h3>
-        <p>라이브 서비스 유저 피드백과 운영 데이터를 근거로 <b>V2 사용성 개선 → V3 구조 고도화</b>까지 스토리보드·실화면 목업으로 검증하며 완성도를 끌어올립니다.</p>
-      </div>
-      <div class="collab-card">
-        <div class="num en">03 · CROSS-DOMAIN CHALLENGE</div>
-        <h3>다양한 분야에 꾸준한 도전</h3>
-        <p>모바일 앱 UI/UX를 넘어 <b>다크모드 아키텍처, 미니게임 기획·UI, 시즌 이벤트, AI 제작 워크플로우, 웹 리디자인</b>까지 영역을 확장 중입니다.</p>
-      </div>
-    </div>
-
-    <div class="spec-list reveal">
-      <div class="spec-row">
-        <span class="n">01</span>
-        <b>다크모드 시스템 &amp; 앱 UI</b>
-        <span class="m">#1C202C 4단계 표면 위계 · 색상 대응표 41행</span>
-        <span class="s">전체 13페이지 변환 · 전수 감사 2회 · 예외 유지 정책 수립</span>
-      </div>
-      <div class="spec-row">
-        <span class="n">02</span>
-        <b>오목장 VOC V1 → V2</b>
-        <span class="m">V1 104화면 · V2 VOC 개선 24화면 (V3 진행 중)</span>
-        <span class="s">착수·그만두기 FAB · 나가기 버튼 순서 · 관전/베팅 시트 · 랭커 칭호 · 다크모드</span>
-      </div>
-      <div class="spec-row">
-        <span class="n">03</span>
-        <b>케이스 스터디 풀 덱 64P</b>
-        <span class="m">Monimo 19P · KBO 앱 23P · Canon RF 19P</span>
-        <span class="s">문제 정의 · 데스크/유저 리서치 · IA · 디자인 시스템 · 유저 테스트 검증</span>
-      </div>
     </div>
   </section>
 
@@ -1439,12 +1404,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
       <a href="#top" class="lime-btn">BACK TO TOP ↑</a>
     </div>
     <div class="foot-cols en">
-      <div><span class="nc-k">( 페이지 )</span><a href="#about">소개</a><a href="#works">작업</a><a href="#design-system">다크모드</a><a href="#pdf-deck">포트폴리오 64P</a><a href="#lawfirm">웹 · 이벤트</a><a href="#omokjang">오목장</a></div>
+      <div><span class="nc-k">( 페이지 )</span><a href="#about">소개</a><a href="#works">작업</a><a href="#design-system">다크모드</a><a href="#christmas">이벤트</a><a href="#lawfirm">웹사이트</a><a href="#ai-build">AI 구현</a><a href="#personal">개인 프로젝트</a></div>
       <div><span class="nc-k">( 링크 )</span><a href="https://github.com/yeju-rgb/portfolio" target="_blank" rel="noopener">GitHub ↗</a><a href="work/law-firm/" target="_blank" rel="noopener">법률사무소 사이트 ↗</a></div>
     </div>
     <div class="foot-bot">
-      <span>CHA YE JU · UI/UX Design System, VOC Iteration &amp; Web Portfolio</span>
-      <span class="en">DESIGNED &amp; COLLABORATED BY YEJU</span>
+      <span>CHA YE JU · UI/UX Designer</span>
+      <span class="en">DESIGNED &amp; BUILT BY YEJU</span>
     </div>
   </div>
 </footer>
@@ -1665,19 +1630,19 @@ const COLOR_MAP_ROWS = [
    l:[{h:'#FEF2F2', lbl:'#FEF2F2'}],
    d:[{h:'#3D1D22', lbl:'#3D1D22'},{h:'#7C3239', lbl:'선 #7C3239'},{h:'#FF6B70', lbl:'글 #FF6B70'}],
    pill:{t:'주의 · 오류 안내 박스', l:{bg:'#FEF2F2',bd:'#FBDDDE',tx:'#F94449'}, d:{bg:'#3D1D22',bd:'#7C3239',tx:'#FF6B70'}}},
-  {cat:'screen', role:'오목장 · 베팅 선택 카드 (중립)', where:'정배·역배 혼동 방지 중립 선 · 보유알 #54ADFF',
+  {cat:'screen', role:'미니게임 · 베팅 선택 카드 (중립)', where:'정배·역배 혼동 방지 중립 선 · 보유알 #54ADFF',
    l:[{h:'#FFFFFF', lbl:'면 #FFF'},{h:'#000000', lbl:'선 #000000'}],
    d:[{h:'#373F56', lbl:'면 #373F56'},{h:'#EAEFF8', lbl:'선 #EAEFF8'}],
    pill:{t:'백 · 10,000알 (선택)', l:{bg:'#FFFFFF',bd:'#000000',tx:'#313240'}, d:{bg:'#373F56',bd:'#EAEFF8',tx:'#EAEFF8'}}},
-  {cat:'screen', role:'오목장 · 연승 칩 (Win Streak)', where:'좌석 · 채팅 · 랭킹 · 프로필 연승 뱃지',
+  {cat:'screen', role:'미니게임 · 연승 칩 (Win Streak)', where:'좌석 · 채팅 · 랭킹 · 프로필 연승 뱃지',
    l:[{h:'#FFF2F1', lbl:'면 #FFF2F1'},{h:'#D83C46', lbl:'글 #D83C46'}],
    d:[{h:'#3D1D22', lbl:'면 #3D1D22'},{h:'#FF6166', lbl:'글 #FF6166'}],
    pill:{t:'↗ 200연승', l:{bg:'#FFF2F1',bd:'#D83C46',tx:'#D83C46'}, d:{bg:'#3D1D22',bd:'#FF6166',tx:'#FF6166'}}},
-  {cat:'screen', role:'오목장 · 연패 / 정배·역배 칩', where:'연패 · 정배 · 역배 구분 뱃지',
+  {cat:'screen', role:'미니게임 · 연패 / 정배·역배 칩', where:'연패 · 정배 · 역배 구분 뱃지',
    l:[{h:'#EDEEF1', lbl:'연패 #EDEEF1'},{h:'#1E3A8A', lbl:'정배 #1E3A8A'},{h:'#D9480F', lbl:'역배 #D9480F'}],
    d:[{h:'#242938', lbl:'연패 #242938'},{h:'#223052', lbl:'정배 #223052'},{h:'#D9480F', lbl:'역배 #D9480F'}],
    pill:{t:'↘ 9연패', l:{bg:'#EDEEF1',bd:'#D3D5DB',tx:'#737682'}, d:{bg:'#242938',bd:'#566385',tx:'#A6B0C6'}}},
-  {cat:'screen', role:'예외 · 원본 유지 (변환 제외)', where:'OS 키보드 · LIVE · 올킬답지 · 계산기 영수증 · 오목판',
+  {cat:'screen', role:'예외 · 원본 유지 (변환 제외)', where:'OS 키보드 · LIVE · 올킬답지 · 계산기 영수증 · 게임판',
    l:[{h:'#F94449', lbl:'LIVE'},{h:'#6F4CD2', lbl:'문자중계'}],
    d:[{h:'#F94449', lbl:'원본 유지'},{h:'#6F4CD2', lbl:'변환 제외'}],
    pill:{t:'LIVE · 원본 유지', l:{bg:'#F94449',bd:'#F94449',tx:'#FFFFFF'}, d:{bg:'#F94449',bd:'#F94449',tx:'#FFFFFF'}}}
@@ -1801,51 +1766,6 @@ $('appScreensGrid').onclick = e => {
   const c = e.target.closest('[data-zoom]'); if(!c) return;
   openImageModal(c.dataset.zoom, c.dataset.ztitle, '360×812 @2x 다크모드 실제 화면');
 };
-const OMOK_VERSIONS = {
-  v1: [
-    {src:'assets/omok/v1_play.webp',    cap:'01 · 실시간 대국 · 관전', tag:'V1 기본',    ztitle:'오목장 V1 · 실시간 대국 & 관전 채팅 (104화면 초기 구축)'},
-    {src:'assets/omok/v1_result.webp',  cap:'02 · 승패 결과 카드',     tag:'V1 보상',    ztitle:'오목장 V1 · 대국 종료 결과 카드 (관전자 베팅 정산)'},
-    {src:'assets/omok/v1_ranking.webp', cap:'03 · 월간 오목랭킹',      tag:'매월 초기화', ztitle:'오목장 V1 · 월간 오목랭킹 확정 화면'},
-    {src:'assets/omok/v1_wallet.webp',  cap:'04 · 보유 오목알 내역',   tag:'기본 4종',   ztitle:'오목장 V1 · 보유 오목알 정산·참가 내역'}
-  ],
-  v2: [
-    {src:'assets/omok/v2_place.webp',    cap:'01 · 착수하기 전용 FAB',  tag:'오터치 해소', ztitle:'오목장 V2 (VOC) · 착수하기 전용 3D 바둑알 버튼 추가'},
-    {src:'assets/omok/v2_viewers.webp',  cap:'02 · 관전자 수 · 현황',   tag:'128명 노출',  ztitle:'오목장 V2 (VOC) · 방 안 관전자 수 노출 및 배팅 현황 UI'},
-    {src:'assets/omok/v2_betsheet.webp', cap:'03 · 베팅 시트 개선',     tag:'정배 · 역배', ztitle:'오목장 V2 (VOC) · 베팅 시트 상태별 정리 (관전자·대국자·알부족)'},
-    {src:'assets/omok/v2_ranker.webp',   cap:'04 · 랭커 칭호 3종',      tag:'오목왕·초고수', ztitle:'오목장 V2 (VOC) · 오목왕·초고수·은둔고수 랭커 칭호 뱃지 적용'}
-  ]
-};
-let curOmokVer = 'v2';
-function renderOmokVer(ver){
-  if(!OMOK_VERSIONS[ver]) return;
-  curOmokVer = ver;
-  document.querySelectorAll('#omokVerTabs button').forEach(b => b.classList.toggle('on', b.dataset.over === ver));
-  document.querySelectorAll('#omokStepCards .voc-card[data-over]').forEach(c => c.classList.toggle('on', c.dataset.over === ver));
-  $('omokScreensGrid').innerHTML = OMOK_VERSIONS[ver].map(s => `
-    <div class="screen-card" data-zoom="${s.src}" data-ztitle="${s.ztitle}">
-      <div class="iphone-shell">
-        <div class="iphone-bezel">
-          <div class="iphone-screen">
-            <div class="iphone-island"></div>
-            <img src="${s.src}" alt="${s.cap}" loading="lazy">
-            <div class="iphone-homebar"></div>
-          </div>
-        </div>
-      </div>
-      <div class="cap"><b>${s.cap}</b><span>${s.tag}</span></div>
-    </div>
-  `).join('');
-}
-$('omokVerTabs').onclick = e => { const b = e.target.closest('[data-over]'); if(b) renderOmokVer(b.dataset.over); };
-$('omokStepCards').onclick = e => { const c = e.target.closest('[data-over]'); if(c) renderOmokVer(c.dataset.over); };
-renderOmokVer('v2');
-
-$('omokScreensGrid').onclick = e => {
-  const c = e.target.closest('[data-zoom]'); if(!c) return;
-  openImageModal(c.dataset.zoom, c.dataset.ztitle, `오목장 ${curOmokVer.toUpperCase()} Figma 실화면 · 360×812`);
-};
-$('omokV2ExitBtn').onclick = () => openImageModal('assets/omok/v2_exit.webp', '오목장 V2 (VOC) · 나가기 확인 버튼 순서 통일 (머물기 / 나가기)', '대국 중 실수 클릭으로 몰수패되는 실제 유저 VOC 해소');
-$('omokV2BoardBtn').onclick = () => openImageModal('assets/omok/omok_v2_board.webp', '오목장 V2 · 실제 VOC 반영 개발 전달 24화면 & 에셋 8종', '착수·그만두기 FAB · 랭커 칭호 · 관전자/베팅 시트 · 나가기 확인 버튼 순서 통일');
 
 if(document.getElementById('soccer')){
 /* ===================== 2. SOCCER LMT (27 MOTIONS + LIVE PITCH) ===================== */
@@ -2287,25 +2207,25 @@ document.querySelectorAll('[data-lbg]').forEach(btn => {
 initLotties();
 
 }
-/* ===================== 4. 64-SLIDE PORTFOLIO PDF DECK VIEWER ===================== */
-const DECK_TOTAL = 64;
+/* ===================== 4. PERSONAL PROJECT DECK (slides 04–64) ===================== */
 const DECK_CHAPS = [
-  {id:0, start:1,  end:3,  title:'INTRO · PROFILE & INDEX'},
-  {id:1, start:4,  end:22, title:'01 · SAMSUNG CARD × MONIMO — 카드 관리 하이브리드 구간 개선'},
-  {id:2, start:23, end:45, title:'02 · KBO OFFICIAL APP REDESIGN — 공식 티켓 양도/양수 거래 리뉴얼'},
-  {id:3, start:46, end:64, title:'03 · CANON RF LENS WORLD — 브랜드 아카이브 웹 UI/UX 리디자인'}
+  {id:0, start:4,  end:22, title:'삼성카드 모니모 — 카드 관리 구간 개선'},
+  {id:1, start:23, end:45, title:'KBO 공식 앱 — 티켓 양도·양수 리뉴얼'},
+  {id:2, start:46, end:64, title:'Canon RF Lens World — 브랜드 웹 리디자인'}
 ];
-let deckIdx = 1;
+const DECK_FIRST = 4, DECK_LAST = 64;
+let deckIdx = 4;
 const slideUrl = n => `assets/pdf/slide_${String(n).padStart(2,'0')}.webp`;
 const getChap = n => DECK_CHAPS.find(c => n >= c.start && n <= c.end) || DECK_CHAPS[0];
+const pad = n => String(n).padStart(2,'0');
 
 function renderDeckStrip(chap){
   const nums = [];
   for(let i = chap.start; i <= chap.end; i++) nums.push(i);
   $('deckStrip').innerHTML = nums.map(n => `
     <button type="button" class="deck-th${n===deckIdx?' on':''}" data-snum="${n}">
-      <img src="${slideUrl(n)}" alt="Slide ${n}" loading="lazy">
-      <span>P${String(n).padStart(2,'0')}</span>
+      <img src="${slideUrl(n)}" alt="슬라이드 ${n-chap.start+1}" loading="lazy">
+      <span>${pad(n-chap.start+1)}</span>
     </button>
   `).join('');
   const strip = $('deckStrip');
@@ -2317,20 +2237,22 @@ function renderDeckStrip(chap){
 }
 
 function setDeckSlide(n){
-  deckIdx = ((n - 1 + DECK_TOTAL) % DECK_TOTAL) + 1;
+  if(n < DECK_FIRST) n = DECK_LAST; if(n > DECK_LAST) n = DECK_FIRST;
+  deckIdx = n;
   const chap = getChap(deckIdx);
   $('deckMainImg').src = slideUrl(deckIdx);
-  $('deckMainImg').alt = `차예주 포트폴리오 슬라이드 ${deckIdx}`;
-  $('deckCounter').innerHTML = `<span>${String(deckIdx).padStart(2,'0')}</span> / ${DECK_TOTAL}`;
+  $('deckMainImg').alt = `${chap.title} 슬라이드 ${deckIdx-chap.start+1}`;
+  $('deckCounter').innerHTML = `<span>${pad(deckIdx-chap.start+1)}</span> / ${pad(chap.end-chap.start+1)}`;
   $('deckChapTitle').textContent = chap.title;
   document.querySelectorAll('#deckChapTabs button').forEach(b => b.classList.toggle('on', Number(b.dataset.chap) === chap.id));
+  document.querySelectorAll('#pjCards .pj-card').forEach(b => b.classList.toggle('on', Number(b.dataset.chap) === chap.id));
   renderDeckStrip(chap);
 }
 
 function renderPdfModal(){
   const chap = getChap(deckIdx);
-  $('modalTitle').textContent = `PORTFOLIO DECK · P${String(deckIdx).padStart(2,'0')} / ${DECK_TOTAL}`;
-  $('modalMeta').textContent = chap.title + ' (← / → 키로 슬라이드 이동)';
+  $('modalTitle').textContent = `${chap.title} · ${pad(deckIdx-chap.start+1)} / ${pad(chap.end-chap.start+1)}`;
+  $('modalMeta').textContent = '← / → 키로 슬라이드 이동';
   $('modalImg').src = slideUrl(deckIdx);
 }
 function openPdfModal(){
@@ -2348,6 +2270,11 @@ $('deckChapTabs').onclick = e => {
   const chap = DECK_CHAPS[Number(b.dataset.chap)];
   if(chap) setDeckSlide(chap.start);
 };
+$('pjCards').onclick = e => {
+  const c = e.target.closest('[data-chap]'); if(!c) return;
+  const chap = DECK_CHAPS[Number(c.dataset.chap)];
+  if(chap){ setDeckSlide(chap.start); $('deckStage').scrollIntoView({behavior:'smooth', block:'center'}); }
+};
 $('deckStrip').onclick = e => {
   const b = e.target.closest('[data-snum]'); if(b) setDeckSlide(Number(b.dataset.snum));
 };
@@ -2357,7 +2284,7 @@ $('deckPrevOverlay').onclick = e => { e.stopPropagation(); setDeckSlide(deckIdx 
 $('deckNextOverlay').onclick = e => { e.stopPropagation(); setDeckSlide(deckIdx + 1); };
 $('deckStage').onclick = () => openPdfModal();
 $('deckZoomBtn').onclick = () => openPdfModal();
-setDeckSlide(1);
+setDeckSlide(4);
 
 /* 3D tilt (12-14) */
 (function(){
