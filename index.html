@@ -970,6 +970,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .pj-res div{display:flex;flex-direction:column}
 .pj-res .v{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.02em;font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 .pj-res .k{font-size:12px;color:var(--sub)}
+.pj-case{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);margin-bottom:44px;overflow:hidden}
+.pj-case-h{padding:22px 28px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.pj-step{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:start;padding:22px 28px;border-bottom:1px solid var(--line)}
+.pj-step:last-child{border-bottom:0}
+.pj-step .k{font-size:14px;font-weight:600;color:#fff}
+.pj-step .k b{color:var(--accent-text);font-weight:600;margin-right:6px}
+.pj-step p{margin:0;max-width:760px;font-size:15px;line-height:1.75;color:var(--ink2)}
+.pj-step button{all:unset;cursor:pointer;font-size:12.5px;color:var(--sub);white-space:nowrap;padding:4px 0;border-bottom:1px solid var(--line)}
+.pj-step button:hover{color:#fff;border-color:#fff}
+@media (max-width:980px){.pj-step{grid-template-columns:1fr;gap:8px;padding:20px}.pj-step button{justify-self:start}}
 .solo-phone{max-width:360px;margin:0 auto}
 .ev-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:center}
 .ev-note{display:flex;flex-direction:column;gap:14px}
@@ -1106,9 +1116,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
     </div>
 
     <div class="case-row reveal">
-      <div class="case-step"><span class="k">( 문제 )</span><p>경기를 밤에 보는 사용자가 많은데, 밝은 화면이 눈부셨습니다.</p></div>
-      <div class="case-step"><span class="k">( 판단 )</span><p>순검정 바탕에 순백 글자는 대비가 너무 강해 오래 보면 눈이 피로하고 글자가 번져 보입니다. 그래서 순검정 대신 바탕·카드·팝업을 단계별 회색(#1C202C → #242938 → #2C3244)으로 나눴습니다.</p></div>
-      <div class="case-step"><span class="k">( 결과 )</span><p>앱 13개 페이지를 다크모드로 바꾸고 라이트↔다크 색상 대응표를 만들었습니다. 지금 개발 중입니다.</p></div>
+      <div class="case-step"><span class="k">01 문제 정의</span><p>경기를 밤에 보는 사용자가 많은데, 밝은 화면이 눈부셨습니다.</p></div>
+      <div class="case-step"><span class="k">02 가설</span><p>순검정 바탕에 순백 글자는 대비가 너무 강해 오래 보면 눈이 피로하고 글자가 번져 보입니다. 그래서 순검정 대신 회색을 단계별로 나누면 눈부심과 피로를 함께 줄일 수 있다고 봤습니다.</p></div>
+      <div class="case-step"><span class="k">03 솔루션</span><p>바탕·카드·팝업을 단계별 회색(#1C202C → #242938 → #2C3244)으로 나누고, 앱 13개 페이지와 라이트↔다크 색상 대응표를 만들었습니다. 지금 개발 중입니다.</p></div>
     </div>
 
     <!-- Live Interactive Component Playground -->
@@ -1341,32 +1351,28 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         <div class="sec-kicker en">( 05 ) &nbsp;개인 프로젝트</div>
         <h2 class="sec-h2">개인<br>프로젝트.</h2>
       </div>
-      <p class="sec-desc">리서치로 문제를 정의하고, 정보 구조와 화면을 다시 설계한 뒤 사용자 테스트로 확인한 케이스 스터디입니다. 카드를 누르면 아래에서 슬라이드를 볼 수 있습니다.</p>
+      <p class="sec-desc">서비스 맥락부터 성과까지 5단계로 정리한 케이스 스터디입니다. 단계마다 근거 슬라이드를 바로 볼 수 있습니다.</p>
     </div>
 
     <div class="pj-grid reveal" id="pjCards">
       <div class="pj-card" data-chap="0">
         <div class="num en">01 · 삼성카드 모니모</div>
         <h3>카드 관리 구간 개선</h3>
-        <p class="pr"><b>문제</b> 바로 써야 하는 카드 기능과 이벤트성 정보가 섞여 있어 원하는 기능을 찾기 어려웠습니다.</p>
-        <p class="pr"><b>해결</b> 기능을 목적별로 묶어 정보 구조를 다시 설계했습니다.</p>
         <div class="pj-res"><div><span class="v">22→86%</span><span class="k">과업 성공률</span></div><div><span class="v">25→85%</span><span class="k">긍정 응답률</span></div></div>
       </div>
       <div class="pj-card" data-chap="1">
         <div class="num en">02 · KBO 공식 앱</div>
         <h3>티켓 양도·양수 리뉴얼</h3>
-        <p class="pr"><b>문제</b> 공식 앱 밖의 2차 거래에서 암표와 사기 위험이 컸습니다.</p>
-        <p class="pr"><b>해결</b> 공식 앱 안에서 안전하게 티켓을 양도·양수하는 흐름을 설계했습니다.</p>
         <div class="pj-res"><div><span class="v">93.3%</span><span class="k">실제 사용 의향</span></div><div><span class="v">73.3%</span><span class="k">거래 신뢰도 · 15명</span></div></div>
       </div>
       <div class="pj-card" data-chap="2">
         <div class="num en">03 · Canon RF Lens World</div>
         <h3>브랜드 웹 리디자인</h3>
-        <p class="pr"><b>문제</b> 콘텐츠 구조가 흩어져 있어 렌즈 정보를 탐색하기 어려웠습니다.</p>
-        <p class="pr"><b>해결</b> 브랜드 무드와 정보 가독성의 균형을 맞춰 탐색 구조를 다시 짰습니다.</p>
         <div class="pj-res"><div><span class="v">83.3%</span><span class="k">시각적 불편 없음</span></div><div><span class="v">55.6%</span><span class="k">브랜드 전달 5점 · 18명</span></div></div>
       </div>
     </div>
+
+    <div class="pj-case reveal" id="pjCase"></div>
 
     <div class="deck-shell reveal">
       <div class="deck-bar">
@@ -2222,6 +2228,40 @@ const slideUrl = n => `assets/pdf/slide_${String(n).padStart(2,'0')}.webp`;
 const getChap = n => DECK_CHAPS.find(c => n >= c.start && n <= c.end) || DECK_CHAPS[0];
 const pad = n => String(n).padStart(2,'0');
 
+const PJ_CASES = [
+ [ // 모니모
+  ['서비스 맥락',9,'토스·카카오페이·네이버페이가 결제·자산·금융상품을 한 앱에서 제공하면서, 경쟁 기준이 혜택에서 통합된 경험으로 옮겨가고 있습니다. 모니모 MAU는 700만 명으로 토스(2,500만 명)와 1,800만 명 차이가 납니다.'],
+  ['문제 정의',12,'민원은 전환 서비스 불만이 43.5%로 가장 많았습니다. 두 앱을 함께 쓰는 20~50대 7명을 1:1로 인터뷰해 보니, 카드 관리가 두 앱으로 나뉘고 역할 경계가 불분명해 앱을 오가는 피로가 컸습니다.'],
+  ['가설 수립',8,'통합 이후 카드 핵심 과업의 흐름이 끊기고, 앱 간 역할이 불분명해 혼란이 늘었을 것이라고 봤습니다. VOC·앱스토어 리뷰·기사 인터뷰 8건을 근거로 삼았습니다.'],
+  ['솔루션',14,'카드 기능을 상단 한곳에 모으고 광고를 하단으로 분리해, 정보 구조를 기능 중심으로 다시 짰습니다. 사용자 테스트에서 12명 중 11명이 2분 안에 모니모페이 기능을 찾았습니다.'],
+  ['성과 &amp; 러닝',21,'과업 성공률이 22%에서 86%로, 긍정 응답률이 25%에서 85%로 올랐습니다. 한도 조회가 홈에서 바로 보이지 않는다는 의견과, 장기 이용 맥락까지 검토하지 못한 점을 다음 과제로 남겼습니다.']
+ ],
+ [ // KBO
+  ['서비스 맥락',24,'2025년 KBO 총관중은 1,231만 명으로 전년보다 약 13% 늘었고, 전체 경기의 약 46%가 매진됐습니다. 입장 수입도 처음으로 2,000억 원을 넘었습니다.'],
+  ['문제 정의',25,'19~39세 550명 설문에서 예매에 실패한 팬의 72.5%가 2차 거래를 고려했고 64.0%가 실제로 샀습니다. 암표 신고는 2020년 6,237건에서 2024년 51,915건으로 늘었고, 공식 앱 밖 커뮤니티로 흩어진 팬이 웃돈과 사기 위험을 떠안고 있었습니다.'],
+  ['가설 수립',28,'팬은 거래를 막는 것보다 안전하게 거래할 수 있는 공식 대안을 원한다고 봤습니다. 안전한 거래 플랫폼이 필요하다는 응답이 82.4%, 피해 구제 규정이 매우 필요하다는 응답이 86.8%였습니다.'],
+  ['솔루션',38,'공식 예매 티켓만, 실명 기반·에스크로·정가 기준으로 거래하는 공식 재유통 흐름을 설계했습니다. 양도받기는 탐색 → 상세 → 결제 전 정책 확인, 양도하기는 구단 → 좌석 구역 → 정해진 칸 입력 순서로 나눴습니다.'],
+  ['성과 &amp; 러닝',42,'15명 사용자 테스트에서 실제 사용 의향 93.3%, 공식 거래 신뢰도 73.3%가 나왔습니다. 야구 팬 위주로 테스트한 점과 운영 구조까지 다루지 못한 점을 다음 과제로 남겼습니다.']
+ ],
+ [ // 캐논
+  ['서비스 맥락',49,'캐논은 23년 연속 렌즈교환식 카메라 시장 1위이고, 2025년 출하량의 90.1%가 미러리스입니다. RF Lens World의 브랜드 경험과 제품 탐색 구조를 다시 정리한 개인 리디자인입니다.'],
+  ['문제 정의',51,'정보는 많았지만 브랜드 이해 → 제품 탐색 → 콘텐츠 소비가 이어지지 않았습니다. 첫인상이 약하고, 라인업 선택 기준이 불명확하고, 콘텐츠가 흩어져 입문자에게 진입 장벽이 있었습니다.'],
+  ['가설 수립',50,'시장이 사용 목적 중심으로 바뀐 만큼, 제품 정보보다 RF 시스템의 광학적 가치와 브랜드 태도를 먼저 보여줘야 한다고 판단했습니다. 소니·니콘·후지필름·라이카를 비교해 「빛과 초점」을 시각 언어로 정했습니다.'],
+  ['솔루션',59,'메인 A/B안을 비교해 캐논 사용자 13명 중 9명(69.2%)이 고른 단면·분해 구조의 B안을 택했습니다. 상세 화면은 다크가 브랜드 느낌은 강하지만 정보가 무겁게 읽혀 라이트로 정했습니다.'],
+  ['성과 &amp; 러닝',63,'캐논 사용자 18명 설문에서 83.3%가 시각적 불편이 없다고 답했고, 55.6%가 브랜드 전달에 5점을 줬습니다. 렌즈 사양·혜택 정보가 덜 보인다는 의견을 받아, 분위기와 탐색 흐름을 함께 설계해야 한다는 점을 배웠습니다.']
+ ]
+];
+let pjCaseChap = -1;
+function renderPjCase(chap){
+  if(pjCaseChap === chap.id) return; pjCaseChap = chap.id;
+  $('pjCase').innerHTML = `<div class="pj-case-h">${chap.title}</div>` + PJ_CASES[chap.id].map((st,i) => `
+    <div class="pj-step"><div class="k"><b>${pad(i+1)}</b>${st[0]}</div><p>${st[2]}</p>
+    <button type="button" data-snum="${st[1]}">슬라이드 보기 →</button></div>`).join('');
+}
+$('pjCase').onclick = e => {
+  const b = e.target.closest('[data-snum]'); if(!b) return;
+  setDeckSlide(Number(b.dataset.snum)); $('deckStage').scrollIntoView({behavior:'smooth', block:'center'});
+};
 function renderDeckStrip(chap){
   const nums = [];
   for(let i = chap.start; i <= chap.end; i++) nums.push(i);
@@ -2250,6 +2290,7 @@ function setDeckSlide(n){
   document.querySelectorAll('#deckChapTabs button').forEach(b => b.classList.toggle('on', Number(b.dataset.chap) === chap.id));
   document.querySelectorAll('#pjCards .pj-card').forEach(b => b.classList.toggle('on', Number(b.dataset.chap) === chap.id));
   renderDeckStrip(chap);
+  renderPjCase(chap);
 }
 
 function renderPdfModal(){
@@ -2276,7 +2317,7 @@ $('deckChapTabs').onclick = e => {
 $('pjCards').onclick = e => {
   const c = e.target.closest('[data-chap]'); if(!c) return;
   const chap = DECK_CHAPS[Number(c.dataset.chap)];
-  if(chap){ setDeckSlide(chap.start); $('deckStage').scrollIntoView({behavior:'smooth', block:'center'}); }
+  if(chap){ setDeckSlide(chap.start); $('pjCase').scrollIntoView({behavior:'smooth', block:'start'}); }
 };
 $('deckStrip').onclick = e => {
   const b = e.target.closest('[data-snum]'); if(b) setDeckSlide(Number(b.dataset.snum));
