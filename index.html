@@ -985,18 +985,28 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .ev-note{display:flex;flex-direction:column;gap:14px}
 .ev-note p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
 @media (max-width:980px){.case-row,.pj-grid,.ai-grid,.ai-shots{grid-template-columns:1fr}.ev-grid{grid-template-columns:1fr}}
-.sd-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.sd-flow span{padding:5px 11px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
-.sd-flow i{font-style:normal;color:var(--sub);align-self:center}
-.sd-shots{display:grid;grid-template-columns:.75fr 1.1fr 1.6fr;gap:14px;margin-top:22px;align-items:stretch}
-.sd-shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.sd-shots img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fbf3e1}
-.sd-shots figcaption{font-size:12px;color:var(--sub)}
-.sd-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.sd-btns a{padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:600;text-decoration:none}
+.sd-card{padding:32px!important}
+.sd-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px;align-items:center}
+.sd-txt h3{margin:10px 0 14px!important;font-size:26px!important;line-height:1.2}
+.sd-txt h3 span{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--sub);letter-spacing:-.01em}
+.sd-meta{margin:20px 0 0;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.sd-meta div{display:grid;grid-template-columns:52px 1fr;gap:12px;font-size:13.5px}
+.sd-meta dt{color:var(--sub)}.sd-meta dd{margin:0;color:var(--ink2)}
+.sd-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sd-btns a{padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:600;text-decoration:none;transition:opacity .2s}
+.sd-btns a:hover{opacity:.85}
 .sd-btns a.pri{background:var(--lime);color:#fff}
 .sd-btns a.sec{border:1px solid var(--line);color:var(--ink)}
-@media(max-width:820px){.sd-shots{grid-template-columns:1fr 1fr}.sd-shots figure:last-child{grid-column:1/-1}}
+.sd-hero{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1209/648;background:#f6e3c8}
+.sd-hero img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.sd-hero:hover img{transform:scale(1.03)}
+.sd-hero span{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:99px;background:#000c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.sd-steps{list-style:none;margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sd-steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:baseline}
+.sd-steps img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#f6eee2;margin-bottom:6px}
+.sd-steps b{font-size:11px;color:var(--sub);font-weight:500}
+.sd-steps span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.sd-top{grid-template-columns:1fr}.sd-hero{order:-1}.sd-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-card{padding:22px!important}}
 </style>
 </head>
 <body>
@@ -1329,19 +1339,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
       <p class="sec-desc">디자인을 화면으로만 넘기지 않고, AI와 함께 코드로 직접 만들어 실제 기기와 실제 데이터로 확인합니다.</p>
     </div>
     <div class="ai-grid reveal">
-      <div class="ai-card wide">
-        <div class="num en">00 · SIDE PROJECT</div>
-        <h3>Soda Trot · 반려견 소다와 달리는 3D 웹 게임</h3>
-        <p>반려견 소다의 사진으로 캐릭터를 만들고, 3D 모델에 뼈대와 동작을 넣어 10단계 러너 게임까지 직접 구현했습니다. 이미지 생성, 3D 리깅, 게임 코드를 AI 도구로 이어 기획부터 웹 배포까지 혼자 진행했습니다.</p>
-        <div class="sd-flow"><span>반려견 사진</span><i>→</i><span>캐릭터 시안</span><i>→</i><span>3D 모델 · 뼈대 · 동작</span><i>→</i><span>게임 10단계</span><i>→</i><span>웹 배포</span></div>
-        <div class="sd-shots">
-          <figure><img src="assets/ai/soda_photo2.webp" alt="반려견 소다 사진" loading="lazy"><figcaption>원본 사진</figcaption></figure>
-          <figure><img src="assets/ai/soda_3d_v2.webp" alt="소다 3D 캐릭터" loading="lazy" style="object-fit:contain"><figcaption>3D 캐릭터</figcaption></figure>
-          <figure><img src="assets/ai/soda_map.webp" alt="Soda Trot 단계 지도 화면" loading="lazy"><figcaption>게임 · 단계 지도</figcaption></figure>
+      <div class="ai-card wide sd-card">
+        <div class="sd-top">
+          <div class="sd-txt">
+            <div class="num en">00 · SIDE PROJECT</div>
+            <h3>Soda Trot<span>반려견 소다와 달리는 3D 웹 게임</span></h3>
+            <p>반려견 소다의 사진으로 캐릭터를 만들고, 3D 모델에 뼈대와 동작을 넣어 10단계 러너 게임까지 직접 구현했습니다. 이미지 생성, 3D 리깅, 게임 코드를 AI 도구로 이어 기획부터 웹 배포까지 혼자 진행했습니다.</p>
+            <dl class="sd-meta"><div><dt>역할</dt><dd>기획 · 캐릭터 · 3D · 개발</dd></div><div><dt>분량</dt><dd>10단계 · 엔딩</dd></div><div><dt>도구</dt><dd>Seedream · Meshy · Blender · Three.js · Claude Code</dd></div></dl>
+            <div class="sd-btns"><a class="pri" href="https://yeju-rgb.github.io/-soda-trot/" target="_blank" rel="noopener">게임 해 보기 ↗</a><a class="sec" href="https://yeju-rgb.github.io/-soda-trot/story/process.html" target="_blank" rel="noopener">작업 과정 보기 ↗</a></div>
+          </div>
+          <a class="sd-hero" href="https://yeju-rgb.github.io/-soda-trot/" target="_blank" rel="noopener" aria-label="Soda Trot 게임 열기"><img src="assets/ai/soda_map.webp" alt="Soda Trot 단계 지도 화면" loading="lazy"><span>PLAY ↗</span></a>
         </div>
-        <div class="sd-btns"><a class="pri" href="https://yeju-rgb.github.io/-soda-trot/" target="_blank" rel="noopener">게임 해 보기 ↗</a><a class="sec" href="https://yeju-rgb.github.io/-soda-trot/story/process.html" target="_blank" rel="noopener">작업 과정 보기 ↗</a></div>
+        <ol class="sd-steps">
+          <li><img src="assets/ai/soda_photo2.webp" alt="" loading="lazy"><b class="en">01</b><span>반려견 사진</span></li>
+          <li><img src="assets/ai/soda_3d_v2.webp" alt="" loading="lazy"><b class="en">02</b><span>캐릭터 · 3D 모델</span></li>
+          <li><img src="assets/ai/soda_blender.webp" alt="" loading="lazy"><b class="en">03</b><span>뼈대 · 동작</span></li>
+          <li><img src="assets/ai/soda_found.webp" alt="" loading="lazy"><b class="en">04</b><span>게임 · 연출</span></li>
+        </ol>
       </div>
-            <div class="ai-card wide">
+      <div class="ai-card wide">
         <div class="num en">01</div>
         <h3>회사 웹사이트 리뉴얼</h3>
         <p>도도랩스 회사 웹사이트를 AI와 함께 HTML·CSS·JS로 직접 만들었습니다. 페이지 10개에 영상과 스크롤 모션을 넣고, 빌드 없이 바로 올릴 수 있는 배포 패키지로 전달했습니다.</p>
