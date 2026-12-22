@@ -493,7 +493,7 @@ img{display:block;max-width:100%}
 .collab-card p b{color:var(--ink2);font-weight:600}
 
 /* =====================================================================
-   REALISTIC TITANIUM IPHONE PRO MOCKUP (App Screens & Soccer LMT)
+   REALISTIC TITANIUM IPHONE PRO MOCKUP (App Screens)
    ===================================================================== */
 .iphone-shell{
   position:relative;
@@ -566,7 +566,7 @@ img{display:block;max-width:100%}
 .screen-card .cap span{font-size:11px;color:var(--accent-text);font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 
 /* =====================================================================
-   SECTION 02 — SOCCER LMT (LIVE IPHONE MOCKUP + 27 SCENES GRID)
+   LAYOUT
    ===================================================================== */
 .soccer-top{
   display:grid;grid-template-columns:372px minmax(0,1fr);gap:44px;align-items:start;
@@ -603,9 +603,6 @@ img{display:block;max-width:100%}
 .sc-mid{text-align:center}
 .sc-mid .num{font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;font-size:22px;font-weight:700;line-height:1}
 .sc-mid .clk{display:inline-block;margin-top:4px;font-size:10.5px;color:#86efac;background:rgba(34,197,94,.16);padding:1px 7px;border-radius:999px}
-.lmt{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;background:#1c5d35;overflow:hidden}
-.lmt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lmt img.g{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:2}
 .prog{position:absolute;top:0;left:0;height:3px;width:0;background:var(--accent-grad);z-index:6}
 .pitch-chip{
   position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:6px;
@@ -666,7 +663,7 @@ img{display:block;max-width:100%}
 .log-row.strike span:last-child{text-decoration:line-through;color:var(--sub)}
 .empty-log{padding:14px;text-align:center;color:var(--sub);font-size:11.5px}
 
-/* Soccer Trigger Grid */
+
 .sc-cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .sc-ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:8px;margin-bottom:22px}
 .ev-card{
@@ -695,7 +692,7 @@ img{display:block;max-width:100%}
   margin-bottom:16px;
 }
 
-/* 27 Soccer Contact Grid (Spotlight Hover) */
+
 .sc-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
 .sc-gal:hover .gal-tile:not(:hover){opacity:.42}
 .gal-tile{
@@ -779,7 +776,7 @@ footer{padding:92px 0 64px;border-top:1px solid var(--line)}
   padding-top:24px;font-size:12px;color:var(--sub);
 }
 
-/* Lightbox Modal (supports both Soccer Motions & High-Res Design System Boards!) */
+/* Lightbox Modal  */
 .modal{
   position:fixed;inset:0;z-index:220;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);
   display:none;align-items:center;justify-content:center;padding:24px;
@@ -1024,6 +1021,27 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .sd-steps b{font-size:11px;color:var(--sub);font-weight:500}
 .sd-steps span{font-size:13.5px;color:var(--ink2)}
 @media(max-width:820px){.sd-top{grid-template-columns:1fr}.sd-hero{order:-1}.sd-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-card{padding:22px!important}}
+
+/* 12-23: 스크롤하면 한 줄로 줄어드는 메뉴 · 카드 5개 배치 */
+html{scroll-padding-top:72px}
+.header.compact{margin-bottom:var(--hd-gap,0px)}
+.header.compact .header-in{align-items:center!important;padding-top:14px;padding-bottom:14px}
+.header.compact .nc-k{display:none}
+.header.compact .nav-cols{gap:32px;align-items:center}
+.header.compact .nc{flex-direction:row;gap:20px}
+.header.compact .nc a{white-space:nowrap}
+#pjCase,#deckStage{scroll-margin-top:72px}
+@media (min-width:1041px){
+  .works-grid.all{grid-template-columns:repeat(6,1fr)}
+  .works-grid.all .w-card{grid-column:span 2}
+  .works-grid.all .w-card:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:760px){
+  .header.compact .logo{display:none}
+  .header.compact .nav-cols,.header.compact .nc{width:100%}
+  .header.compact .nc:last-child{justify-content:space-between;gap:8px}
+  .hero-metrics{display:grid!important;grid-template-columns:1fr 1fr;gap:24px}
+}
 </style>
 </head>
 <body>
@@ -1061,8 +1079,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         프로토타입과 전달 도구는 <b>AI와 함께 직접 코드로 만들어</b> 개발팀과 맞춥니다.
       </p>
       <div class="hero-metrics">
-        <div class="hm"><div class="v">13<span>P</span></div><div class="k en">다크모드 전환</div></div>
-        <div class="hm"><div class="v">4<span>건</span></div><div class="k en">AI 구현 사례</div></div>
+        <div class="hm"><div class="v">13<span>개</span></div><div class="k en">다크모드 페이지</div></div>
+        <div class="hm"><div class="v">5<span>건</span></div><div class="k en">AI 구현 사례</div></div>
         <div class="hm"><div class="v">86<span>%</span></div><div class="k en">과업 성공률 · 모니모</div></div>
         <div class="hm"><div class="v">93<span>%</span></div><div class="k en">사용 의향 · KBO</div></div>
       </div>
@@ -1080,7 +1098,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         <button class="tag-btn" data-wf="personal" type="button">개인 프로젝트</button>
       </div>
 
-      <div class="works-grid" id="worksGrid">
+      <div class="works-grid all" id="worksGrid">
         <article class="w-card" data-wcat="work" data-jump="#design-system">
           <div class="w-thumb">
             <img src="assets/thumbs/dark.webp" alt="다크모드 앱 화면">
@@ -1164,7 +1182,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
     <div id="dark-screens" class="reveal">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px">
         <h3 style="margin:0;font-size:20px;font-weight:600">적용 화면 예시 <span class="plus">+</span></h3>
-        <span style="font-size:12.5px;color:var(--sub)">360×812 실제 앱 변환본 (클릭하면 크게 보기)</span>
+        <span style="font-size:12.5px;color:var(--sub)">화면을 누르면 크게 볼 수 있습니다</span>
       </div>
       <div class="app-screens-grid" id="appScreensGrid">
         <div class="screen-card" data-zoom="assets/darkmode/app_home_dark.webp" data-ztitle="홈 메인 · 다크모드 (iPhone 360×812)">
@@ -1177,7 +1195,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
               </div>
             </div>
           </div>
-          <div class="cap"><b>01 · 홈 메인</b><span>iOS 360×812</span></div>
+          <div class="cap"><b>01 · 홈 메인</b><span>바탕 #1C202C</span></div>
         </div>
 
         <div class="screen-card" data-zoom="assets/darkmode/app_chat_dark.webp" data-ztitle="매치채팅 · 다크모드 (말풍선 #373F56 · LIVE/토글 보존)">
@@ -1190,7 +1208,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
               </div>
             </div>
           </div>
-          <div class="cap"><b>02 · 매치채팅</b><span>#373F56</span></div>
+          <div class="cap"><b>02 · 매치채팅</b><span>말풍선 #373F56</span></div>
         </div>
 
         <div class="screen-card" data-zoom="assets/darkmode/app_allkill_screen.webp" data-ztitle="올킬 승/무/패 · 다크모드 (비활성 #94A3B8 · 투명 팀로고)">
@@ -1203,7 +1221,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
               </div>
             </div>
           </div>
-          <div class="cap"><b>03 · 올킬 승/무/패</b><span>#94A3B8</span></div>
+          <div class="cap"><b>03 · 올킬 승/무/패</b><span>비활성 선 #94A3B8</span></div>
         </div>
 
         <div class="screen-card" data-zoom="assets/darkmode/app_calc_screen.webp" data-ztitle="배당 계산기 · 다크모드 (헤더 #2946D5 · 영수증 예외 유지)">
@@ -1216,7 +1234,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
               </div>
             </div>
           </div>
-          <div class="cap"><b>04 · 배당 계산기</b><span>#2946D5</span></div>
+          <div class="cap"><b>04 · 배당 계산기</b><span>헤더 #2946D5</span></div>
         </div>
       </div>
     </div>
@@ -1317,7 +1335,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         <span class="xp-hint en">SCROLL ↓</span>
       </div>
       <div class="ev-note">
-        <div class="webev-label en">CHRISTMAS ATTENDANCE EVENT · APP PAGE</div>
+        <div class="webev-label en">진입 배너</div>
         <img src="assets/christmas/banner.webp" alt="출석 이벤트 진입 배너" style="width:100%;border-radius:14px;border:1px solid var(--line)">
         <p>앱 홈에서 들어오는 배너와 이벤트 메인 페이지입니다. 휴대폰 화면 안을 스크롤하면 페이지 전체를 볼 수 있습니다.</p>
       </div>
@@ -1328,7 +1346,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <section id="lawfirm" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 03 ) &nbsp;웹사이트</div>
+        <div class="sec-kicker en">( 03 ) &nbsp;실무 · 웹사이트</div>
         <h2 class="sec-h2">법률사무소<br>웹사이트.</h2>
       </div>
       <p class="sec-desc">
@@ -1345,7 +1363,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
           <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" style="width:100%;display:block">
         </a>
       </div>
-      <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener" style="margin-top:20px">실제 사이트 열어보기 +</a>
+      <a class="lime-btn" href="work/law-firm/index.html" target="_blank" rel="noopener" style="margin-top:20px">웹사이트 열어보기 ↗</a>
     </div>
   </section>
 
@@ -1353,7 +1371,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <section id="ai-build" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 04 ) &nbsp;AI 활용</div>
+        <div class="sec-kicker en">( 04 ) &nbsp;AI 구현</div>
         <h2 class="sec-h2">AI로<br>직접 구현합니다.</h2>
       </div>
       <p class="sec-desc">디자인을 화면으로만 넘기지 않고, AI와 함께 코드로 직접 만들어 실제 기기와 실제 데이터로 확인합니다.</p>
@@ -1362,7 +1380,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
       <div class="ai-card wide sd-card">
         <div class="sd-top">
           <div class="sd-txt">
-            <div class="num en">00 · SIDE PROJECT</div>
+            <div class="num en">01 · 개인 작업</div>
             <h3>Soda Trot<span>반려견 소다와 달리는 3D 웹 게임</span></h3>
             <p>반려견 소다의 사진으로 캐릭터를 만들고, 3D 모델에 뼈대와 동작을 넣어 10단계 러너 게임까지 직접 구현했습니다. 이미지 생성, 3D 리깅, 게임 코드를 AI 도구로 이어 기획부터 웹 배포까지 혼자 진행했습니다.</p>
             <dl class="sd-meta"><div><dt>역할</dt><dd>기획 · 캐릭터 · 3D · 개발</dd></div><div><dt>분량</dt><dd>10단계 · 엔딩</dd></div><div><dt>도구</dt><dd>Seedream · Meshy · Blender · Three.js · Claude Code</dd></div></dl>
@@ -1378,7 +1396,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         </ol>
       </div>
       <div class="ai-card wide">
-        <div class="num en">01</div>
+        <div class="num en">02</div>
         <h3>스포츠 앱 홍보영상 시안</h3>
         <p>8개 종목을 지나 휴대폰 화면으로 끝나는 약 30초 애니메이션입니다. 소리와 서비스 로고는 뺐습니다. 세로는 선수의 1인칭 시점으로, 가로는 종목마다 그림체가 바뀌는 질주로 만들었습니다. 영상은 AI로 생성했습니다.</p>
         <div class="vd-row">
@@ -1387,7 +1405,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         </div>
       </div>
       <div class="ai-card wide">
-        <div class="num en">02</div>
+        <div class="num en">03</div>
         <h3>실무에 쓰는 방식</h3>
         <dl class="ai-list">
           <div><dt>폰에서 바로 확인하는 프로토타입</dt><dd>화면 흐름을 직접 눌러 볼 수 있는 웹 페이지로 만들고, QR로 폰에서 열어 확인했습니다. 글자 크기, 누르는 영역, 화면 전환을 실제 기기에서 먼저 점검합니다.</dd></div>
@@ -1477,7 +1495,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   </div>
 </footer>
 
-<!-- Universal Lightbox Modal (Soccer Motions + High-Res Figma Boards) -->
+<!-- Lightbox -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
@@ -1488,10 +1506,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
         <button class="lime-btn" id="modalClose" type="button" style="padding:8px 14px">닫기 ×</button>
       </div>
     </div>
-    <div class="modal-media" id="modalMedia"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-media" id="modalMedia"><img id="modalImg" alt="크게 보기"></div>
     <div class="modal-foot">
       <span id="modalMeta"></span>
-      <button class="lime-btn" id="modalSendPhone" type="button" style="padding:8px 14px">폰 무대에서 재생 →</button>
     </div>
   </div>
 </div>
@@ -1515,11 +1532,38 @@ const revealObs = new IntersectionObserver(entries => {
 }, {threshold:0.01, rootMargin:'0px 0px 140px 0px'});
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
+// 메뉴: 스크롤하면 한 줄로 줄이고, 지금 보는 섹션을 표시
+(function(){
+  const hd = document.querySelector('.header');
+  let gap = 0;
+  const measure = () => {
+    const on = hd.classList.contains('compact');
+    hd.classList.remove('compact'); const full = hd.offsetHeight;
+    hd.classList.add('compact'); gap = full - hd.offsetHeight;
+    hd.classList.toggle('compact', on);
+    hd.style.setProperty('--hd-gap', gap + 'px');
+  };
+  const links = [...hd.querySelectorAll('.nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const sync = () => {
+    hd.classList.toggle('compact', window.scrollY > 24);
+    const line = 140; let cur = -1, top = -Infinity;
+    secs.forEach((el,i) => { const t = el.getBoundingClientRect().top; if(t <= line && t > top){ top = t; cur = i; } });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = links.findIndex(a => a.getAttribute('href') === '#contact');
+    links.forEach((a,i) => a.classList.toggle('active', i === cur));
+  };
+  measure(); sync();
+  document.fonts && document.fonts.ready.then(measure);
+  window.addEventListener('resize', () => { measure(); sync(); });
+  window.addEventListener('scroll', sync, {passive:true});
+})();
+
 // Works Grid Filter
 $('worksFilter').onclick = e => {
   const b = e.target.closest('[data-wf]'); if(!b) return;
   document.querySelectorAll('#worksFilter button').forEach(x => x.classList.toggle('on', x === b));
   const f = b.dataset.wf;
+  $('worksGrid').classList.toggle('all', f === 'all');
   document.querySelectorAll('#worksGrid .w-card').forEach(card => {
     card.classList.toggle('hidden', f !== 'all' && card.dataset.wcat !== f);
   });
@@ -1821,7 +1865,6 @@ function openImageModal(src, title, meta){
   $('modalImg').src = src;
   $('modalPrev').style.display = 'none';
   $('modalNext').style.display = 'none';
-  $('modalSendPhone').style.display = 'none';
   $('modalMedia').classList.add('scroll-img');
   openModal();
 }
@@ -1830,446 +1873,18 @@ $('appScreensGrid').onclick = e => {
   openImageModal(c.dataset.zoom, c.dataset.ztitle, '360×812 @2x 다크모드 실제 화면');
 };
 
-if(document.getElementById('soccer')){
-/* ===================== 2. SOCCER LMT (27 MOTIONS + LIVE PITCH) ===================== */
-const SOCCER_CATS = {
-  b:{tab:'득점·슈팅 (8)', short:'득점·슈팅', ev:[
-    {k:'goal', n:'골!', p:1, goal:1, t:"전반 31'", side:'home', line:'골!', who:'선수 A (도움 선수 C)'},
-    {k:'shot_on_target', n:'유효 슈팅', p:2, t:"전반 11'", side:'home', line:'유효 슈팅', who:'선수 A'},
-    {k:'goalkeeper_save', n:'골키퍼 선방', p:2, t:"전반 14'", side:'away', line:'골키퍼 선방', who:'골키퍼 G'},
-    {k:'shot_woodwork', n:'골대 맞음', p:2, t:"전반 23'", side:'away', line:'골대 맞음', who:'선수 B'},
-    {k:'shot_blocked', n:'슈팅 블록', p:2, t:"전반 19'", side:'home', line:'슈팅 블록', who:'수비수 D'},
-    {k:'shot_off_target', n:'슈팅 빗나감', p:2, t:"전반 8'", side:'home', line:'슈팅 빗나감', who:'선수 A'},
-    {k:'possible_goal', n:'골 확인 중', p:1, hold:1, t:"후반 70'", side:'away', line:'골 확인 중'},
-    {k:'goal_canceled', n:'골 취소', p:1, t:"후반 71'", side:'away', line:'골 취소', who:'오프사이드 판정'}
-  ]},
-  a:{tab:'경기 진행 (6)', short:'경기 진행', ev:[
-    {k:'kick_off', n:'킥오프', p:2, t:"전반 0'", side:'home', line:'킥오프'},
-    {k:'injury', n:'부상', p:2, t:"전반 12'", side:'home', line:'선수 부상', who:'선수 A'},
-    {k:'temporary_interruption', n:'경기 중단', p:1, hold:1, t:"전반 30'", side:null, line:'경기가 잠시 중단되었어요'},
-    {k:'halftime', n:'전반 종료', p:1, endState:'하프타임', t:"45'", side:null, line:'전반 종료 · 하프타임'},
-    {k:'substitution', n:'선수 교체', p:2, t:"후반 60'", side:'home', line:'선수 교체', who:'IN 선수 E · OUT 선수 A'},
-    {k:'match_ended', n:'경기 종료', p:1, endState:'경기 종료', t:"90'", side:null, line:'경기 종료'}
-  ]},
-  c:{tab:'페널티 (3)', short:'페널티', ev:[
-    {k:'penalty_kick', n:'페널티킥', p:1, goal:1, t:"후반 64'", side:'away', line:'페널티킥', who:'선수 B'},
-    {k:'penalty_missed', n:'페널티킥 실패', p:1, t:"후반 82'", side:'home', line:'페널티킥 실패', who:'선수 A'},
-    {k:'penalty_shootout', n:'승부차기', p:1, t:"승부차기", side:'home', line:'승부차기', who:'선수 C'}
-  ]},
-  d:{tab:'세트피스 (4)', short:'세트피스', ev:[
-    {k:'corner_kick', n:'코너킥', p:2, t:"전반 26'", side:'home', line:'코너킥'},
-    {k:'free_kick', n:'프리킥', p:2, t:"전반 38'", side:'away', line:'프리킥'},
-    {k:'throw_in', n:'스로인', p:2, t:"전반 5'", side:'away', line:'스로인'},
-    {k:'goal_kick', n:'골킥', p:2, t:"전반 9'", side:'home', line:'골킥'}
-  ]},
-  e:{tab:'판정·VAR (6)', short:'판정·VAR', ev:[
-    {k:'var', n:'VAR 판독 중', p:1, hold:1, t:"후반 40'", side:null, line:'비디오 판독 중', who:'판독 대상: 레드카드'},
-    {k:'var_over', n:'VAR 판독 끝', p:1, t:"후반 41'", side:null, line:'비디오 판독 종료', who:'판정 확정'},
-    {k:'red_card', n:'레드카드', p:1, t:"후반 41'", side:'away', line:'퇴장', who:'선수 D'},
-    {k:'yellow_card', n:'옐로카드', p:2, t:"전반 36'", side:'away', line:'경고', who:'선수 D'},
-    {k:'foul', n:'파울', p:2, t:"전반 33'", side:'away', line:'파울', who:'선수 D'},
-    {k:'offside', n:'오프사이드', p:2, t:"전반 28'", side:'home', line:'오프사이드', who:'선수 A'}
-  ]}
-};
-const ALL_SOCCER = Object.entries(SOCCER_CATS).flatMap(([cid, c]) =>
-  c.ev.map(e => ({...e, cid, catShort:c.short}))
-);
-const SC_TEAMS = {
-  real:{home:{n:'리버풀', c:'#dc2626'}, away:{n:'맨시티', c:'#38bdf8'}},
-  def:{home:{n:'홈 FC', c:'#ffffff'}, away:{n:'원정 FC', c:'#1f2f6b'}}
-};
-const LW = 'stroke="rgba(255,255,255,.85)" stroke-width="3" fill="none"';
-const PITCH = {
-  L:105, W:68, m:2, bg:'#2a7d48', ball:'assets/soccer/ball_soccer.webp',
-  floor(g){
-    let s='';
-    for(let i=0;i<10;i++) s += g.rect(i*10.5, 0, 10.5, 68, i%2 ? '#2a7d48' : '#2f8a50');
-    s += g.rect(0,0,105,68,null,1) + g.line(52.5,0,52.5,68) + g.circ(52.5,34,9.15) + g.dot(52.5,34);
-    for(const side of [0,1]){
-      const X = x => side ? 105-x : x;
-      s += g.rect(Math.min(X(0),X(16.5)),13.84,16.5,40.32,null,1) + g.rect(Math.min(X(0),X(5.5)),24.84,5.5,18.32,null,1) + g.dot(X(11),34);
-      const dx=16.5-11, yy=Math.sqrt(9.15**2 - dx**2);
-      s += `<path d="M${g.x(X(16.5))} ${g.y(34-yy)} A${9.15*g.s} ${9.15*g.s} 0 0 ${side?0:1} ${g.x(X(16.5))} ${g.y(34+yy)}" ${LW}/>`;
-      s += `<rect x="${side?g.x(105):g.x(0)-14}" y="${g.y(30.34)}" width="14" height="${7.32*g.s}" fill="rgba(255,255,255,.9)"/>`;
-    }
-    return s;
-  },
-  states:[
-    {name:'볼 안전', team:'away', ball:[75,40], fixed:[78,34], trail:[[83,50],[79,44]]},
-    {name:'볼 점유', team:'home', ball:[44,22], fixed:[32,34], trail:[[30,40],[38,30]], zone:[0,52.5,.38], arrows:1},
-    {name:'공격', team:'home', ball:[74,30], fixed:[82,34], trail:[[52,26],[63,24]], zone:[70,105,.48], arrows:2},
-    {name:'위험한 공격', team:'home', ball:[92,38], fixed:[96,34], trail:[[80,34],[86,44]], zone:[88.5,105,.58], arrows:3, pulse:1}
-  ]
-};
-
-let scCat='b', galCat='all', useCoord=true, useColor=true, score=[0,0];
-let bt=null, braf=null, bi=0, bpos=null, btrail=[];
-let playTimer=null, playRaf=null, activeEvKey=null, activePrio=99, isHolding=false;
-let autoMode=false, autoTimer=null, autoIdx=0;
-const AUTO_LIST = ['kick_off','shot_on_target','goalkeeper_save','corner_kick','goal','var','red_card','penalty_kick'];
-
-const teamInfo = () => SC_TEAMS[useColor ? 'real' : 'def'];
-function geo(){
-  const c = PITCH;
-  const s = Math.min(1050/(c.L+2*c.m), 660/(c.W+2*c.m));
-  const ox = (1120 - c.L*s)/2, oy = (700 - c.W*s)/2;
-  const g = {s, x:v=>ox+v*s, y:v=>oy+v*s};
-  g.rect = (x,y,w,h,fill,stroke) => `<rect x="${g.x(x)}" y="${g.y(y)}" width="${w*s}" height="${h*s}" ${stroke?LW:`fill="${fill}"`}/>`;
-  g.line = (a,b,c2,d) => `<line x1="${g.x(a)}" y1="${g.y(b)}" x2="${g.x(c2)}" y2="${g.y(d)}" ${LW}/>`;
-  g.circ = (x,y,r) => `<circle cx="${g.x(x)}" cy="${g.y(y)}" r="${r*s}" ${LW}/>`;
-  g.dot = (x,y) => `<circle cx="${g.x(x)}" cy="${g.y(y)}" r="4" fill="rgba(255,255,255,.85)"/>`;
-  return g;
-}
-const flip = (st, p) => st.team==='away' ? [PITCH.L-p[0], p[1]] : p;
-function zoneSvg(g, st){
-  if(!st.team || !st.zone) return '';
-  const T = teamInfo()[st.team], dir = st.team==='away' ? -1 : 1;
-  const [a,b,op,y0=0,y1=PITCH.W] = st.zone;
-  const A = dir>0 ? a : PITCH.L-b, B = dir>0 ? b : PITCH.L-a;
-  let s = `<rect x="${g.x(A)}" y="${g.y(y0)}" width="${(B-A)*g.s}" height="${(y1-y0)*g.s}" fill="${T.c}" opacity="${op}"/>`;
-  if(st.pulse) s += `<rect x="${g.x(A)+3}" y="${g.y(y0)+3}" width="${(B-A)*g.s-6}" height="${(y1-y0)*g.s-6}" fill="none" stroke="${T.c}" stroke-width="6"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
-  for(let i=0;i<(st.arrows||0);i++){
-    const cx = g.x((A+B)/2) + dir*(i-(st.arrows-1)/2)*46, cy = g.y(y0+(y1-y0)/2);
-    s += `<path d="M${cx-dir*14} ${cy-26} L${cx+dir*12} ${cy} L${cx-dir*14} ${cy+26}" fill="none" stroke="${T.c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>`;
-  }
-  return s;
-}
-function initPitch(){
-  const g = geo();
-  $('courtSvg').innerHTML = `<rect width="1120" height="700" fill="${PITCH.bg}"/>${PITCH.floor(g)}<g id="cz"></g><polyline id="ct" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-dasharray="6 9"/><image id="cb" href="${PITCH.ball}" width="72" height="72"/>`;
-  bi=0; bpos=null; btrail=[]; baseStep();
-}
-function placeBall(pos, trail){
-  const g = geo(), b = $('cb'); if(!b) return;
-  b.setAttribute('x', g.x(pos[0])-36); b.setAttribute('y', g.y(pos[1])-36);
-  $('ct').setAttribute('points', useCoord ? trail.concat([pos]).map(p => g.x(p[0])+','+g.y(p[1])).join(' ') : '');
-}
-function baseStep(){
-  clearTimeout(bt); cancelAnimationFrame(braf);
-  const st = PITCH.states[bi % PITCH.states.length]; bi++;
-  const T = teamInfo();
-  $('cz').innerHTML = zoneSvg(geo(), st);
-  $('pitchChip').innerHTML = `<span class="sc-dot" style="background:${T[st.team].c}"></span>${T[st.team].n} ${st.name}`;
-  const target = flip(st, useCoord ? st.ball : st.fixed);
-  if(!useCoord){ bpos=target; btrail=[]; placeBall(target, []); }
-  else {
-    const from = bpos || target; btrail = btrail.concat([from]).slice(-3);
-    const t0 = performance.now();
-    const anim = t => {
-      const r = Math.min((t-t0)/550, 1);
-      const e = r<.5 ? 2*r*r : 1 - (-2*r+2)**2/2;
-      bpos = [from[0]+(target[0]-from[0])*e, from[1]+(target[1]-from[1])*e];
-      placeBall(bpos, btrail);
-      if(r<1) braf = requestAnimationFrame(anim);
-    };
-    braf = requestAnimationFrame(anim);
-  }
-  bt = setTimeout(baseStep, 2200);
-}
-function updateScoreHeader(){
-  const T = teamInfo();
-  $('nameH').textContent = T.home.n; $('dotH').style.background = T.home.c;
-  $('nameA').textContent = T.away.n; $('dotA').style.background = T.away.c;
-  $('scoreNum').textContent = `${score[0]} : ${score[1]}`;
-}
-function addLog(t, tag, msg, strike=false){
-  const el = $('scLog');
-  if(el.querySelector('.empty-log')) el.innerHTML = '';
-  const d = document.createElement('div'); d.className = 'log-row' + (strike ? ' strike' : '');
-  d.innerHTML = `<span class="m">${t}</span><span><span class="b">${tag}</span>${msg}</span>`;
-  el.prepend(d);
-}
-function clearSoccerOverlay(){
-  clearTimeout(playTimer); cancelAnimationFrame(playRaf);
-  $('scMotionImg').style.display = 'none';
-  $('ov').style.display = 'none';
-  $('toastBan').style.display = 'none';
-  $('dimCover').style.display = 'none';
-  $('prog').style.width = '0';
-  $('prioTag').style.display = 'none';
-  $('holdBar').style.display = 'none';
-  $('pitchChip').style.display = 'flex';
-  isHolding = false; activeEvKey = null; activePrio = 99;
-  document.querySelectorAll('.ev-card').forEach(b => b.classList.remove('active'));
-  $('scStatusTxt').textContent = '기본 경기장 자동 순환 중';
-}
-function showSoccerBanner(title, sub, ms=3200){
-  clearSoccerOverlay();
-  $('toastBan').innerHTML = `<b>${title}</b><span>${sub}</span>`;
-  $('toastBan').style.display = 'block';
-  addLog($('clockTxt').textContent, 'BANNER', title);
-  playTimer = setTimeout(() => clearSoccerOverlay(), ms);
-}
-function showSoccerCover(title, sub){
-  clearSoccerOverlay(); activePrio = 0;
-  $('dimBox').innerHTML = `<b>${title}</b><span>${sub}</span>`;
-  $('dimCover').style.display = 'flex';
-  $('holdBar').style.display = 'flex';
-  $('holdTxt').textContent = `상태 덮개 (${title})`;
-}
-function triggerSoccerEvent(e){
-  if(activePrio === 1 && e.p > 1 && !isHolding){
-    addLog(e.t, 'LOG', `${e.line} (P1 보호)`);
-    $('scStatusTxt').textContent = `P1 우선 보호: 「${e.n}」은 로그에만 기록`;
-    return;
-  }
-  clearSoccerOverlay();
-  activeEvKey = e.k; activePrio = e.p;
-  const T = teamInfo(), tName = e.side ? T[e.side].n : '';
-  if(e.goal){ score[e.side==='home'?0:1] += e.goal; updateScoreHeader(); }
-  $('clockTxt').textContent = e.t;
-  const img = $('scMotionImg');
-  img.src = `assets/soccer/events/soccer_${e.k}.webp?r=${Date.now()}`;
-  img.style.display = 'block';
-  $('pitchChip').style.display = 'none';
-  const dot = e.side ? `<span class="sc-dot" style="background:${T[e.side].c}"></span>` : '';
-  $('ov').innerHTML = `<div class="t">${dot}${e.t} ${tName?tName+' ':''}${e.line}</div>${e.who?`<div class="s">${e.who}</div>`:''}`;
-  $('ov').style.display = 'block';
-  const pt = $('prioTag');
-  pt.style.display = 'block';
-  pt.className = 'prio-tag ' + (e.hold ? 'hold' : (e.p===1 ? 'p1' : ''));
-  pt.textContent = e.hold ? 'HOLD' : (e.p===1 ? 'P1' : 'P2 · 3s');
-  addLog(e.t, e.hold ? 'HOLD' : (e.p===1 ? 'P1' : 'P2'), `${tName?tName+' ':''}${e.line}`);
-  $('scStatusTxt').textContent = `재생 중 · ${e.n}`;
-  document.querySelectorAll('.ev-card').forEach(b => b.classList.toggle('active', b.dataset.k === e.k));
-
-  if(e.hold && !autoMode){
-    isHolding = true;
-    $('holdBar').style.display = 'flex';
-    $('holdTxt').textContent = `「${e.n}」 유지 중`;
-  } else {
-    const t0 = performance.now();
-    const tick = now => {
-      const r = Math.min((now - t0)/3000, 1);
-      $('prog').style.width = (r*100) + '%';
-      if(r < 1) playRaf = requestAnimationFrame(tick);
-    };
-    playRaf = requestAnimationFrame(tick);
-    playTimer = setTimeout(() => {
-      const endSt = e.endState;
-      clearSoccerOverlay();
-      if(endSt && !autoMode) showSoccerCover(endSt, `${score[0]} : ${score[1]} · 기본 경기장 위 덮개`);
-    }, 3000);
-  }
-}
-
-function renderSoccerControls(){
-  $('scCatBtns').innerHTML = Object.entries(SOCCER_CATS).map(([cid, c]) =>
-    `<button class="tag-btn${cid===scCat?' on':''}" data-cat="${cid}" type="button">${c.tab}</button>`
-  ).join('');
-  $('scEvGrid').innerHTML = SOCCER_CATS[scCat].ev.map(e => `
-    <button class="ev-card${e.hold?' hold':(e.p===1?' p1':'')}${activeEvKey===e.k?' active':''}" data-k="${e.k}" type="button">
-      <b>${e.n}</b>
-      <span>${e.hold?'HOLD · 지속':(e.p===1?'P1 · 3.00s':'P2 · 3.00s')}</span>
-    </button>
-  `).join('');
-}
-
-function renderSoccerGallery(){
-  const cats = [{id:'all', label:`ALL (${ALL_SOCCER.length})`}, ...Object.entries(SOCCER_CATS).map(([id,c])=>({id, label:c.tab}))];
-  $('galFilterBtns').innerHTML = cats.map(c =>
-    `<button class="tag-btn${c.id===galCat?' on':''}" data-gcat="${c.id}" type="button">${c.label}</button>`
-  ).join('');
-  const list = galCat === 'all' ? ALL_SOCCER : ALL_SOCCER.filter(e => e.cid === galCat);
-  $('scGalGrid').innerHTML = list.map((e, i) => `
-    <div class="gal-tile" data-gk="${e.k}">
-      <div class="th">
-        <img src="assets/soccer/posters/soccer_${e.k}.webp" data-poster="assets/soccer/posters/soccer_${e.k}.webp" data-anim="assets/soccer/events/soccer_${e.k}.webp" alt="${e.n}" loading="lazy">
-        <span class="gal-num">${String(i+1).padStart(2,'0')}</span>
-        <span class="gal-state en">HOVER</span>
-      </div>
-      <div class="gal-meta">
-        <b>${e.n}</b>
-        <span>${e.catShort}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-function stopAutoDemo(){
-  autoMode = false; clearTimeout(autoTimer);
-  $('scAutoBtn').textContent = '▶ 하이라이트 자동 재생';
-}
-function nextAutoStep(){
-  if(!autoMode) return;
-  const k = AUTO_LIST[autoIdx % AUTO_LIST.length]; autoIdx++;
-  const ev = ALL_SOCCER.find(x => x.k === k);
-  if(ev){ scCat = ev.cid; renderSoccerControls(); activePrio = 99; triggerSoccerEvent(ev); }
-  autoTimer = setTimeout(nextAutoStep, 4200);
-}
-
-$('scCatBtns').onclick = e => { const b = e.target.closest('[data-cat]'); if(!b) return; scCat = b.dataset.cat; renderSoccerControls(); };
-$('scEvGrid').onclick = e => { const b = e.target.closest('[data-k]'); if(!b) return; stopAutoDemo(); const ev = ALL_SOCCER.find(x => x.k === b.dataset.k); if(ev) triggerSoccerEvent(ev); };
-$('scSysBtns').onclick = e => {
-  const b = e.target.closest('[data-sys]'); if(!b) return;
-  stopAutoDemo();
-  const s = b.dataset.sys;
-  if(s==='pre') showSoccerCover('경기 시작 전', '20:00 킥오프 예정 · 반투명 덮개');
-  if(s==='net') showSoccerCover('실시간 중계 재연결 중', '재연결 시 최신 경기 스냅샷 동기화');
-  if(s==='fix'){ if(score[0]>0) score[0]--; updateScoreHeader(); addLog($('clockTxt').textContent, 'FIX', '이전 득점 취소됨', true); showSoccerBanner('득점 정정', `스코어 ${score[0]} : ${score[1]}`); }
-  if(s==='add') showSoccerBanner('추가시간 +4분', '스코어보드 1차 배너 표시');
-};
-$('holdEndBtn').onclick = () => { addLog($('clockTxt').textContent, 'END', '기본 경기장 복귀'); clearSoccerOverlay(); };
-$('scResetBtn').onclick = () => { stopAutoDemo(); clearSoccerOverlay(); };
-$('scAutoBtn').onclick = () => {
-  if(autoMode){ stopAutoDemo(); return; }
-  autoMode = true; autoIdx = 0; $('scAutoBtn').textContent = '■ 자동 재생 멈추기'; nextAutoStep();
-};
-$('tgCoord').onclick = function(){ useCoord = !useCoord; this.classList.toggle('on', useCoord); $('tgCoordSub').textContent = useCoord ? '경로 + 점선' : '구역 강조'; baseStep(); };
-$('tgColor').onclick = function(){ useColor = !useColor; this.classList.toggle('on', useColor); $('tgColorSub').textContent = useColor ? '구역 자동 반영' : '화이트·네이비'; updateScoreHeader(); baseStep(); };
-
-}
-// Modal (Soccer + High-Res Image)
-let modalMode = 'image', modalIdx = 0;
-function openSoccerModal(key){
-  const idx = ALL_SOCCER.findIndex(x => x.k === key);
-  if(idx < 0) return;
-  modalMode = 'soccer'; modalIdx = idx;
-  $('modalPrev').style.display = 'inline-flex';
-  $('modalNext').style.display = 'inline-flex';
-  $('modalSendPhone').style.display = 'inline-flex';
-  $('modalMedia').classList.remove('scroll-img');
-  renderSoccerModal();
-  openModal();
-}
-function renderSoccerModal(){
-  const ev = ALL_SOCCER[modalIdx];
-  $('modalTitle').textContent = `${String(modalIdx+1).padStart(2,'0')} · ${ev.n} (${ev.catShort})`;
-  $('modalMeta').textContent = `3.00초 · 16:10 · ${ev.hold ? '지속(Hold)' : (ev.p===1 ? 'P1 우선' : 'P2 1회')}`;
-  $('modalImg').src = `assets/soccer/events/soccer_${ev.k}.webp?r=${Date.now()}`;
-}
-if($('scGalGrid')){
-$('galFilterBtns').onclick = e => { const b = e.target.closest('[data-gcat]'); if(!b) return; galCat = b.dataset.gcat; renderSoccerGallery(); };
-$('scGalGrid').addEventListener('pointerenter', e => {
-  const c = e.target.closest('[data-gk]'); if(!c) return;
-  const img = c.querySelector('img');
-  if(img && img.src.indexOf(img.dataset.anim) === -1){
-    img.src = img.dataset.anim; c.classList.add('playing');
-    c.querySelector('.gal-state').textContent = 'PLAYING';
-  }
-}, true);
-$('scGalGrid').addEventListener('pointerleave', e => {
-  const c = e.target.closest('[data-gk]'); if(!c) return;
-  const img = c.querySelector('img');
-  if(img){ img.src = img.dataset.poster; c.classList.remove('playing'); c.querySelector('.gal-state').textContent = 'HOVER'; }
-}, true);
-$('scGalGrid').onclick = e => { const c = e.target.closest('[data-gk]'); if(c) openSoccerModal(c.dataset.gk); };
-}
+// Modal
+let modalMode = 'image';
 $('modalClose').onclick = () => closeModal();
-$('modalPrev').onclick = () => {
-  if(modalMode==='soccer'){ modalIdx = (modalIdx - 1 + ALL_SOCCER.length) % ALL_SOCCER.length; renderSoccerModal(); }
-  else if(modalMode==='pdf'){ setDeckSlide(deckIdx - 1); renderPdfModal(); }
-};
-$('modalNext').onclick = () => {
-  if(modalMode==='soccer'){ modalIdx = (modalIdx + 1) % ALL_SOCCER.length; renderSoccerModal(); }
-  else if(modalMode==='pdf'){ setDeckSlide(deckIdx + 1); renderPdfModal(); }
-};
+$('modalPrev').onclick = () => { if(modalMode==='pdf'){ setDeckSlide(deckIdx - 1); renderPdfModal(); } };
+$('modalNext').onclick = () => { if(modalMode==='pdf'){ setDeckSlide(deckIdx + 1); renderPdfModal(); } };
 $('modal').onclick = e => { if(e.target === $('modal')) closeModal(); };
 document.addEventListener('keydown', e => {
   if(!$('modal').classList.contains('open')) return;
   if(e.key === 'Escape') closeModal();
-  if((modalMode==='soccer' || modalMode==='pdf') && e.key === 'ArrowLeft') $('modalPrev').click();
-  if((modalMode==='soccer' || modalMode==='pdf') && e.key === 'ArrowRight') $('modalNext').click();
+  if(modalMode==='pdf' && e.key === 'ArrowLeft') $('modalPrev').click();
+  if(modalMode==='pdf' && e.key === 'ArrowRight') $('modalNext').click();
 });
-$('modalSendPhone').onclick = () => {
-  closeModal();
-  const ev = ALL_SOCCER[modalIdx]; if(!ev) return;
-  stopAutoDemo(); activePrio = 99;
-  scCat = ev.cid; renderSoccerControls(); triggerSoccerEvent(ev);
-  $('lmt').scrollIntoView({behavior:'smooth', block:'center'});
-};
-
-if(document.getElementById('soccer')){updateScoreHeader();renderSoccerControls();renderSoccerGallery();initPitch();}
-
-if(document.getElementById('lottieGrid')){
-/* ===================== 3. SOCCER CHAT 60FPS LOTTIE ===================== */
-const LOTTIE_ITEMS = [
-  {key:'soccer_01_goal_4cut', title:'골! (GOAL)', size:'199KB', chats:['방금 크로스 미쳤다!!','와 들어갔어 골이다!!']},
-  {key:'soccer_02_redcard_4cut', title:'레드카드 (RED CARD)', size:'108KB', chats:['어 태클 너무 깊은데?','바로 레드카드 나오네 ㄷㄷ']},
-  {key:'soccer_03_yellowcard_4cut', title:'옐로카드 (YELLOW CARD)', size:'99KB', chats:['역습 끊는 파울이네','경고 한 장 먹었어']},
-  {key:'soccer_04_penalty_4cut', title:'페널티킥 (PENALTY)', size:'152KB', chats:['박스 안 핸드볼 아니야?!','PK 불렸다! 키커 누구야']},
-  {key:'soccer_05_goal_canceled_4cut', title:'골 취소 (NO GOAL)', size:'106KB', chats:['오프사이드 라인 보는 중...','발끝 걸려서 취소됐네']},
-  {key:'soccer_06_var_4cut', title:'비디오 판독 (VAR)', size:'100KB', chats:['심판 귀 잡았다 VAR 본다','원심 유지 가자']},
-];
-const lottieAnims = {};
-let ltPaused = false, ltSlow = false, ltChatOn = true;
-
-$('lottieGrid').innerHTML = LOTTIE_ITEMS.map(item => `
-  <div class="lt-card">
-    <div class="lt-stage">
-      <div class="chat-mock">
-        <div class="chat-bub">${item.chats[0]}</div>
-        <div class="chat-bub">${item.chats[1]}</div>
-      </div>
-      <div class="lottie-box" id="lt_${item.key}"></div>
-    </div>
-    <div class="lt-foot">
-      <div>
-        <b>${item.title}</b>
-        <small>60fps Lottie · ${item.size}</small>
-      </div>
-      <button class="tag-btn" data-lt="${item.key}" type="button" style="padding:7px 12px">REPLAY</button>
-    </div>
-  </div>
-`).join('');
-
-function initLotties(){
-  if(typeof lottie === 'undefined' || !window.SOCCER_CHAT_LOTTIE) return;
-  if(window.SOCCER_CHAT_LOTTIE.soccer_01_goal_4cut){
-    lottie.loadAnimation({
-      container: $('worksLottieThumb'),
-      renderer: 'svg',
-      loop: true,
-      autoplay: true,
-      animationData: JSON.parse(JSON.stringify(window.SOCCER_CHAT_LOTTIE.soccer_01_goal_4cut))
-    });
-  }
-  LOTTIE_ITEMS.forEach(item => {
-    const data = window.SOCCER_CHAT_LOTTIE[item.key];
-    if(!data) return;
-    lottieAnims[item.key] = lottie.loadAnimation({
-      container: $('lt_' + item.key),
-      renderer: 'svg',
-      loop: true,
-      autoplay: true,
-      animationData: JSON.parse(JSON.stringify(data))
-    });
-  });
-}
-$('lottieGrid').onclick = e => {
-  const b = e.target.closest('[data-lt]'); if(!b) return;
-  const a = lottieAnims[b.dataset.lt];
-  if(a){ ltPaused = false; $('ltPauseBtn').textContent = 'PAUSE'; $('ltPauseBtn').classList.remove('on'); a.goToAndPlay(0, true); }
-};
-$('ltReplayAll').onclick = () => {
-  ltPaused = false; $('ltPauseBtn').textContent = 'PAUSE'; $('ltPauseBtn').classList.remove('on');
-  Object.values(lottieAnims).forEach(a => a.goToAndPlay(0, true));
-};
-$('ltPauseBtn').onclick = () => {
-  ltPaused = !ltPaused;
-  $('ltPauseBtn').textContent = ltPaused ? 'RESUME' : 'PAUSE';
-  $('ltPauseBtn').classList.toggle('on', ltPaused);
-  Object.values(lottieAnims).forEach(a => ltPaused ? a.pause() : a.play());
-};
-$('ltSlowBtn').onclick = () => {
-  ltSlow = !ltSlow;
-  $('ltSlowBtn').classList.toggle('on', ltSlow);
-  Object.values(lottieAnims).forEach(a => a.setSpeed(ltSlow ? 0.5 : 1));
-};
-$('ltChatBtn').onclick = () => {
-  ltChatOn = !ltChatOn;
-  $('ltChatBtn').classList.toggle('on', ltChatOn);
-  $('lottieGrid').classList.toggle('hide-chat', !ltChatOn);
-};
-document.querySelectorAll('[data-lbg]').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('[data-lbg]').forEach(b => b.classList.toggle('on', b === btn));
-    $('lottieGrid').classList.toggle('light-bg', btn.dataset.lbg === 'light');
-  };
-});
-initLotties();
-
-}
 /* ===================== 4. PERSONAL PROJECT DECK (slides 04–64) ===================== */
 const DECK_CHAPS = [
   {id:0, start:4,  end:22, title:'삼성카드 모니모 — 카드 관리 구간 개선'},
@@ -2357,7 +1972,6 @@ function openPdfModal(){
   modalMode = 'pdf';
   $('modalPrev').style.display = 'inline-flex';
   $('modalNext').style.display = 'inline-flex';
-  $('modalSendPhone').style.display = 'none';
   $('modalMedia').classList.remove('scroll-img');
   renderPdfModal();
   openModal();
