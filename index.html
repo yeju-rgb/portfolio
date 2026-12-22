@@ -1042,6 +1042,8 @@ html{scroll-padding-top:72px}
   .header.compact .nc:last-child{justify-content:space-between;gap:8px}
   .hero-metrics{display:grid!important;grid-template-columns:1fr 1fr;gap:24px}
 }
+.foot-mail{display:inline-block;margin-top:24px;font-size:clamp(18px,2vw,24px);font-weight:500;color:#fff;border-bottom:1px solid var(--sub);padding-bottom:4px}
+.foot-mail:hover{border-color:#fff}
 </style>
 </head>
 <body>
@@ -1429,7 +1431,7 @@ html{scroll-padding-top:72px}
     <div class="pj-grid reveal" id="pjCards">
       <div class="pj-card" data-chap="0">
         <div class="num en">01 · 삼성카드 모니모</div>
-        <h3>카드 관리 구간 개선</h3>
+        <h3>마이카드 구간 개선</h3>
         <div class="pj-res"><div><span class="v">22→86%</span><span class="k">과업 성공률</span></div><div><span class="v">25→85%</span><span class="k">긍정 응답률</span></div></div>
       </div>
       <div class="pj-card" data-chap="1">
@@ -1481,7 +1483,10 @@ html{scroll-padding-top:72px}
 <footer>
   <div class="wrap">
     <div class="foot-top" id="contact">
-      <div class="foot-big">함께 일하는<br>디자인을 합니다.</div>
+      <div>
+        <div class="foot-big">함께 일하는<br>디자인을 합니다.</div>
+        <a class="foot-mail" href="mailto:byeju96@gmail.com">byeju96@gmail.com</a>
+      </div>
       <a href="#top" class="lime-btn">BACK TO TOP ↑</a>
     </div>
     <div class="foot-cols en">
@@ -1887,7 +1892,7 @@ document.addEventListener('keydown', e => {
 });
 /* ===================== 4. PERSONAL PROJECT DECK (slides 04–64) ===================== */
 const DECK_CHAPS = [
-  {id:0, start:4,  end:22, title:'삼성카드 모니모 — 카드 관리 구간 개선'},
+  {id:0, start:4,  end:22, title:'삼성카드 모니모 — 마이카드 구간 개선'},
   {id:1, start:23, end:45, title:'KBO 공식 앱 — 티켓 양도·양수 리뉴얼'},
   {id:2, start:46, end:64, title:'Canon RF Lens World — 브랜드 웹 리디자인'}
 ];
