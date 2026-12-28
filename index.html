@@ -982,6 +982,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .ev-note{display:flex;flex-direction:column;gap:14px}
 .ev-note p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
 @media (max-width:980px){.case-row,.pj-grid,.ai-grid,.ai-shots{grid-template-columns:1fr}.ev-grid{grid-template-columns:1fr}}
+.vd-main{margin:22px 0 0}
+.vd-main video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
+.vd-main figcaption{margin-top:10px;font-size:13px;color:var(--sub)}
 .vd-row{display:grid;grid-template-columns:.566fr 1.778fr;gap:16px;margin-top:22px}
 .vd-row figure{margin:0;min-width:0}
 .vd-row video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
@@ -1500,9 +1503,10 @@ html{scroll-padding-top:72px}
         </ol>
       </div>
       <div class="ai-card wide">
-        <div class="num en">02</div>
+        <div class="num en">02 · 영상그래픽</div>
         <h3>스포츠 앱 홍보영상 시안</h3>
-        <p>8개 종목을 지나 휴대폰 화면으로 끝나는 약 30초 애니메이션입니다. 소리와 서비스 로고는 뺐습니다. 세로는 선수의 1인칭 시점으로, 가로는 종목마다 그림체가 바뀌는 질주로 만들었습니다. 영상은 AI로 생성했습니다.</p>
+        <p>8개 종목을 지나 휴대폰 화면으로 끝나는 약 30초 애니메이션입니다. 소리와 서비스 로고는 뺐습니다. 같은 흐름을 만화풍, 선수의 1인칭 시점, 종목마다 그림체가 바뀌는 질주, 세 가지로 만들었습니다. 영상은 AI로 생성했습니다.</p>
+        <figure class="vd-main"><video controls playsinline preload="none" poster="assets/ai/promo_anime_poster.webp" src="assets/ai/promo_anime.mp4" aria-label="가로 홍보영상, 만화풍 질주"></video><figcaption>가로 · 만화풍 질주</figcaption></figure>
         <div class="vd-row">
           <figure><video controls playsinline preload="none" poster="assets/ai/promo_v_poster.webp" src="assets/ai/promo_v.mp4" aria-label="세로 홍보영상, 1인칭 시점"></video><figcaption>세로 · 1인칭 시점</figcaption></figure>
           <figure><video controls playsinline preload="none" poster="assets/ai/promo_h_poster.webp" src="assets/ai/promo_h.mp4" aria-label="가로 홍보영상, 종목별 그림체"></video><figcaption>가로 · 종목별 그림체</figcaption></figure>
