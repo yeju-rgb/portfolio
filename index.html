@@ -573,7 +573,7 @@ body::after{
   transition:border-color .3s var(--ease);
 }
 .law-shot:hover{border-color:var(--line-strong)}
-.law-shot img{width:100%;display:block;transition:transform .8s var(--ease)}
+.law-shot img{width:100%;height:auto;display:block;transition:transform .8s var(--ease)}
 .law-shot:hover img{transform:scale(1.02)}
 .law-act{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 
@@ -847,6 +847,16 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
   .cm-table td:nth-child(4)::before{content:"다크"}
   .cm-table td:nth-child(5){grid-column:1/-1}
   .cm-table td:nth-child(5)::before{content:"적용 예시";display:block;font-size:10px;color:var(--dm-t3);margin-bottom:4px}
+}
+/* Mobile image viewer: keep the full title above a single row of controls. */
+@media (max-width:760px), (max-height:460px) and (pointer:coarse){
+  .modal{padding:16px}
+  .modal-box{max-height:calc(100dvh - 32px)}
+  .modal-top{flex-direction:column;align-items:stretch;padding:12px 16px;gap:8px}
+  .modal-top b{min-width:0;overflow-wrap:anywhere}
+  .modal-nav{justify-content:flex-end;flex-shrink:0;flex-wrap:nowrap}
+  .modal-nav button{min-height:44px;white-space:nowrap}
+  .modal-media{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -1314,10 +1324,10 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     <div class="reveal">
       <div class="webev-law">
         <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="law-shot" data-cursor="OPEN ↗">
-          <img src="assets/lawfirm/desktop.webp" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy">
+          <img src="assets/lawfirm/desktop.webp" width="1440" height="900" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy">
         </a>
         <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="law-shot" data-cursor="OPEN ↗">
-          <img src="assets/lawfirm/mobile.webp" alt="법률사무소 웹사이트 모바일 화면" loading="lazy">
+          <img src="assets/lawfirm/mobile.webp" width="780" height="1688" alt="법률사무소 웹사이트 모바일 화면" loading="lazy">
         </a>
       </div>
       <div class="law-act">
