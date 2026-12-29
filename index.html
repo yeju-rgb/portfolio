@@ -200,6 +200,7 @@ body::after{
 }
 .hero-jump:hover{color:#fff;border-color:#fff;gap:13px}
 
+p{text-wrap:pretty}
 /* Floating Live Showreel Window */
 .hero-reel-wrap{
   position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#0d0e12;
@@ -575,7 +576,7 @@ body::after{
 /* =====================================================================
    SECTION 03 — LAW FIRM WEBSITE RENEWAL
    ===================================================================== */
-.webev-law{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start}
+.webev-law{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.4621fr);gap:20px;align-items:start}
 .law-shot{
   display:block;overflow:hidden;border:1px solid var(--line);background:var(--surface);
   transition:border-color .3s var(--ease);
@@ -952,15 +953,11 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <video class="reel-vid" data-reel="1" muted loop playsinline preload="none" poster="assets/ai/promo_h_poster.webp">
           <source src="assets/ai/hero_h.mp4" type="video/mp4">
         </video>
-        <video class="reel-vid" data-reel="2" muted loop playsinline preload="none" poster="assets/ai/promo_anime_poster.webp">
-          <source src="assets/ai/hero_anime.mp4" type="video/mp4">
-        </video>
         <div class="reel-hud en">
           <span class="live-dot"><i></i>SHOWREEL · 2026</span>
           <div class="reel-switch" id="reelSwitch">
             <button type="button" class="reel-sw on" data-r="0">01</button>
             <button type="button" class="reel-sw" data-r="1">02</button>
-            <button type="button" class="reel-sw" data-r="2">03</button>
           </div>
         </div>
       </div>
@@ -1117,6 +1114,11 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
 .om-tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line-strong);background:none;color:var(--ink2);border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
 .om-tabs button[aria-pressed=true]{background:#fff;color:#0b0b0c;border-color:#fff}
 .om-pair{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:24px;margin-top:36px}
+@media (min-width:1081px){
+  .om-cmp .om-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:56px;align-content:start}
+  .om-cmp .om-txt>*{grid-column:1}
+  .om-cmp .om-txt>.om-pair{grid-column:2;grid-row:1/span 6;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:1080px){.om-v{grid-template-columns:1fr;gap:32px;padding:48px 0}.om-txt{position:static}.om-cmp{gap:32px}}
 @media (max-width:760px){
   .om-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none}
@@ -1418,7 +1420,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
 <!-- XMAS-STAMP START : 크리스마스 출석 도장 코드 모션 (색·크기는 개발 전달 사용 안내값, 스탬프는 실제 전달 파일) -->
 <style>
 .xm{position:relative;width:100%;max-width:440px}
-.ev-note:has(.xm){display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:end}
+.ev-note:has(.xm){display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:center}
 .xm-txt{display:flex;flex-direction:column;gap:14px}.xm-txt p{margin:0}
 @media (max-width:1180px){.ev-note:has(.xm){grid-template-columns:1fr;gap:20px}}
 .xm-scale{position:relative;width:336px;transform-origin:0 0;border-radius:20px;overflow:hidden;
