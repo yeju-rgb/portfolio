@@ -605,7 +605,7 @@ body::after{
   position:relative;display:block;overflow:hidden;border:1px solid var(--line);
   aspect-ratio:1209/648;background:#101116;
 }
-.sd-hero img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.sd-hero img,.sd-hero video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .sd-hero:hover img{transform:scale(1.035)}
 .sd-hero span{
   position:absolute;right:16px;bottom:16px;padding:7px 14px;border-radius:999px;
@@ -617,8 +617,12 @@ body::after{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
 }
 .sd-steps li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;cursor:pointer}
-.sd-steps .st-img{grid-column:1/-1;overflow:hidden;border:1px solid var(--line);background:#101116;margin-bottom:6px;aspect-ratio:4/3}
+.sd-steps .st-img{grid-column:1/-1;overflow:hidden;border:1px solid var(--line);background:#101116;margin-bottom:6px;aspect-ratio:16/10}
 .sd-steps img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.sd-steps .st-img.wide{aspect-ratio:16/10}
+.ai-block .sd-sub{margin:44px 0 0;font-size:16px;font-weight:600;color:#fff}
+.sd-steps.sd-bg{border-top:0;padding-top:0;margin-top:16px}
+.sd-top .sd-hero{aspect-ratio:16/10;height:auto}
 .sd-steps li:hover img{transform:scale(1.04)}
 .sd-steps b{font-size:12.5px;color:var(--sub);font-weight:500}
 .sd-steps span{font-size:13.5px;color:var(--ink2)}
@@ -942,10 +946,13 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
       </div>
 
       <div class="hero-reel-wrap" id="heroReel" data-cursor="PLAY ↗">
-        <video class="reel-vid on" data-reel="0" autoplay muted loop playsinline poster="assets/ai/promo_h_poster.webp">
+        <video class="reel-vid on" data-reel="0" autoplay muted loop playsinline poster="assets/ai/soda_run_beach.webp">
+          <source src="assets/ai/soda_run_clip.mp4" type="video/mp4">
+        </video>
+        <video class="reel-vid" data-reel="1" muted loop playsinline preload="none" poster="assets/ai/promo_h_poster.webp">
           <source src="assets/ai/hero_h.mp4" type="video/mp4">
         </video>
-        <video class="reel-vid" data-reel="1" muted loop playsinline preload="none" poster="assets/ai/promo_anime_poster.webp">
+        <video class="reel-vid" data-reel="2" muted loop playsinline preload="none" poster="assets/ai/promo_anime_poster.webp">
           <source src="assets/ai/hero_anime.mp4" type="video/mp4">
         </video>
         <div class="reel-hud en">
@@ -953,6 +960,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="reel-switch" id="reelSwitch">
             <button type="button" class="reel-sw on" data-r="0">01</button>
             <button type="button" class="reel-sw" data-r="1">02</button>
+            <button type="button" class="reel-sw" data-r="2">03</button>
           </div>
         </div>
       </div>
@@ -1059,9 +1067,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
         <span class="k-arr">↗</span>
         <div class="k-inline">
-          <video autoplay muted loop playsinline poster="assets/ai/promo_h_poster.webp">
-            <source src="assets/ai/hero_h.mp4" type="video/mp4">
-          </video>
+          <video class="lazy-vid" muted loop playsinline preload="none" poster="assets/ai/soda_run_beach.webp" data-src="assets/ai/soda_run_clip.mp4"></video>
         </div>
       </article>
 
@@ -1560,7 +1566,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="sd-txt">
             <div class="num en">01 · 사이드 프로젝트</div>
             <h3>Soda Run<span>간식을 먹을수록 길어지는 3D 러너 게임</span></h3>
-            <p>반려견 소다의 사진에서 시작해, 간식을 먹을수록 몸이 길어지는 3D 러너 게임을 만들었습니다. 길어진 꼬리와 장애물을 피하고 청소기의 추격에서 달아나는 규칙을 구현했습니다. AI와 함께 캐릭터·뼈대·게임을 만들고, 공원 그래픽과 달리기·점프·엎드리기, 영어 게임 UI까지 다듬었습니다.</p>
+            <p>반려견 소다의 사진에서 시작한 게임입니다. 간식을 먹으면 몸이 길어지고, 길어진 만큼 꼬리까지 장애물을 피해야 합니다. 뒤에서는 청소기가 쫓아옵니다. 달릴수록 배경이 벚꽃길에서 바다, 가을, 눈 오는 밤으로 바뀝니다. 규칙과 그래픽, 캐릭터, 영어 화면까지 AI와 함께 만들었습니다.</p>
             <dl class="sd-meta">
               <div><dt>역할</dt><dd>기획 · 캐릭터 · 3D · 개발</dd></div>
               <div><dt>구성</dt><dd>무한 러너 · 4개 배경 · 길이 성장</dd></div>
@@ -1572,7 +1578,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
             </div>
           </div>
           <a class="sd-hero" href="https://yeju-rgb.github.io/-soda-trot/run/" target="_blank" rel="noopener" aria-label="Soda Run 게임 열기" data-cursor="PLAY ↗">
-            <img src="assets/ai/soda_run_title.webp" alt="Soda Run 현재 시작 화면과 뼈다귀 모양 플레이 버튼" loading="lazy">
+            <video class="lazy-vid" muted loop playsinline preload="none" poster="assets/ai/soda_run_beach.webp" data-src="assets/ai/soda_run_clip.mp4" aria-label="Soda Run 실제 플레이. 몸이 길어진 소다가 네 가지 배경을 달립니다"></video>
             <span class="en">PLAY ↗</span>
           </a>
         </div>
@@ -1580,7 +1586,14 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <li data-zoom="assets/ai/soda_photo2.webp" data-ztitle="Soda Run · 01 반려견 사진" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_photo2.webp" alt="반려견 사진" loading="lazy"></div><b class="en">01</b><span>반려견 사진</span></li>
           <li data-zoom="assets/ai/soda_3d_v2.webp" data-ztitle="Soda Run · 02 캐릭터 · 3D 모델" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_3d_v2.webp" alt="캐릭터 3D 모델" loading="lazy"></div><b class="en">02</b><span>캐릭터 · 3D 모델</span></li>
           <li data-zoom="assets/ai/soda_blender.webp" data-ztitle="Soda Run · 03 뼈대 · 동작" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_blender.webp" alt="뼈대 동작" loading="lazy"></div><b class="en">03</b><span>뼈대 · 동작</span></li>
-          <li data-zoom="assets/ai/soda_run_play.webp" data-ztitle="Soda Run · 04 길어지는 소다 · 현재 플레이" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_run_play.webp" alt="현재 소다런의 공원 달리기 화면" loading="lazy"></div><b class="en">04</b><span>길어지는 소다 · 플레이</span></li>
+          <li data-zoom="assets/ai/soda_run_title.webp" data-ztitle="Soda Run · 04 시작 화면" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_run_title.webp" alt="Soda Run 시작 화면과 뼈다귀 모양 버튼" loading="lazy"></div><b class="en">04</b><span>게임 화면</span></li>
+        </ol>
+        <p class="sd-sub">달릴수록 바뀌는 네 가지 배경</p>
+        <ol class="sd-steps sd-bg" id="sodaBg">
+          <li data-zoom="assets/ai/soda_run_spring.webp" data-ztitle="Soda Run · 벚꽃 노을길" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_spring.webp" alt="Soda Run 벚꽃 노을길 플레이 화면" loading="lazy"></div><b class="en">시작</b><span>벚꽃 노을길</span></li>
+          <li data-zoom="assets/ai/soda_run_beach.webp" data-ztitle="Soda Run · 바다 해변" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_beach.webp" alt="Soda Run 바다 해변 플레이 화면" loading="lazy"></div><b class="en">2번째</b><span>바다 해변</span></li>
+          <li data-zoom="assets/ai/soda_run_autumn.webp" data-ztitle="Soda Run · 낙엽 길" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_autumn.webp" alt="Soda Run 낙엽 길 플레이 화면" loading="lazy"></div><b class="en">3번째</b><span>낙엽 길</span></li>
+          <li data-zoom="assets/ai/soda_run_snow.webp" data-ztitle="Soda Run · 눈 오는 밤" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_snow.webp" alt="Soda Run 눈 오는 밤 플레이 화면" loading="lazy"></div><b class="en">4번째</b><span>눈 오는 밤</span></li>
         </ol>
       </div>
 
@@ -1684,9 +1697,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
   <div class="fp-item"><img src="assets/thumbs/event.webp" alt=""></div>
   <div class="fp-item"><img src="assets/thumbs/web.webp" alt=""></div>
   <div class="fp-item">
-    <video autoplay muted loop playsinline poster="assets/ai/promo_h_poster.webp">
-      <source src="assets/ai/hero_h.mp4" type="video/mp4">
-    </video>
+    <img src="assets/ai/soda_run_beach.webp" alt="">
   </div>
   <div class="fp-item"><img src="assets/thumbs/personal.webp" alt=""></div>
 </div>
@@ -1856,7 +1867,7 @@ $('copyMail').addEventListener('click', async e => {
     cur = i;
     vids.forEach((v, idx) => {
       v.classList.toggle('on', idx === i);
-      if(idx === i) v.play().catch(()=>{});
+      if(idx === i) v.play().catch(()=>{}); else v.pause();
     });
     btns.forEach((b, idx) => b.classList.toggle('on', idx === i));
   }
@@ -2184,6 +2195,17 @@ $('omokShots').addEventListener('click', e => {
   openGalleryModal(all.map(x => ({src:x.dataset.zoom, title:x.dataset.ztitle})), all.indexOf(c), true);
 });
 // Soda Run 4 process steps clickable gallery
+// Play section videos only while visible
+const lazyVid = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if(e.isIntersecting){ if(!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause();
+}), {rootMargin:'200px'});
+document.querySelectorAll('.lazy-vid').forEach(v => lazyVid.observe(v));
+$('sodaBg').onclick = e => {
+  const li = e.target.closest('[data-zoom]'); if(!li) return;
+  const all = [...document.querySelectorAll('#sodaBg [data-zoom]')];
+  openGalleryModal(all.map(x => ({src:x.dataset.zoom, title:x.dataset.ztitle})), all.indexOf(li), false);
+};
 $('sodaSteps').onclick = e => {
   const li = e.target.closest('[data-zoom]'); if(!li) return;
   const all = [...document.querySelectorAll('#sodaSteps [data-zoom]')];
