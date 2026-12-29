@@ -8,8 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="YEJU STUDIO — UI/UX 디자이너 차예주">
 <meta property="og:description" content="관찰에서 시작해 구현까지, 사용자 곁의 작은 불편을 고치는 디자이너">
-<meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png">
+<meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png?v=2">
+<meta property="og:url" content="https://yeju-rgb.github.io/portfolio/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#040405">
+<link rel="canonical" href="https://yeju-rgb.github.io/portfolio/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "차예주", "alternateName": "Cha Ye Ju", "jobTitle": "UI/UX 디자이너", "url": "https://yeju-rgb.github.io/portfolio/"}</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23040405'/><path d='M16 7v18M7 16h18' stroke='%23ffffff' stroke-width='2.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +30,7 @@
   --surface3:#1d1f26;
   --ink:#f6f6f4;
   --ink2:rgba(246,246,244,.68);
-  --sub:rgba(246,246,244,.42);
+  --sub:rgba(246,246,244,.6);
   --line:rgba(246,246,244,.12);
   --line-strong:rgba(246,246,244,.28);
   --accent:#8da8ff;
@@ -299,7 +306,7 @@ body::after{
   margin:0;font-size:clamp(26px,3.4vw,50px);font-weight:600;letter-spacing:-.04em;line-height:1.14;color:#fff;
 }
 .k-desc{display:flex;flex-direction:column;gap:6px}
-.k-cat{font-size:11.5px;letter-spacing:.1em;color:var(--sub)}
+.k-cat{font-size:12.5px;letter-spacing:.1em;color:var(--sub)}
 .k-desc p{margin:0;font-size:14px;line-height:1.62;color:var(--ink2)}
 .k-arr{font-size:22px;justify-self:end;color:var(--sub);transition:transform .35s var(--ease),color .25s}
 .k-row:hover .k-arr{color:#fff;transform:translate(5px,-5px)}
@@ -416,7 +423,7 @@ body::after{
   padding:16px 4px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .screen-card .cap b{font-size:13.5px;font-weight:600;color:#fff}
-.screen-card .cap span{font-size:11.5px;color:var(--sub);font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
+.screen-card .cap span{font-size:12.5px;color:var(--sub);font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif}
 
 /* Collapsible Playground & Color Table */
 .ds-fold{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -556,7 +563,7 @@ body::after{
 }
 .xmas-phone .xp-scroll{height:640px;overflow-y:auto;border-radius:28px;scrollbar-width:none;background:#06331f}
 .xmas-phone .xp-scroll::-webkit-scrollbar{display:none}
-.xmas-phone img{width:100%;display:block}
+.xmas-phone img{width:100%;height:auto;display:block}
 .xmas-phone .xp-hint{
   position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
   font-size:10px;letter-spacing:.2em;padding:6px 11px;border-radius:999px;
@@ -613,7 +620,7 @@ body::after{
 .sd-steps .st-img{grid-column:1/-1;overflow:hidden;border:1px solid var(--line);background:#101116;margin-bottom:6px;aspect-ratio:4/3}
 .sd-steps img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .sd-steps li:hover img{transform:scale(1.04)}
-.sd-steps b{font-size:11.5px;color:var(--sub);font-weight:500}
+.sd-steps b{font-size:12.5px;color:var(--sub);font-weight:500}
 .sd-steps span{font-size:13.5px;color:var(--ink2)}
 
 .vd-main{margin:28px 0 0}
@@ -762,7 +769,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
   display:flex;gap:84px;flex-wrap:wrap;padding:34px 0;border-bottom:1px solid var(--line);
 }
 .foot-cols div{display:flex;flex-direction:column;gap:6px}
-.nc-k{font-size:11.5px;color:var(--sub);letter-spacing:.06em;margin-bottom:6px;display:block}
+.nc-k{font-size:12.5px;color:var(--sub);letter-spacing:.06em;margin-bottom:6px;display:block}
 .foot-cols a{color:var(--ink2);font-size:14px;transition:color .18s}
 .foot-cols a:hover{color:#fff}
 .foot-bot{
@@ -861,6 +868,15 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
   .cm-table td:nth-child(4)::before{content:"다크"}
   .cm-table td:nth-child(5){grid-column:1/-1}
   .cm-table td:nth-child(5)::before{content:"적용 예시";display:block;font-size:10px;color:var(--dm-t3);margin-bottom:4px}
+}
+@media (max-width:760px){
+  #appScreensGrid{display:flex;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -18px;padding:4px 18px 12px;scrollbar-width:none}
+  #appScreensGrid::-webkit-scrollbar{display:none}
+  #appScreensGrid .screen-card{flex:0 0 66%;max-width:260px;scroll-snap-align:center}
+  .foot-cols a,.hero-jump,.nav a,.wf,.pj-step button,.can i{min-height:44px;display:inline-flex;align-items:center}
+  .foot-cols div{gap:0}
+  .hero-jump{border-bottom:0;text-decoration:underline;text-underline-offset:6px}
+  .can i{min-height:0}
 }
 /* Mobile image viewer: keep the full title above a single row of controls. */
 @media (max-width:760px), (max-height:460px) and (pointer:coarse){
@@ -966,7 +982,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </p>
     <div class="can">
       <a href="#omok"><b>출시한 뒤에도 고칩니다</b><span>오목장을 출시하고, 들어온 의견으로 잘못 누름과 헷갈림을 줄여 다시 출시했습니다.</span><i>오목장 ↓</i></a>
-      <a href="#design-system"><b>기준부터 정합니다</b><span>다크모드 색 단계와 라이트↔다크 대응표를 만들어 앱 13개 페이지에 적용했습니다.</span><i>다크모드 ↓</i></a>
+      <a href="#design-system"><b>기준부터 정합니다</b><span>다크모드 색 단계와 라이트↔다크 대응표를 만들고, 그 기준으로 앱 13개 페이지를 디자인했습니다.</span><i>다크모드 ↓</i></a>
       <a href="#ai-build"><b>직접 만들어 확인합니다</b><span>폰에서 눌러 보는 프로토타입과 개발 전달 도구를 AI와 함께 코드로 만듭니다.</span><i>AI 구현 ↓</i></a>
     </div>
   </section>
@@ -990,7 +1006,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
 
     <div class="k-list" id="worksGrid">
-      <article class="k-row" data-wcat="work" data-jump="#omok" data-p="0" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#omok" data-p="0" data-cursor="VIEW ↗">
         <span class="k-num">01</span>
         <h3 class="k-title">오목장</h3>
         <div class="k-desc">
@@ -1001,18 +1017,18 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/omok.webp" alt="오목장 화면 3개"></div>
       </article>
 
-      <article class="k-row" data-wcat="work" data-jump="#design-system" data-p="1" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#design-system" data-p="1" data-cursor="VIEW ↗">
         <span class="k-num">02</span>
         <h3 class="k-title">앱 다크모드 디자인</h3>
         <div class="k-desc">
           <span class="k-cat">실무</span>
-          <p>밤에 경기를 보는 사용자의 눈부심을 줄이려고 앱 13개 페이지를 다크모드로 바꿨습니다.</p>
+          <p>밤에 경기를 보는 사용자의 눈부심을 줄이려고 앱 13개 페이지의 다크모드를 디자인했습니다.</p>
         </div>
         <span class="k-arr">↗</span>
         <div class="k-inline"><img src="assets/thumbs/dark.webp" alt="다크모드 앱 화면"></div>
       </article>
 
-      <article class="k-row" data-wcat="work" data-jump="#christmas" data-p="2" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#christmas" data-p="2" data-cursor="VIEW ↗">
         <span class="k-num">03</span>
         <h3 class="k-title">크리스마스 출석 이벤트</h3>
         <div class="k-desc">
@@ -1023,7 +1039,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/event.webp" alt="크리스마스 출석 이벤트"></div>
       </article>
 
-      <article class="k-row" data-wcat="work" data-jump="#lawfirm" data-p="3" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#lawfirm" data-p="3" data-cursor="VIEW ↗">
         <span class="k-num">04</span>
         <h3 class="k-title">법률사무소 웹사이트 리뉴얼</h3>
         <div class="k-desc">
@@ -1034,7 +1050,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/web.webp" alt="법률사무소 웹사이트"></div>
       </article>
 
-      <article class="k-row" data-wcat="ai" data-jump="#ai-build" data-p="4" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="ai" data-jump="#ai-build" data-p="4" data-cursor="VIEW ↗">
         <span class="k-num">05</span>
         <h3 class="k-title">AI로 직접 구현</h3>
         <div class="k-desc">
@@ -1049,7 +1065,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
       </article>
 
-      <article class="k-row" data-wcat="personal" data-jump="#personal" data-p="5" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="personal" data-jump="#personal" data-p="5" data-cursor="VIEW ↗">
         <span class="k-num">06</span>
         <h3 class="k-title">모니모 · KBO · 캐논</h3>
         <div class="k-desc">
@@ -1081,7 +1097,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
 .om-assets figure{margin:0;width:84px;text-align:center}
 .om-assets img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 8px}
 .om-assets.round img{border-radius:50%;object-fit:cover}
-.om-assets figcaption{font-size:11.5px;color:var(--sub);line-height:1.4}
+.om-assets figcaption{font-size:12.5px;color:var(--sub);line-height:1.4}
 .om-cmp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
 .om-cmp .iphone-screen{touch-action:pan-y}
 .om-cmp .iphone-screen>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
@@ -1130,7 +1146,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           </ul>
         </div>
         <div class="om-shots">
-          <div class="screen-card" data-zoom="assets/omok/v1_welcome.webp" data-ztitle="오목장 · 첫 입장" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_welcome.webp" width="780" height="1759" alt="오목장 첫 입장 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장</b></div></div><div class="screen-card" data-zoom="assets/omok/v1_ready.webp" data-ztitle="오목장 · 대국 준비" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_ready.webp" width="780" height="1759" alt="오목장 대국 준비 화면" loading="lazy"></div></div></div><div class="cap"><b>대국 준비</b></div></div><div class="screen-card" data-zoom="assets/omok/v1_play.webp" data-ztitle="오목장 · 관전" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_play.webp" width="780" height="1759" alt="오목장 관전 화면" loading="lazy"></div></div></div><div class="cap"><b>관전</b></div></div>
+          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_welcome.webp" data-ztitle="오목장 · 첫 입장" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_welcome.webp" width="780" height="1759" alt="오목장 첫 입장 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_ready.webp" data-ztitle="오목장 · 대국 준비" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_ready.webp" width="780" height="1759" alt="오목장 대국 준비 화면" loading="lazy"></div></div></div><div class="cap"><b>대국 준비</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_play.webp" data-ztitle="오목장 · 관전" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_play.webp" width="780" height="1759" alt="오목장 관전 화면" loading="lazy"></div></div></div><div class="cap"><b>관전</b></div></div>
         </div>
       </div>
 
@@ -1154,7 +1170,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           </div>
         </div>
         <div class="om-shots">
-          <div class="screen-card" data-zoom="assets/omok/v2_place.webp" data-ztitle="오목장 · 착수 확인" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_place.webp" width="780" height="1759" alt="오목장 착수 확인 화면" loading="lazy"></div></div></div><div class="cap"><b>착수 확인</b></div></div><div class="screen-card" data-zoom="assets/omok/v2_bet.webp" data-ztitle="오목장 · 걸기 시트" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_bet.webp" width="780" height="1759" alt="오목장 걸기 시트 화면" loading="lazy"></div></div></div><div class="cap"><b>걸기 시트</b></div></div><div class="screen-card" data-zoom="assets/omok/v2_rank.webp" data-ztitle="오목장 · 랭킹과 칭호" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_rank.webp" width="780" height="1759" alt="오목장 랭킹과 칭호 화면" loading="lazy"></div></div></div><div class="cap"><b>랭킹과 칭호</b></div></div>
+          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_place.webp" data-ztitle="오목장 · 착수 확인" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_place.webp" width="780" height="1759" alt="오목장 착수 확인 화면" loading="lazy"></div></div></div><div class="cap"><b>착수 확인</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_bet.webp" data-ztitle="오목장 · 걸기 시트" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_bet.webp" width="780" height="1759" alt="오목장 걸기 시트 화면" loading="lazy"></div></div></div><div class="cap"><b>걸기 시트</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_rank.webp" data-ztitle="오목장 · 랭킹과 칭호" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_rank.webp" width="780" height="1759" alt="오목장 랭킹과 칭호 화면" loading="lazy"></div></div></div><div class="cap"><b>랭킹과 칭호</b></div></div>
         </div>
       </div>
 
@@ -1175,7 +1191,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           </div>
         </div>
         <div class="om-shots">
-          <div class="screen-card" data-zoom="assets/omok/r_wait_new.webp" data-ztitle="오목장 · 도전 대기" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_wait_new.webp" width="780" height="1759" alt="오목장 도전 대기 화면" loading="lazy"></div></div></div><div class="cap"><b>도전 대기</b></div></div><div class="screen-card" data-zoom="assets/omok/r_boss_new.webp" data-ztitle="오목장 · 마지막 단계" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_boss_new.webp" width="780" height="1759" alt="오목장 마지막 단계 화면" loading="lazy"></div></div></div><div class="cap"><b>마지막 단계</b></div></div><div class="screen-card" data-zoom="assets/omok/r_team_new.webp" data-ztitle="오목장 · 팀 공동 보상" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_team_new.webp" width="780" height="1759" alt="오목장 팀 공동 보상 화면" loading="lazy"></div></div></div><div class="cap"><b>팀 공동 보상</b></div></div>
+          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_wait_new.webp" data-ztitle="오목장 · 도전 대기" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_wait_new.webp" width="780" height="1759" alt="오목장 도전 대기 화면" loading="lazy"></div></div></div><div class="cap"><b>도전 대기</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_boss_new.webp" data-ztitle="오목장 · 마지막 단계" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_boss_new.webp" width="780" height="1759" alt="오목장 마지막 단계 화면" loading="lazy"></div></div></div><div class="cap"><b>마지막 단계</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_team_new.webp" data-ztitle="오목장 · 팀 공동 보상" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_team_new.webp" width="780" height="1759" alt="오목장 팀 공동 보상 화면" loading="lazy"></div></div></div><div class="cap"><b>팀 공동 보상</b></div></div>
         </div>
       </div>
 
@@ -1205,7 +1221,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
               <button type="button" data-om="clear" aria-pressed="false">성공 결과</button>
             </div>
             <div class="om-pair">
-              <div class="screen-card" data-zoom="assets/omok/r_welcome_new.webp" data-ztitle="오목장 · 첫 입장 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_welcome_new.webp" width="780" height="1759" alt="오목장 첫 입장 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장 · 개편</b></div></div><div class="screen-card" data-zoom="assets/omok/r_hist_new.webp" data-ztitle="오목장 · 알 내역 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_hist_new.webp" width="780" height="1759" alt="오목장 알 내역 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>알 내역 · 개편</b></div></div>
+              <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_welcome_new.webp" data-ztitle="오목장 · 첫 입장 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_welcome_new.webp" width="780" height="1759" alt="오목장 첫 입장 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장 · 개편</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_hist_new.webp" data-ztitle="오목장 · 알 내역 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_hist_new.webp" width="780" height="1759" alt="오목장 알 내역 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>알 내역 · 개편</b></div></div>
             </div>
           </div>
         </div>
@@ -1232,7 +1248,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <h2 class="sec-h2">앱 다크모드<br>디자인.</h2>
       </div>
       <p class="sec-desc">
-        스포츠 커뮤니티 앱의 다크모드를 바탕 색부터 컴포넌트까지 정하고, 앱 13개 페이지에 적용했습니다.
+        스포츠 커뮤니티 앱의 다크모드를 바탕 색부터 컴포넌트까지 정하고, 앱 13개 페이지의 다크모드 화면을 디자인했습니다.
       </p>
     </div>
 
@@ -1249,7 +1265,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <span>화면을 누르면 크게 볼 수 있습니다</span>
       </div>
       <div class="app-screens-grid" id="appScreensGrid">
-        <div class="screen-card" data-zoom="assets/darkmode/app_home_dark.webp" data-ztitle="홈 메인 · 다크모드 (iPhone 360×812)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_home_dark.webp" data-ztitle="홈 메인 · 다크모드 (iPhone 360×812)" data-cursor="ZOOM +">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1262,7 +1278,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="cap"><b>01 · 홈 메인</b><span>바탕 #1C202C</span></div>
         </div>
 
-        <div class="screen-card" data-zoom="assets/darkmode/app_chat_dark.webp" data-ztitle="매치채팅 · 다크모드 (말풍선 #373F56 · LIVE/토글 보존)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_chat_dark.webp" data-ztitle="매치채팅 · 다크모드 (말풍선 #373F56 · LIVE/토글 보존)" data-cursor="ZOOM +">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1275,7 +1291,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="cap"><b>02 · 매치채팅</b><span>말풍선 #373F56</span></div>
         </div>
 
-        <div class="screen-card" data-zoom="assets/darkmode/app_allkill_screen.webp" data-ztitle="올킬 승/무/패 · 다크모드 (비활성 #94A3B8 · 투명 팀로고)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_allkill_screen.webp" data-ztitle="올킬 승/무/패 · 다크모드 (비활성 #94A3B8 · 투명 팀로고)" data-cursor="ZOOM +">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1288,7 +1304,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="cap"><b>03 · 올킬 승/무/패</b><span>비활성 선 #94A3B8</span></div>
         </div>
 
-        <div class="screen-card" data-zoom="assets/darkmode/app_calc_screen.webp" data-ztitle="배당 계산기 · 다크모드 (헤더 #2946D5 · 영수증 예외 유지)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_calc_screen.webp" data-ztitle="배당 계산기 · 다크모드 (헤더 #2946D5 · 영수증 예외 유지)" data-cursor="ZOOM +">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1389,7 +1405,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
     <div class="ev-grid reveal">
       <div class="xmas-phone" title="스크롤해서 전체 화면 보기">
-        <div class="xp-scroll"><img src="assets/christmas/main.webp" alt="크리스마스 출석 이벤트 메인 페이지 (360×1568)"></div>
+        <div class="xp-scroll"><img src="assets/christmas/main.webp?v=2" width="1080" height="4704" alt="크리스마스 출석 이벤트 메인 페이지"></div>
         <span class="xp-hint en">SCROLL ↓</span>
       </div>
       <div class="ev-note">
@@ -1495,7 +1511,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
 <!-- XMAS-STAMP END -->
         <div class="xm-txt">
           <p class="xm-cap">출석하면 도장이 찍히고, 5회마다 선물 칸이 열립니다. 하루를 빠지면 그 뒤 선물 날짜가 하루씩 밀립니다. 개발팀에 넘긴 스탬프 파일과 색상값으로 이 규칙을 코드 모션으로 만들었습니다.</p>
-          <p>휴대폰 화면 안을 스크롤하면 페이지 전체를 볼 수 있습니다.</p>
+          <p>휴대폰 화면 안을 스크롤하면 페이지 전체를 볼 수 있습니다. 화면 속 날짜와 횟수는 시안용 예시입니다.</p>
         </div>
       </div>
     </div>
@@ -1509,7 +1525,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <h2 class="sec-h2">법률사무소<br>웹사이트.</h2>
       </div>
       <p class="sec-desc">
-        형사 전문 법률사무소 웹사이트를 데스크톱·모바일 반응형으로 리뉴얼했습니다.
+        형사 전문 법률사무소 웹사이트를 데스크톱·모바일 반응형으로 리뉴얼했습니다. 방문자가 피의자인지 피해자인지에 따라 필요한 안내를 바로 찾도록 구조를 나눴습니다.
         <br><span style="color:var(--sub);font-size:13px">* 의뢰처 보호를 위해 사무소명·변호사명·연락처 등은 가렸습니다.</span>
       </p>
     </div>
@@ -1894,6 +1910,10 @@ worksGrid.addEventListener('pointerleave', () => { fpActive = false; fp.classLis
   requestAnimationFrame(animFp);
 })();
 
+// Keyboard: Enter / Space works like a click on rows and screens
+document.addEventListener('keydown', e => {
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.k-row,.screen-card')){ e.preventDefault(); e.target.click(); }
+});
 worksGrid.onclick = e => {
   const row = e.target.closest('.k-row'); if(!row) return;
   fpActive = false; fp.classList.remove('show');
