@@ -729,6 +729,19 @@ body::after{
   background:rgba(0,0,0,.8);color:#fff;padding:1px 5px;
 }
 
+.can{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.can a{display:flex;flex-direction:column;gap:10px;padding:24px 24px 24px 0;transition:opacity .2s}
+.can a+a{padding-left:24px;border-left:1px solid var(--line)}
+.can b{font-size:17px;font-weight:600;color:#fff}
+.can span{font-size:14px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+.can i{font-style:normal;font-size:12.5px;color:var(--accent);margin-top:auto}
+.can a:hover b{text-decoration:underline;text-underline-offset:5px}
+.foot-note{margin:22px 0 0;font-size:15px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+.foot-act{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.hd-mail{display:none}
+@media (max-width:1080px){.can{grid-column:1;grid-template-columns:1fr}.can a,.can a+a{padding:20px 0;border-left:0}.can a+a{border-top:1px solid var(--line)}.pc-hint{display:none}}
+@media (max-width:760px){.hd-mail{display:inline-flex;align-items:center;flex-shrink:0;min-height:36px;padding:0 14px;border-radius:999px;background:#f6f6f4;color:#040405;font-size:12.5px;font-weight:600}#copyMail{min-height:44px}}
+
 /* =====================================================================
    FOOTER — STUDIO CLOSING
    ===================================================================== */
@@ -882,14 +895,15 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
       </div>
       <span class="sep"></span>
       <div class="grp">
-        <a href="#design-system">다크모드</a>
         <a href="#omok">오목장</a>
+        <a href="#design-system">다크모드</a>
         <a href="#christmas">이벤트</a>
         <a href="#lawfirm">웹사이트</a>
         <a href="#ai-build">AI 구현</a>
         <a href="#personal">개인 프로젝트</a>
       </div>
     </nav>
+    <a href="#contact" class="hd-mail">연락하기</a>
   </div>
 </header>
 
@@ -906,17 +920,17 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </h1>
         <p class="hero-intro">사용자가 말하지 않는 불편을 먼저 살피고,<br>디자인에서 멈추지 않고 AI로 직접 만들어 확인합니다.</p>
         <div class="hero-cta-row">
+          <a href="#contact" class="btn-pill">연락하기</a>
           <a href="#works" class="hero-jump">주요 작업 보기 ↓</a>
-          <a href="#contact" class="hero-jump" style="color:var(--sub);border-color:var(--line)">연락하기 ↗</a>
         </div>
       </div>
 
       <div class="hero-reel-wrap" id="heroReel" data-cursor="PLAY ↗">
         <video class="reel-vid on" data-reel="0" autoplay muted loop playsinline poster="assets/ai/promo_h_poster.webp">
-          <source src="assets/ai/promo_h.mp4" type="video/mp4">
+          <source src="assets/ai/hero_h.mp4" type="video/mp4">
         </video>
-        <video class="reel-vid" data-reel="1" autoplay muted loop playsinline preload="metadata" poster="assets/ai/promo_anime_poster.webp">
-          <source src="assets/ai/promo_anime.mp4" type="video/mp4">
+        <video class="reel-vid" data-reel="1" muted loop playsinline preload="none" poster="assets/ai/promo_anime_poster.webp">
+          <source src="assets/ai/hero_anime.mp4" type="video/mp4">
         </video>
         <div class="reel-hud en">
           <span class="live-dot"><i></i>SHOWREEL · 2026</span>
@@ -931,11 +945,11 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     <div class="marquee" aria-label="주요 지표">
       <div class="marquee-track">
         <span class="mq-item"><b>13개</b><span>다크모드 페이지</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>5건</b><span>AI 구현 사례</span></span><span class="mq-sep">/</span>
+        <span class="mq-item"><b>3번</b><span>오목장 출시 · 버전 1, 2, 레이드</span></span><span class="mq-sep">/</span>
         <span class="mq-item"><b>86%</b><span>과업 성공률 · 모니모</span></span><span class="mq-sep">/</span>
         <span class="mq-item"><b>93%</b><span>사용 의향 · KBO</span></span><span class="mq-sep">/</span>
         <span class="mq-item"><b>13개</b><span>다크모드 페이지</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>5건</b><span>AI 구현 사례</span></span><span class="mq-sep">/</span>
+        <span class="mq-item"><b>3번</b><span>오목장 출시 · 버전 1, 2, 레이드</span></span><span class="mq-sep">/</span>
         <span class="mq-item"><b>86%</b><span>과업 성공률 · 모니모</span></span><span class="mq-sep">/</span>
         <span class="mq-item"><b>93%</b><span>사용 의향 · KBO</span></span><span class="mq-sep">/</span>
       </div>
@@ -947,9 +961,14 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     <div class="about-k en">( 소개 )</div>
     <p class="about-p">
       도도랩스에서 <b>스포츠 커뮤니티 앱의 UI/UX 디자이너</b>로 일하고 있습니다(2026.08 – 현재).
-      <b>앱 다크모드</b>와 <b>이벤트 페이지</b>, <b>웹사이트</b>를 디자인하고,
+      <b>실시간 미니게임</b>과 <b>앱 다크모드</b>, <b>이벤트 페이지</b>를 디자인하고,
       프로토타입과 전달 도구는 <b>AI와 함께 직접 코드로 만들어</b> 개발팀과 맞춥니다.
     </p>
+    <div class="can">
+      <a href="#omok"><b>출시한 뒤에도 고칩니다</b><span>오목장을 출시하고, 들어온 의견으로 잘못 누름과 헷갈림을 줄여 다시 출시했습니다.</span><i>오목장 ↓</i></a>
+      <a href="#design-system"><b>기준부터 정합니다</b><span>다크모드 색 단계와 라이트↔다크 대응표를 만들어 앱 13개 페이지에 적용했습니다.</span><i>다크모드 ↓</i></a>
+      <a href="#ai-build"><b>직접 만들어 확인합니다</b><span>폰에서 눌러 보는 프로토타입과 개발 전달 도구를 AI와 함께 코드로 만듭니다.</span><i>AI 구현 ↓</i></a>
+    </div>
   </section>
 
   <!-- SELECTED WORKS — KINETIC TYPO INDEX + MAGNETIC FLOATING PREVIEW -->
@@ -957,7 +976,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     <div class="w-head">
       <div class="w-head-left">
         <h2>주요 작업</h2>
-        <span class="w-sub en">( 프로젝트 6개 ) — 행에 마우스를 올리면 미리보기가 따라옵니다</span>
+        <span class="w-sub en">( 프로젝트 6개 )<span class="pc-hint"> — 행에 마우스를 올리면 미리보기가 따라옵니다</span></span>
       </div>
       <div class="w-ctrl">
         <div class="w-filters" id="worksFilter">
@@ -971,8 +990,19 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
 
     <div class="k-list" id="worksGrid">
-      <article class="k-row" data-wcat="work" data-jump="#design-system" data-p="0" data-cursor="VIEW ↗">
+      <article class="k-row" data-wcat="work" data-jump="#omok" data-p="0" data-cursor="VIEW ↗">
         <span class="k-num">01</span>
+        <h3 class="k-title">오목장</h3>
+        <div class="k-desc">
+          <span class="k-cat">실무</span>
+          <p>앱 속 실시간 오목 게임입니다. 출시 후 의견을 모아 버전 2와 레이드까지 세 번 출시했습니다.</p>
+        </div>
+        <span class="k-arr">↗</span>
+        <div class="k-inline"><img src="assets/thumbs/omok.webp" alt="오목장 화면 3개"></div>
+      </article>
+
+      <article class="k-row" data-wcat="work" data-jump="#design-system" data-p="1" data-cursor="VIEW ↗">
+        <span class="k-num">02</span>
         <h3 class="k-title">앱 다크모드 디자인</h3>
         <div class="k-desc">
           <span class="k-cat">실무</span>
@@ -980,17 +1010,6 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
         <span class="k-arr">↗</span>
         <div class="k-inline"><img src="assets/thumbs/dark.webp" alt="다크모드 앱 화면"></div>
-      </article>
-
-      <article class="k-row" data-wcat="work" data-jump="#omok" data-p="1" data-cursor="VIEW ↗">
-        <span class="k-num">02</span>
-        <h3 class="k-title">오목장</h3>
-        <div class="k-desc">
-          <span class="k-cat">실무</span>
-          <p>앱 속 실시간 오목 게임을 출시하고, 버전 2와 레이드, 디자인 개편 시안까지 이어서 디자인했습니다.</p>
-        </div>
-        <span class="k-arr">↗</span>
-        <div class="k-inline"><img src="assets/thumbs/omok.webp" alt="오목장 화면 3개"></div>
       </article>
 
       <article class="k-row" data-wcat="work" data-jump="#christmas" data-p="2" data-cursor="VIEW ↗">
@@ -1025,7 +1044,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <span class="k-arr">↗</span>
         <div class="k-inline">
           <video autoplay muted loop playsinline poster="assets/ai/promo_h_poster.webp">
-            <source src="assets/ai/promo_h.mp4" type="video/mp4">
+            <source src="assets/ai/hero_h.mp4" type="video/mp4">
           </video>
         </div>
       </article>
@@ -1043,13 +1062,173 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
   </section>
 
+  <!-- ===== 01 OMOK (V1 → V2 → RAID → RENEWAL) ===== -->
+  <section id="omok" class="section">
+<style>
+.om-v{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:56px;padding:64px 0;border-top:1px solid var(--line);align-items:start}
+.om-v:first-of-type{border-top:0;padding-top:0}
+.om-txt{position:sticky;top:110px}
+.om-tag{display:block;font-size:12px;letter-spacing:.06em;color:var(--sub);margin-bottom:14px}
+.om-txt h3{margin:0 0 16px;font-size:clamp(22px,2.2vw,30px);font-weight:600;line-height:1.3;letter-spacing:-.03em;color:#fff;word-break:keep-all}
+.om-txt p{margin:0;font-size:15px;line-height:1.78;color:var(--ink2);word-break:keep-all}
+.om-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.om-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--ink2);word-break:keep-all}
+.om-list b{display:block;color:#fff;font-weight:600;font-size:14.5px}
+.om-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.om-shots .iphone-screen,.om-cmp .iphone-screen{aspect-ratio:360/812;background:#fff}
+.om-shots .iphone-island,.om-cmp .iphone-island{display:none}
+.om-assets{display:flex;flex-wrap:wrap;gap:16px 12px;margin-top:28px;max-width:290px}
+.om-assets figure{margin:0;width:84px;text-align:center}
+.om-assets img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 8px}
+.om-assets.round img{border-radius:50%;object-fit:cover}
+.om-assets figcaption{font-size:11.5px;color:var(--sub);line-height:1.4}
+.om-cmp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
+.om-cmp .iphone-screen{touch-action:pan-y}
+.om-cmp .iphone-screen>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#omNew{clip-path:inset(0 0 0 var(--x,50%))}
+.om-bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none;z-index:3}
+.om-bar::after{content:"↔";position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:17px}
+.om-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;touch-action:pan-y}
+.om-cmp .iphone-screen:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.om-ends{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.om-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.om-tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line-strong);background:none;color:var(--ink2);border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.om-tabs button[aria-pressed=true]{background:#fff;color:#0b0b0c;border-color:#fff}
+.om-pair{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:24px;margin-top:36px}
+@media (max-width:1080px){.om-v{grid-template-columns:1fr;gap:32px;padding:48px 0}.om-txt{position:static}.om-cmp{gap:32px}}
+@media (max-width:760px){
+  .om-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none}
+  .om-shots::-webkit-scrollbar{display:none}
+  .om-shots .screen-card{flex:0 0 66%;max-width:260px;scroll-snap-align:center}
+  .om-cmp{grid-template-columns:1fr}.om-cmp>div:first-child{max-width:320px;width:100%;margin:0 auto}
+}
+</style>
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker en">( 01 ) &nbsp;실무 · 앱 미니게임</div>
+        <h2 class="sec-h2">오목장.</h2>
+      </div>
+      <p class="sec-desc">스포츠 커뮤니티 앱 안에서 한 판을 다 같이 보는 실시간 오목입니다. 두 사람이 두는 동안 나머지는 채팅하고, 게임 전용 재화 ‘알’로 이길 쪽을 고릅니다. 첫 출시부터 레이드, 디자인 개편 시안까지 이어서 맡고 있습니다.<br><span style="color:var(--sub);font-size:13px">* 알은 사거나 다른 재화로 바꿀 수 없습니다. 화면 속 닉네임은 가렸습니다.</span></p>
+    </div>
+
+    <div class="case-row reveal">
+      <div class="case-step"><span class="k">01 문제 정의</span><p>출시하고 보니 손가락이 빗나가 엉뚱한 자리에 두는 일이 생겼고, 규칙을 몰라 헤매는 사람이 있었습니다. 알이 떨어지면 할 일도 없었습니다.</p></div>
+      <div class="case-step"><span class="k">02 판단</span><p>두 단계로 나눠 풀었습니다. 버전 2에서는 실수와 헷갈림을 줄이고, 레이드에서는 상대를 기다리지 않아도 알을 모을 수 있게 했습니다.</p></div>
+      <div class="case-step"><span class="k">03 진행</span><p>버전 1을 2026년 12월에 출시했고, 버전 2와 레이드도 이어서 출시했습니다. 앱 개편에 맞춘 새 디자인은 시안 단계입니다.</p></div>
+    </div>
+
+    <div id="omokShots">
+      <div class="om-v reveal">
+        <div class="om-txt">
+          <span class="om-tag en">버전 1 · 출시</span>
+          <h3>보는 사람도 함께하는 한 판</h3>
+          <p>판, 두 대국자, 채팅을 한 화면에 모았습니다. 앉고, 준비하고, 두고, 다음 사람이 이어받는 흐름이 화면을 옮기지 않고 이어집니다.</p>
+          <ul class="om-list">
+            <li><b>첫 입장 안내</b>받는 알과 쓰는 방법을 세 줄로 알려 줍니다.</li>
+            <li><b>준비 카드</b>남은 15초를 버튼 안의 막대로 보여 줍니다.</li>
+            <li><b>관전과 채팅</b>판 아래에 채팅을 붙여 경기를 보면서 이야기합니다.</li>
+          </ul>
+        </div>
+        <div class="om-shots">
+          <div class="screen-card" data-zoom="assets/omok/v1_welcome.webp" data-ztitle="오목장 · 첫 입장" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_welcome.webp" width="780" height="1759" alt="오목장 첫 입장 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장</b></div></div><div class="screen-card" data-zoom="assets/omok/v1_ready.webp" data-ztitle="오목장 · 대국 준비" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_ready.webp" width="780" height="1759" alt="오목장 대국 준비 화면" loading="lazy"></div></div></div><div class="cap"><b>대국 준비</b></div></div><div class="screen-card" data-zoom="assets/omok/v1_play.webp" data-ztitle="오목장 · 관전" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_play.webp" width="780" height="1759" alt="오목장 관전 화면" loading="lazy"></div></div></div><div class="cap"><b>관전</b></div></div>
+        </div>
+      </div>
+
+      <div class="om-v reveal">
+        <div class="om-txt">
+          <span class="om-tag en">버전 2 · 출시 후 개선</span>
+          <h3>잘못 누르지 않고, 헷갈리지 않게</h3>
+          <p>출시 후 들어온 의견을 정리해 바로 불편한 곳부터 고쳤습니다.</p>
+          <ul class="om-list">
+            <li><b>착수하기 버튼</b>자리를 누르면 미리보기 돌이 놓이고, 버튼을 눌러야 둡니다.</li>
+            <li><b>걸기 시트</b>양쪽 비율을 돌 10개로 보여 주고, 예상으로 받을 알을 미리 계산해 줍니다.</li>
+            <li><b>랭커 칭호</b>이번 달 1·2·3위에게 칭호를 달아 채팅과 랭킹에서 알아보게 했습니다.</li>
+          </ul>
+          <div class="om-assets">
+            <figure><img src="assets/omok/i_place.webp" alt="" loading="lazy"><figcaption>착수하기</figcaption></figure>
+            <figure><img src="assets/omok/i_open.webp" alt="" loading="lazy"><figcaption>대국신청</figcaption></figure>
+            <figure><img src="assets/omok/i_close.webp" alt="" loading="lazy"><figcaption>그만두기</figcaption></figure>
+            <figure><img src="assets/omok/i_king.webp" alt="" loading="lazy"><figcaption>1위 칭호</figcaption></figure>
+            <figure><img src="assets/omok/i_master.webp" alt="" loading="lazy"><figcaption>2위 칭호</figcaption></figure>
+            <figure><img src="assets/omok/i_hidden.webp" alt="" loading="lazy"><figcaption>3위 칭호</figcaption></figure>
+          </div>
+        </div>
+        <div class="om-shots">
+          <div class="screen-card" data-zoom="assets/omok/v2_place.webp" data-ztitle="오목장 · 착수 확인" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_place.webp" width="780" height="1759" alt="오목장 착수 확인 화면" loading="lazy"></div></div></div><div class="cap"><b>착수 확인</b></div></div><div class="screen-card" data-zoom="assets/omok/v2_bet.webp" data-ztitle="오목장 · 걸기 시트" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_bet.webp" width="780" height="1759" alt="오목장 걸기 시트 화면" loading="lazy"></div></div></div><div class="cap"><b>걸기 시트</b></div></div><div class="screen-card" data-zoom="assets/omok/v2_rank.webp" data-ztitle="오목장 · 랭킹과 칭호" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_rank.webp" width="780" height="1759" alt="오목장 랭킹과 칭호 화면" loading="lazy"></div></div></div><div class="cap"><b>랭킹과 칭호</b></div></div>
+        </div>
+      </div>
+
+      <div class="om-v reveal">
+        <div class="om-txt">
+          <span class="om-tag en">레이드 · 도장깨기</span>
+          <h3>낮에는 다 같이 AI에 도전</h3>
+          <p>새벽 2시부터 저녁 6시까지 AI 상대 15단계를 모두가 이어서 깹니다. 저녁에는 원래의 사람 대결로 돌아갑니다. 화면은 새로 바꾼 개편 디자인입니다.</p>
+          <ul class="om-list">
+            <li><b>진행 바</b>오늘 깬 단계와 보스까지 남은 단계를 항상 위에 둡니다.</li>
+            <li><b>도전 보상</b>져도 10수 이상 두면 알을 받아, 알이 없는 사람도 다시 시작합니다.</li>
+            <li><b>팀 공동 보상</b>저녁 6시에 함께 깬 단계만큼 참여한 모두가 받습니다.</li>
+          </ul>
+          <div class="om-assets round">
+            <figure><img src="assets/omok/ai1.webp" alt="" loading="lazy"><figcaption>입문<br>1–5단계</figcaption></figure>
+            <figure><img src="assets/omok/ai2.webp" alt="" loading="lazy"><figcaption>중급<br>6–10단계</figcaption></figure>
+            <figure><img src="assets/omok/ai3.webp" alt="" loading="lazy"><figcaption>보스<br>11–15단계</figcaption></figure>
+          </div>
+        </div>
+        <div class="om-shots">
+          <div class="screen-card" data-zoom="assets/omok/r_wait_new.webp" data-ztitle="오목장 · 도전 대기" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_wait_new.webp" width="780" height="1759" alt="오목장 도전 대기 화면" loading="lazy"></div></div></div><div class="cap"><b>도전 대기</b></div></div><div class="screen-card" data-zoom="assets/omok/r_boss_new.webp" data-ztitle="오목장 · 마지막 단계" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_boss_new.webp" width="780" height="1759" alt="오목장 마지막 단계 화면" loading="lazy"></div></div></div><div class="cap"><b>마지막 단계</b></div></div><div class="screen-card" data-zoom="assets/omok/r_team_new.webp" data-ztitle="오목장 · 팀 공동 보상" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_team_new.webp" width="780" height="1759" alt="오목장 팀 공동 보상 화면" loading="lazy"></div></div></div><div class="cap"><b>팀 공동 보상</b></div></div>
+        </div>
+      </div>
+
+      <div class="om-v reveal" style="display:block">
+        <div class="om-cmp">
+          <div>
+            <div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen" id="omCmp">
+              <img id="omOld" src="assets/omok/r_wait_old.webp" alt="기존 디자인: 나무색 바탕과 둥근 카드" loading="lazy" draggable="false">
+              <img id="omNew" src="assets/omok/r_wait_new.webp" alt="개편 디자인: 남색 사선 바탕과 라임색 강조" loading="lazy" draggable="false">
+              <span class="om-bar"></span>
+              <input class="om-range" id="omRange" type="range" min="0" max="100" value="50" aria-label="기존 디자인과 개편 디자인 비교">
+            </div></div></div>
+            <div class="om-ends"><span>← 기존</span><span>개편 →</span></div>
+          </div>
+          <div class="om-txt" style="position:static">
+            <span class="om-tag en">디자인 개편 · 시안</span>
+            <h3>나무색 게임 화면을<br>앱의 새 스타일로</h3>
+            <p>앱 전체 개편 방향에 맞춰 오목장도 다시 그렸습니다. 위치와 글은 그대로 두고 색과 모양만 바꿔, 쓰던 사람이 다시 배우지 않아도 됩니다. 휴대폰 화면을 좌우로 밀어 비교할 수 있습니다.</p>
+            <ul class="om-list">
+              <li><b>색</b>나무 갈색을 남색 두 톤으로 바꾸고, 지금 봐야 할 곳에만 라임색을 썼습니다.</li>
+              <li><b>모양</b>둥근 카드를 각진 면과 사선으로 바꿔 스포츠 앱의 속도감을 맞췄습니다.</li>
+              <li><b>남긴 것</b>바둑판과 돌, 대국신청 통은 그대로 두어 오목의 느낌을 지켰습니다.</li>
+            </ul>
+            <div class="om-tabs" id="omTabs" style="margin:28px 0 0">
+              <button type="button" data-om="wait" aria-pressed="true">도전 대기</button>
+              <button type="button" data-om="ai" aria-pressed="false">대국 중</button>
+              <button type="button" data-om="clear" aria-pressed="false">성공 결과</button>
+            </div>
+            <div class="om-pair">
+              <div class="screen-card" data-zoom="assets/omok/r_welcome_new.webp" data-ztitle="오목장 · 첫 입장 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_welcome_new.webp" width="780" height="1759" alt="오목장 첫 입장 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장 · 개편</b></div></div><div class="screen-card" data-zoom="assets/omok/r_hist_new.webp" data-ztitle="오목장 · 알 내역 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_hist_new.webp" width="780" height="1759" alt="오목장 알 내역 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>알 내역 · 개편</b></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<script>
+(()=>{
+  const c=document.getElementById('omCmp'),r=document.getElementById('omRange'),o=document.getElementById('omOld'),n=document.getElementById('omNew');
+  const set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
+  document.getElementById('omTabs').onclick=e=>{const b=e.target.closest('[data-om]');if(!b)return;
+    document.querySelectorAll('#omTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    o.src='assets/omok/r_'+b.dataset.om+'_old.webp';n.src='assets/omok/r_'+b.dataset.om+'_new.webp';r.value=50;set()};
+})();
+</script>
+  </section>
+
   <!-- ===================================================================
        SECTION 01 — DARK MODE DESIGN SYSTEM & LIVE COMPONENT PLAYGROUND
        =================================================================== -->
   <section id="design-system" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 01 ) &nbsp;실무 · 앱 다크모드</div>
+        <div class="sec-kicker en">( 02 ) &nbsp;실무 · 앱 다크모드</div>
         <h2 class="sec-h2">앱 다크모드<br>디자인.</h2>
       </div>
       <p class="sec-desc">
@@ -1197,166 +1376,6 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
       </div>
     </details>
-  </section>
-
-  <!-- ===== 02 OMOK (V1 → V2 → RAID → RENEWAL) ===== -->
-  <section id="omok" class="section">
-<style>
-.om-v{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:56px;padding:64px 0;border-top:1px solid var(--line);align-items:start}
-.om-v:first-of-type{border-top:0;padding-top:0}
-.om-txt{position:sticky;top:110px}
-.om-tag{display:block;font-size:12px;letter-spacing:.06em;color:var(--sub);margin-bottom:14px}
-.om-txt h3{margin:0 0 16px;font-size:clamp(22px,2.2vw,30px);font-weight:600;line-height:1.3;letter-spacing:-.03em;color:#fff;word-break:keep-all}
-.om-txt p{margin:0;font-size:15px;line-height:1.78;color:var(--ink2);word-break:keep-all}
-.om-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
-.om-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--ink2);word-break:keep-all}
-.om-list b{display:block;color:#fff;font-weight:600;font-size:14.5px}
-.om-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.om-shots .iphone-screen,.om-cmp .iphone-screen{aspect-ratio:360/812;background:#fff}
-.om-shots .iphone-island,.om-cmp .iphone-island{display:none}
-.om-assets{display:flex;flex-wrap:wrap;gap:16px 12px;margin-top:28px;max-width:290px}
-.om-assets figure{margin:0;width:84px;text-align:center}
-.om-assets img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 8px}
-.om-assets.round img{border-radius:50%;object-fit:cover}
-.om-assets figcaption{font-size:11.5px;color:var(--sub);line-height:1.4}
-.om-cmp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
-.om-cmp .iphone-screen{touch-action:pan-y}
-.om-cmp .iphone-screen>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-#omNew{clip-path:inset(0 0 0 var(--x,50%))}
-.om-bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none;z-index:3}
-.om-bar::after{content:"↔";position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:17px}
-.om-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;touch-action:pan-y}
-.om-cmp .iphone-screen:focus-within{outline:2px solid var(--accent);outline-offset:3px}
-.om-ends{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--ink2)}
-.om-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.om-tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line-strong);background:none;color:var(--ink2);border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
-.om-tabs button[aria-pressed=true]{background:#fff;color:#0b0b0c;border-color:#fff}
-.om-pair{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:24px;margin-top:36px}
-@media (max-width:1080px){.om-v{grid-template-columns:1fr;gap:32px;padding:48px 0}.om-txt{position:static}.om-cmp{gap:32px}}
-@media (max-width:760px){
-  .om-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none}
-  .om-shots::-webkit-scrollbar{display:none}
-  .om-shots .screen-card{flex:0 0 66%;max-width:260px;scroll-snap-align:center}
-  .om-cmp{grid-template-columns:1fr}.om-cmp>div:first-child{max-width:320px;width:100%;margin:0 auto}
-}
-</style>
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">( 02 ) &nbsp;실무 · 앱 미니게임</div>
-        <h2 class="sec-h2">오목장.</h2>
-      </div>
-      <p class="sec-desc">스포츠 커뮤니티 앱 안에서 한 판을 다 같이 보는 실시간 오목입니다. 두 사람이 두는 동안 나머지는 채팅하고, 게임 전용 재화 ‘알’로 이길 쪽을 고릅니다. 첫 출시부터 레이드, 디자인 개편 시안까지 이어서 맡고 있습니다.<br><span style="color:var(--sub);font-size:13px">* 알은 사거나 다른 재화로 바꿀 수 없습니다. 화면 속 닉네임은 가렸습니다.</span></p>
-    </div>
-
-    <div class="case-row reveal">
-      <div class="case-step"><span class="k">01 문제 정의</span><p>출시하고 보니 손가락이 빗나가 엉뚱한 자리에 두는 일이 생겼고, 규칙을 몰라 헤매는 사람이 있었습니다. 알이 떨어지면 할 일도 없었습니다.</p></div>
-      <div class="case-step"><span class="k">02 판단</span><p>두 단계로 나눠 풀었습니다. 버전 2에서는 실수와 헷갈림을 줄이고, 레이드에서는 상대를 기다리지 않아도 알을 모을 수 있게 했습니다.</p></div>
-      <div class="case-step"><span class="k">03 진행</span><p>버전 1을 2026년 12월에 출시했고, 버전 2와 레이드도 이어서 출시했습니다. 앱 개편에 맞춘 새 디자인은 시안 단계입니다.</p></div>
-    </div>
-
-    <div id="omokShots">
-      <div class="om-v reveal">
-        <div class="om-txt">
-          <span class="om-tag en">버전 1 · 출시</span>
-          <h3>보는 사람도 함께하는 한 판</h3>
-          <p>판, 두 대국자, 채팅을 한 화면에 모았습니다. 앉고, 준비하고, 두고, 다음 사람이 이어받는 흐름이 화면을 옮기지 않고 이어집니다.</p>
-          <ul class="om-list">
-            <li><b>첫 입장 안내</b>받는 알과 쓰는 방법을 세 줄로 알려 줍니다.</li>
-            <li><b>준비 카드</b>남은 15초를 버튼 안의 막대로 보여 줍니다.</li>
-            <li><b>관전과 채팅</b>판 아래에 채팅을 붙여 경기를 보면서 이야기합니다.</li>
-          </ul>
-        </div>
-        <div class="om-shots">
-          <div class="screen-card" data-zoom="assets/omok/v1_welcome.webp" data-ztitle="오목장 · 첫 입장" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_welcome.webp" width="780" height="1759" alt="오목장 첫 입장 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장</b></div></div><div class="screen-card" data-zoom="assets/omok/v1_ready.webp" data-ztitle="오목장 · 대국 준비" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_ready.webp" width="780" height="1759" alt="오목장 대국 준비 화면" loading="lazy"></div></div></div><div class="cap"><b>대국 준비</b></div></div><div class="screen-card" data-zoom="assets/omok/v1_play.webp" data-ztitle="오목장 · 관전" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_play.webp" width="780" height="1759" alt="오목장 관전 화면" loading="lazy"></div></div></div><div class="cap"><b>관전</b></div></div>
-        </div>
-      </div>
-
-      <div class="om-v reveal">
-        <div class="om-txt">
-          <span class="om-tag en">버전 2 · 출시 후 개선</span>
-          <h3>잘못 누르지 않고, 헷갈리지 않게</h3>
-          <p>출시 후 들어온 의견을 정리해 바로 불편한 곳부터 고쳤습니다.</p>
-          <ul class="om-list">
-            <li><b>착수하기 버튼</b>자리를 누르면 미리보기 돌이 놓이고, 버튼을 눌러야 둡니다.</li>
-            <li><b>걸기 시트</b>양쪽 비율을 돌 10개로 보여 주고, 예상으로 받을 알을 미리 계산해 줍니다.</li>
-            <li><b>랭커 칭호</b>이번 달 1·2·3위에게 칭호를 달아 채팅과 랭킹에서 알아보게 했습니다.</li>
-          </ul>
-          <div class="om-assets">
-            <figure><img src="assets/omok/i_place.webp" alt="" loading="lazy"><figcaption>착수하기</figcaption></figure>
-            <figure><img src="assets/omok/i_open.webp" alt="" loading="lazy"><figcaption>대국신청</figcaption></figure>
-            <figure><img src="assets/omok/i_close.webp" alt="" loading="lazy"><figcaption>그만두기</figcaption></figure>
-            <figure><img src="assets/omok/i_king.webp" alt="" loading="lazy"><figcaption>1위 칭호</figcaption></figure>
-            <figure><img src="assets/omok/i_master.webp" alt="" loading="lazy"><figcaption>2위 칭호</figcaption></figure>
-            <figure><img src="assets/omok/i_hidden.webp" alt="" loading="lazy"><figcaption>3위 칭호</figcaption></figure>
-          </div>
-        </div>
-        <div class="om-shots">
-          <div class="screen-card" data-zoom="assets/omok/v2_place.webp" data-ztitle="오목장 · 착수 확인" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_place.webp" width="780" height="1759" alt="오목장 착수 확인 화면" loading="lazy"></div></div></div><div class="cap"><b>착수 확인</b></div></div><div class="screen-card" data-zoom="assets/omok/v2_bet.webp" data-ztitle="오목장 · 걸기 시트" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_bet.webp" width="780" height="1759" alt="오목장 걸기 시트 화면" loading="lazy"></div></div></div><div class="cap"><b>걸기 시트</b></div></div><div class="screen-card" data-zoom="assets/omok/v2_rank.webp" data-ztitle="오목장 · 랭킹과 칭호" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_rank.webp" width="780" height="1759" alt="오목장 랭킹과 칭호 화면" loading="lazy"></div></div></div><div class="cap"><b>랭킹과 칭호</b></div></div>
-        </div>
-      </div>
-
-      <div class="om-v reveal">
-        <div class="om-txt">
-          <span class="om-tag en">레이드 · 도장깨기</span>
-          <h3>낮에는 다 같이 AI에 도전</h3>
-          <p>새벽 2시부터 저녁 6시까지 AI 상대 15단계를 모두가 이어서 깹니다. 저녁에는 원래의 사람 대결로 돌아갑니다. 화면은 새로 바꾼 개편 디자인입니다.</p>
-          <ul class="om-list">
-            <li><b>진행 바</b>오늘 깬 단계와 보스까지 남은 단계를 항상 위에 둡니다.</li>
-            <li><b>도전 보상</b>져도 10수 이상 두면 알을 받아, 알이 없는 사람도 다시 시작합니다.</li>
-            <li><b>팀 공동 보상</b>저녁 6시에 함께 깬 단계만큼 참여한 모두가 받습니다.</li>
-          </ul>
-          <div class="om-assets round">
-            <figure><img src="assets/omok/ai1.webp" alt="" loading="lazy"><figcaption>입문<br>1–5단계</figcaption></figure>
-            <figure><img src="assets/omok/ai2.webp" alt="" loading="lazy"><figcaption>중급<br>6–10단계</figcaption></figure>
-            <figure><img src="assets/omok/ai3.webp" alt="" loading="lazy"><figcaption>보스<br>11–15단계</figcaption></figure>
-          </div>
-        </div>
-        <div class="om-shots">
-          <div class="screen-card" data-zoom="assets/omok/r_wait_new.webp" data-ztitle="오목장 · 도전 대기" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_wait_new.webp" width="780" height="1759" alt="오목장 도전 대기 화면" loading="lazy"></div></div></div><div class="cap"><b>도전 대기</b></div></div><div class="screen-card" data-zoom="assets/omok/r_boss_new.webp" data-ztitle="오목장 · 마지막 단계" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_boss_new.webp" width="780" height="1759" alt="오목장 마지막 단계 화면" loading="lazy"></div></div></div><div class="cap"><b>마지막 단계</b></div></div><div class="screen-card" data-zoom="assets/omok/r_team_new.webp" data-ztitle="오목장 · 팀 공동 보상" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_team_new.webp" width="780" height="1759" alt="오목장 팀 공동 보상 화면" loading="lazy"></div></div></div><div class="cap"><b>팀 공동 보상</b></div></div>
-        </div>
-      </div>
-
-      <div class="om-v reveal" style="display:block">
-        <div class="om-cmp">
-          <div>
-            <div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen" id="omCmp">
-              <img id="omOld" src="assets/omok/r_wait_old.webp" alt="기존 디자인: 나무색 바탕과 둥근 카드" loading="lazy" draggable="false">
-              <img id="omNew" src="assets/omok/r_wait_new.webp" alt="개편 디자인: 남색 사선 바탕과 라임색 강조" loading="lazy" draggable="false">
-              <span class="om-bar"></span>
-              <input class="om-range" id="omRange" type="range" min="0" max="100" value="50" aria-label="기존 디자인과 개편 디자인 비교">
-            </div></div></div>
-            <div class="om-ends"><span>← 기존</span><span>개편 →</span></div>
-          </div>
-          <div class="om-txt" style="position:static">
-            <span class="om-tag en">디자인 개편 · 시안</span>
-            <h3>나무색 게임 화면을<br>앱의 새 스타일로</h3>
-            <p>앱 전체 개편 방향에 맞춰 오목장도 다시 그렸습니다. 위치와 글은 그대로 두고 색과 모양만 바꿔, 쓰던 사람이 다시 배우지 않아도 됩니다. 휴대폰 화면을 좌우로 밀어 비교할 수 있습니다.</p>
-            <ul class="om-list">
-              <li><b>색</b>나무 갈색을 남색 두 톤으로 바꾸고, 지금 봐야 할 곳에만 라임색을 썼습니다.</li>
-              <li><b>모양</b>둥근 카드를 각진 면과 사선으로 바꿔 스포츠 앱의 속도감을 맞췄습니다.</li>
-              <li><b>남긴 것</b>바둑판과 돌, 대국신청 통은 그대로 두어 오목의 느낌을 지켰습니다.</li>
-            </ul>
-            <div class="om-tabs" id="omTabs" style="margin:28px 0 0">
-              <button type="button" data-om="wait" aria-pressed="true">도전 대기</button>
-              <button type="button" data-om="ai" aria-pressed="false">대국 중</button>
-              <button type="button" data-om="clear" aria-pressed="false">성공 결과</button>
-            </div>
-            <div class="om-pair">
-              <div class="screen-card" data-zoom="assets/omok/r_welcome_new.webp" data-ztitle="오목장 · 첫 입장 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_welcome_new.webp" width="780" height="1759" alt="오목장 첫 입장 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장 · 개편</b></div></div><div class="screen-card" data-zoom="assets/omok/r_hist_new.webp" data-ztitle="오목장 · 알 내역 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_hist_new.webp" width="780" height="1759" alt="오목장 알 내역 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>알 내역 · 개편</b></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-<script>
-(()=>{
-  const c=document.getElementById('omCmp'),r=document.getElementById('omRange'),o=document.getElementById('omOld'),n=document.getElementById('omNew');
-  const set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
-  document.getElementById('omTabs').onclick=e=>{const b=e.target.closest('[data-om]');if(!b)return;
-    document.querySelectorAll('#omTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    o.src='assets/omok/r_'+b.dataset.om+'_old.webp';n.src='assets/omok/r_'+b.dataset.om+'_new.webp';r.value=50;set()};
-})();
-</script>
   </section>
 
   <!-- ===== 03 EVENT ===== -->
@@ -1644,13 +1663,13 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
 
 <!-- Magnetic Floating Cinema Preview (Selected Works) -->
 <div class="float-preview" id="floatPreview" aria-hidden="true">
-  <div class="fp-item on"><img src="assets/thumbs/dark.webp" alt=""></div>
-  <div class="fp-item"><img src="assets/thumbs/omok.webp" alt=""></div>
+  <div class="fp-item on"><img src="assets/thumbs/omok.webp" alt=""></div>
+  <div class="fp-item"><img src="assets/thumbs/dark.webp" alt=""></div>
   <div class="fp-item"><img src="assets/thumbs/event.webp" alt=""></div>
   <div class="fp-item"><img src="assets/thumbs/web.webp" alt=""></div>
   <div class="fp-item">
     <video autoplay muted loop playsinline poster="assets/ai/promo_h_poster.webp">
-      <source src="assets/ai/promo_h.mp4" type="video/mp4">
+      <source src="assets/ai/hero_h.mp4" type="video/mp4">
     </video>
   </div>
   <div class="fp-item"><img src="assets/thumbs/personal.webp" alt=""></div>
@@ -1662,7 +1681,11 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     <div class="foot-top" id="contact">
       <div>
         <div class="foot-big">함께 일하는<br>디자인을 합니다.</div>
-        <a class="foot-mail" href="mailto:byeju96@gmail.com">byeju96@gmail.com</a>
+        <p class="foot-note">함께 만들고 싶은 서비스가 있다면 메일로 편하게 알려 주세요.</p>
+        <div class="foot-act">
+          <a class="foot-mail" href="mailto:byeju96@gmail.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EC%B0%A8%EC%98%88%EC%A3%BC%20%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88%EB%8B%98%EA%BB%98">byeju96@gmail.com</a>
+          <button type="button" class="btn-outline" id="copyMail" aria-live="polite">메일 주소 복사</button>
+        </div>
       </div>
       <a href="#top" class="btn-outline en">BACK TO TOP ↑</a>
     </div>
@@ -1671,8 +1694,8 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <span class="nc-k">( 페이지 )</span>
         <a href="#about">소개</a>
         <a href="#works">작업</a>
-        <a href="#design-system">다크모드</a>
         <a href="#omok">오목장</a>
+        <a href="#design-system">다크모드</a>
         <a href="#christmas">이벤트</a>
         <a href="#lawfirm">웹사이트</a>
         <a href="#ai-build">AI 구현</a>
@@ -1800,6 +1823,13 @@ setTimeout(checkReveals, 250);
     requestAnimationFrame(loop);
   })();
 })();
+
+// Copy mail address
+$('copyMail').addEventListener('click', async e => {
+  const b = e.currentTarget, m = 'byeju96@gmail.com';
+  try{ await navigator.clipboard.writeText(m); b.textContent = '복사했습니다'; }catch(_){ b.textContent = m; }
+  setTimeout(() => b.textContent = '메일 주소 복사', 2200);
+});
 
 // Hero Showreel Switcher + Click to AI Video Section
 (function(){
