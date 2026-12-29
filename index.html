@@ -69,18 +69,6 @@ body::after{
 }
 
 /* Smooth Studio Follower Cursor (Desktop pointer only) */
-.cursor{
-  position:fixed;left:0;top:0;z-index:950;pointer-events:none;
-  width:10px;height:10px;border-radius:999px;background:#fff;mix-blend-mode:difference;
-  transform:translate(-50%,-50%);
-  transition:width .32s var(--ease),height .32s var(--ease),background .25s,opacity .25s;
-  display:grid;place-items:center;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#040405;opacity:0;
-}
-.cursor.show{opacity:1}
-.cursor.big{width:76px;height:76px;mix-blend-mode:normal;background:#f6f6f4;color:#040405}
-.cursor span{opacity:0;transition:opacity .18s}
-.cursor.big span{opacity:1}
-@media (hover:none),(max-width:1024px){.cursor{display:none!important}}
 
 /* =====================================================================
    HEADER — KINETIC STUDIO MINIMAL STICKY BAR
@@ -201,50 +189,22 @@ body::after{
 .hero-jump:hover{color:#fff;border-color:#fff;gap:13px}
 
 p{text-wrap:pretty}
-/* Floating Live Showreel Window */
-.hero-reel-wrap{
-  position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#0d0e12;
-  will-change:transform;transition:transform .45s var(--ease);
+/* Hero work screens (still) */
+.hero-shots{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 36px 0;
+  aspect-ratio:16/12;overflow:hidden;background:#101219;border:1px solid var(--line);
 }
-.hero-reel-wrap::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(4,4,5,.05) 0%,rgba(4,4,5,0) 55%,rgba(4,4,5,.62) 100%);
-  border:1px solid rgba(255,255,255,.10);
-}
-.reel-vid{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transition:opacity .7s var(--ease);pointer-events:none;
-}
-.reel-vid.on{opacity:1}
-.reel-hud{
-  position:absolute;left:18px;right:18px;bottom:16px;z-index:3;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.88);
-}
-.live-dot{display:inline-flex;align-items:center;gap:7px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.live-dot i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.reel-switch{display:inline-flex;gap:6px}
-.reel-sw{
-  padding:4px 9px;border-radius:999px;font-size:10.5px;letter-spacing:.08em;
-  background:rgba(4,4,5,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.72);
-  transition:background .2s,color .2s,border-color .2s;
-}
-.reel-sw:hover{color:#fff;border-color:rgba(255,255,255,.5)}
-.reel-sw.on{background:#f6f6f4;color:#040405;border-color:#f6f6f4;font-weight:700}
+.hero-shots a{display:block;align-self:start;border-radius:22px;overflow:hidden;border:3px solid #2b2e37;background:#fff}
+.hero-shots a:nth-child(2){margin-top:44px}
+.hero-shots a:nth-child(3){background:#1C202C}
+.hero-shots img{display:block;width:100%;height:auto;aspect-ratio:360/812;object-fit:cover}
+.hero-shots a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* Kinetic Metric Marquee Strip */
-.marquee{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:20px 0;overflow:hidden;white-space:nowrap;width:100vw;margin-left:calc(-50vw + 50%);
-}
-.marquee-track{
-  display:inline-flex;align-items:center;gap:56px;
-  animation:marq 30s linear infinite;
-}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Key metrics (still) */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.marquee-track{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px}
+@media (max-width:900px){.marquee-track{grid-template-columns:repeat(2,minmax(0,1fr))}.marquee .mq-item{flex-direction:column;gap:4px}}
+@media (max-width:640px){.hero-shots{gap:10px;padding:20px 16px 0}.hero-shots a{border-width:2px;border-radius:14px}.hero-shots a:nth-child(2){margin-top:24px}}
 .mq-item{display:inline-flex;align-items:baseline;gap:12px}
 .mq-item b{
   font-family:'Plus Jakarta Sans','Pretendard Variable',sans-serif;
@@ -628,13 +588,10 @@ p{text-wrap:pretty}
 .sd-steps b{font-size:12.5px;color:var(--sub);font-weight:500}
 .sd-steps span{font-size:13.5px;color:var(--ink2)}
 
-.vd-main{margin:28px 0 0}
-.vd-main video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line)}
-.vd-main figcaption{margin-top:10px;font-size:13px;color:var(--sub)}
-.vd-row{display:grid;grid-template-columns:.566fr 1.778fr;gap:20px;margin-top:22px}
+.vd-row{display:grid;grid-template-columns:1.778fr 1.778fr .566fr;gap:20px;margin-top:28px}
 .vd-row figure{margin:0;min-width:0}
 .vd-row video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line)}
-.vd-row figure:first-child video{aspect-ratio:960/1696}
+.vd-row .v video{aspect-ratio:960/1696}
 .vd-row figcaption{margin-top:10px;font-size:13px;color:var(--sub)}
 
 .ai-list{margin:24px 0 0}
@@ -848,9 +805,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
   .section{padding:80px 0}
   .webev-law{grid-template-columns:1fr}
   .vd-row{grid-template-columns:1fr}
-  .vd-row figure:first-child{order:2}
-  .vd-row figure:first-child video{max-width:300px;margin:0 auto}
-  .vd-row figure:first-child figcaption{text-align:center}
+  .vd-row .v video{max-width:220px}
   .ai-list div{grid-template-columns:1fr;gap:6px}
   .sd-top .sd-hero{order:-1}
   .sd-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -895,14 +850,12 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .cursor{display:none!important}
 }
 </style>
 </head>
 <body>
 
 <div class="scroll-bar" id="scrollBar"></div>
-<div class="cursor en" id="cursor"><span id="cursorLbl">VIEW ↗</span></div>
 
 <!-- STUDIO HEADER -->
 <header class="header" id="header">
@@ -946,33 +899,19 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
       </div>
 
-      <div class="hero-reel-wrap" id="heroReel" data-cursor="PLAY ↗">
-        <video class="reel-vid on" data-reel="0" autoplay muted loop playsinline poster="assets/ai/hero_main_poster.webp">
-          <source src="assets/ai/hero_main.mp4" type="video/mp4">
-        </video>
-        <video class="reel-vid" data-reel="1" muted loop playsinline preload="none" poster="assets/ai/promo_h_poster.webp">
-          <source src="assets/ai/hero_h.mp4" type="video/mp4">
-        </video>
-        <div class="reel-hud en">
-          <span class="live-dot"><i></i>SHOWREEL · 2026</span>
-          <div class="reel-switch" id="reelSwitch">
-            <button type="button" class="reel-sw on" data-r="0">01</button>
-            <button type="button" class="reel-sw" data-r="1">02</button>
-          </div>
-        </div>
+      <div class="hero-shots">
+        <a href="#omok"><img src="assets/omok/v2_place.webp" alt="오목장 버전 2 착수 확인 화면" fetchpriority="high"></a>
+        <a href="#omok"><img src="assets/omok/r_wait_new.webp" alt="오목장 레이드 도전 대기 화면, 개편 디자인"></a>
+        <a href="#design-system"><img src="assets/darkmode/app_home_dark.webp" alt="앱 다크모드 홈 화면"></a>
       </div>
     </div>
 
     <div class="marquee" aria-label="주요 지표">
       <div class="marquee-track">
-        <span class="mq-item"><b>13개</b><span>다크모드 페이지</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>3번</b><span>오목장 출시 · 버전 1, 2, 레이드</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>86%</b><span>과업 성공률 · 모니모</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>93%</b><span>사용 의향 · KBO</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>13개</b><span>다크모드 페이지</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>3번</b><span>오목장 출시 · 버전 1, 2, 레이드</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>86%</b><span>과업 성공률 · 모니모</span></span><span class="mq-sep">/</span>
-        <span class="mq-item"><b>93%</b><span>사용 의향 · KBO</span></span><span class="mq-sep">/</span>
+        <span class="mq-item"><b>13개</b><span>다크모드 페이지</span></span>
+        <span class="mq-item"><b>3번</b><span>오목장 출시 · 버전 1, 2, 레이드</span></span>
+        <span class="mq-item"><b>86%</b><span>과업 성공률 · 모니모</span></span>
+        <span class="mq-item"><b>93%</b><span>사용 의향 · KBO</span></span>
       </div>
     </div>
   </section>
@@ -1011,7 +950,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
 
     <div class="k-list" id="worksGrid">
-      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#omok" data-p="0" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#omok" data-p="0">
         <span class="k-num">01</span>
         <h3 class="k-title">오목장</h3>
         <div class="k-desc">
@@ -1022,7 +961,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/omok.webp" alt="오목장 화면 3개"></div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#design-system" data-p="1" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#design-system" data-p="1">
         <span class="k-num">02</span>
         <h3 class="k-title">앱 다크모드 디자인</h3>
         <div class="k-desc">
@@ -1033,7 +972,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/dark.webp" alt="다크모드 앱 화면"></div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#christmas" data-p="2" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#christmas" data-p="2">
         <span class="k-num">03</span>
         <h3 class="k-title">크리스마스 출석 이벤트</h3>
         <div class="k-desc">
@@ -1044,7 +983,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/event.webp" alt="크리스마스 출석 이벤트"></div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#lawfirm" data-p="3" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#lawfirm" data-p="3">
         <span class="k-num">04</span>
         <h3 class="k-title">법률사무소 웹사이트 리뉴얼</h3>
         <div class="k-desc">
@@ -1055,7 +994,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/web.webp" alt="법률사무소 웹사이트"></div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="ai" data-jump="#ai-build" data-p="4" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="ai" data-jump="#ai-build" data-p="4">
         <span class="k-num">05</span>
         <h3 class="k-title">AI로 직접 구현</h3>
         <div class="k-desc">
@@ -1064,11 +1003,11 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
         <span class="k-arr">↗</span>
         <div class="k-inline">
-          <video class="lazy-vid" muted loop playsinline preload="none" poster="assets/ai/hero_main_poster.webp" data-src="assets/ai/hero_main.mp4"></video>
+          <img src="assets/ai/hero_main_poster.webp" alt="" loading="lazy">
         </div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="personal" data-jump="#personal" data-p="5" data-cursor="VIEW ↗">
+      <article class="k-row" tabindex="0" role="link" data-wcat="personal" data-jump="#personal" data-p="5">
         <span class="k-num">06</span>
         <h3 class="k-title">모니모 · KBO · 캐논</h3>
         <div class="k-desc">
@@ -1154,7 +1093,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           </ul>
         </div>
         <div class="om-shots">
-          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_welcome.webp" data-ztitle="오목장 · 첫 입장" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_welcome.webp" width="780" height="1759" alt="오목장 첫 입장 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_ready.webp" data-ztitle="오목장 · 대국 준비" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_ready.webp" width="780" height="1759" alt="오목장 대국 준비 화면" loading="lazy"></div></div></div><div class="cap"><b>대국 준비</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_play.webp" data-ztitle="오목장 · 관전" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_play.webp" width="780" height="1759" alt="오목장 관전 화면" loading="lazy"></div></div></div><div class="cap"><b>관전</b></div></div>
+          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_welcome.webp" data-ztitle="오목장 · 첫 입장"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_welcome.webp" width="780" height="1759" alt="오목장 첫 입장 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_ready.webp" data-ztitle="오목장 · 대국 준비"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_ready.webp" width="780" height="1759" alt="오목장 대국 준비 화면" loading="lazy"></div></div></div><div class="cap"><b>대국 준비</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v1_play.webp" data-ztitle="오목장 · 관전"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v1_play.webp" width="780" height="1759" alt="오목장 관전 화면" loading="lazy"></div></div></div><div class="cap"><b>관전</b></div></div>
         </div>
       </div>
 
@@ -1178,7 +1117,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           </div>
         </div>
         <div class="om-shots">
-          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_place.webp" data-ztitle="오목장 · 착수 확인" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_place.webp" width="780" height="1759" alt="오목장 착수 확인 화면" loading="lazy"></div></div></div><div class="cap"><b>착수 확인</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_bet.webp" data-ztitle="오목장 · 걸기 시트" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_bet.webp" width="780" height="1759" alt="오목장 걸기 시트 화면" loading="lazy"></div></div></div><div class="cap"><b>걸기 시트</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_rank.webp" data-ztitle="오목장 · 랭킹과 칭호" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_rank.webp" width="780" height="1759" alt="오목장 랭킹과 칭호 화면" loading="lazy"></div></div></div><div class="cap"><b>랭킹과 칭호</b></div></div>
+          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_place.webp" data-ztitle="오목장 · 착수 확인"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_place.webp" width="780" height="1759" alt="오목장 착수 확인 화면" loading="lazy"></div></div></div><div class="cap"><b>착수 확인</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_bet.webp" data-ztitle="오목장 · 걸기 시트"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_bet.webp" width="780" height="1759" alt="오목장 걸기 시트 화면" loading="lazy"></div></div></div><div class="cap"><b>걸기 시트</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/v2_rank.webp" data-ztitle="오목장 · 랭킹과 칭호"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/v2_rank.webp" width="780" height="1759" alt="오목장 랭킹과 칭호 화면" loading="lazy"></div></div></div><div class="cap"><b>랭킹과 칭호</b></div></div>
         </div>
       </div>
 
@@ -1199,7 +1138,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           </div>
         </div>
         <div class="om-shots">
-          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_wait_new.webp" data-ztitle="오목장 · 도전 대기" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_wait_new.webp" width="780" height="1759" alt="오목장 도전 대기 화면" loading="lazy"></div></div></div><div class="cap"><b>도전 대기</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_boss_new.webp" data-ztitle="오목장 · 마지막 단계" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_boss_new.webp" width="780" height="1759" alt="오목장 마지막 단계 화면" loading="lazy"></div></div></div><div class="cap"><b>마지막 단계</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_team_new.webp" data-ztitle="오목장 · 팀 공동 보상" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_team_new.webp" width="780" height="1759" alt="오목장 팀 공동 보상 화면" loading="lazy"></div></div></div><div class="cap"><b>팀 공동 보상</b></div></div>
+          <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_wait_new.webp" data-ztitle="오목장 · 도전 대기"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_wait_new.webp" width="780" height="1759" alt="오목장 도전 대기 화면" loading="lazy"></div></div></div><div class="cap"><b>도전 대기</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_boss_new.webp" data-ztitle="오목장 · 마지막 단계"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_boss_new.webp" width="780" height="1759" alt="오목장 마지막 단계 화면" loading="lazy"></div></div></div><div class="cap"><b>마지막 단계</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_team_new.webp" data-ztitle="오목장 · 팀 공동 보상"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_team_new.webp" width="780" height="1759" alt="오목장 팀 공동 보상 화면" loading="lazy"></div></div></div><div class="cap"><b>팀 공동 보상</b></div></div>
         </div>
       </div>
 
@@ -1229,7 +1168,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
               <button type="button" data-om="clear" aria-pressed="false">성공 결과</button>
             </div>
             <div class="om-pair">
-              <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_welcome_new.webp" data-ztitle="오목장 · 첫 입장 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_welcome_new.webp" width="780" height="1759" alt="오목장 첫 입장 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장 · 개편</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_hist_new.webp" data-ztitle="오목장 · 알 내역 · 개편" data-cursor="ZOOM +"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_hist_new.webp" width="780" height="1759" alt="오목장 알 내역 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>알 내역 · 개편</b></div></div>
+              <div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_welcome_new.webp" data-ztitle="오목장 · 첫 입장 · 개편"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_welcome_new.webp" width="780" height="1759" alt="오목장 첫 입장 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>첫 입장 · 개편</b></div></div><div class="screen-card" tabindex="0" role="button" data-zoom="assets/omok/r_hist_new.webp" data-ztitle="오목장 · 알 내역 · 개편"><div class="iphone-shell"><div class="iphone-bezel"><div class="iphone-screen"><img src="assets/omok/r_hist_new.webp" width="780" height="1759" alt="오목장 알 내역 · 개편 화면" loading="lazy"></div></div></div><div class="cap"><b>알 내역 · 개편</b></div></div>
             </div>
           </div>
         </div>
@@ -1273,7 +1212,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         <span>화면을 누르면 크게 볼 수 있습니다</span>
       </div>
       <div class="app-screens-grid" id="appScreensGrid">
-        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_home_dark.webp" data-ztitle="홈 메인 · 다크모드 (iPhone 360×812)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_home_dark.webp" data-ztitle="홈 메인 · 다크모드 (iPhone 360×812)">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1286,7 +1225,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="cap"><b>01 · 홈 메인</b><span>바탕 #1C202C</span></div>
         </div>
 
-        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_chat_dark.webp" data-ztitle="매치채팅 · 다크모드 (말풍선 #373F56 · LIVE/토글 보존)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_chat_dark.webp" data-ztitle="매치채팅 · 다크모드 (말풍선 #373F56 · LIVE/토글 보존)">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1299,7 +1238,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="cap"><b>02 · 매치채팅</b><span>말풍선 #373F56</span></div>
         </div>
 
-        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_allkill_screen.webp" data-ztitle="올킬 승/무/패 · 다크모드 (비활성 #94A3B8 · 투명 팀로고)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_allkill_screen.webp" data-ztitle="올킬 승/무/패 · 다크모드 (비활성 #94A3B8 · 투명 팀로고)">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1312,7 +1251,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
           <div class="cap"><b>03 · 올킬 승/무/패</b><span>비활성 선 #94A3B8</span></div>
         </div>
 
-        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_calc_screen.webp" data-ztitle="배당 계산기 · 다크모드 (헤더 #2946D5 · 영수증 예외 유지)" data-cursor="ZOOM +">
+        <div class="screen-card" tabindex="0" role="button" data-zoom="assets/darkmode/app_calc_screen.webp" data-ztitle="배당 계산기 · 다크모드 (헤더 #2946D5 · 영수증 예외 유지)">
           <div class="iphone-shell">
             <div class="iphone-bezel">
               <div class="iphone-screen">
@@ -1539,10 +1478,10 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
     <div class="reveal">
       <div class="webev-law">
-        <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="law-shot" data-cursor="OPEN ↗">
+        <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="law-shot">
           <img src="assets/lawfirm/desktop.webp" width="1440" height="900" alt="법률사무소 웹사이트 데스크톱 화면" loading="lazy">
         </a>
-        <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="law-shot" data-cursor="OPEN ↗">
+        <a href="work/law-firm/index.html?nointro" target="_blank" rel="noopener" class="law-shot">
           <img src="assets/lawfirm/mobile.webp" width="780" height="1688" alt="법률사무소 웹사이트 모바일 화면" loading="lazy">
         </a>
       </div>
@@ -1579,42 +1518,42 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
               <a class="btn-outline" href="https://yeju-rgb.github.io/-soda-trot/story/" target="_blank" rel="noopener">작업 과정 보기 ↗</a>
             </div>
           </div>
-          <a class="sd-hero" href="https://yeju-rgb.github.io/-soda-trot/run/" target="_blank" rel="noopener" aria-label="Soda Run 게임 열기" data-cursor="PLAY ↗">
+          <a class="sd-hero" href="https://yeju-rgb.github.io/-soda-trot/run/" target="_blank" rel="noopener" aria-label="Soda Run 게임 열기">
             <video class="lazy-vid" muted loop playsinline preload="none" poster="assets/ai/soda_run_beach.webp?v=fp1" data-src="assets/ai/soda_run_clip.mp4?v=fp1" aria-label="Soda Run 실제 플레이. 소다 눈높이의 1인칭으로 네 가지 배경을 달립니다"></video>
             <span class="en">PLAY ↗</span>
           </a>
         </div>
         <ol class="sd-steps" id="sodaSteps">
-          <li data-zoom="assets/ai/soda_photo2.webp" data-ztitle="Soda Run · 01 반려견 사진" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_photo2.webp" alt="반려견 사진" loading="lazy"></div><b class="en">01</b><span>반려견 사진</span></li>
-          <li data-zoom="assets/ai/soda_3d_v2.webp" data-ztitle="Soda Run · 02 캐릭터 · 3D 모델" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_3d_v2.webp" alt="캐릭터 3D 모델" loading="lazy"></div><b class="en">02</b><span>캐릭터 · 3D 모델</span></li>
-          <li data-zoom="assets/ai/soda_blender.webp" data-ztitle="Soda Run · 03 뼈대 · 동작" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_blender.webp" alt="뼈대 동작" loading="lazy"></div><b class="en">03</b><span>뼈대 · 동작</span></li>
-          <li data-zoom="assets/ai/soda_run_title.webp?v=fp1" data-ztitle="Soda Run · 04 시작 화면" data-cursor="ZOOM +"><div class="st-img"><img src="assets/ai/soda_run_title.webp?v=fp1" alt="Soda Run 시작 화면과 뼈다귀 모양 버튼" loading="lazy"></div><b class="en">04</b><span>게임 화면</span></li>
+          <li data-zoom="assets/ai/soda_photo2.webp" data-ztitle="Soda Run · 01 반려견 사진"><div class="st-img"><img src="assets/ai/soda_photo2.webp" alt="반려견 사진" loading="lazy"></div><b class="en">01</b><span>반려견 사진</span></li>
+          <li data-zoom="assets/ai/soda_3d_v2.webp" data-ztitle="Soda Run · 02 캐릭터 · 3D 모델"><div class="st-img"><img src="assets/ai/soda_3d_v2.webp" alt="캐릭터 3D 모델" loading="lazy"></div><b class="en">02</b><span>캐릭터 · 3D 모델</span></li>
+          <li data-zoom="assets/ai/soda_blender.webp" data-ztitle="Soda Run · 03 뼈대 · 동작"><div class="st-img"><img src="assets/ai/soda_blender.webp" alt="뼈대 동작" loading="lazy"></div><b class="en">03</b><span>뼈대 · 동작</span></li>
+          <li data-zoom="assets/ai/soda_run_title.webp?v=fp1" data-ztitle="Soda Run · 04 시작 화면"><div class="st-img"><img src="assets/ai/soda_run_title.webp?v=fp1" alt="Soda Run 시작 화면과 뼈다귀 모양 버튼" loading="lazy"></div><b class="en">04</b><span>게임 화면</span></li>
         </ol>
         <p class="sd-sub">달릴수록 바뀌는 네 가지 배경</p>
         <ol class="sd-steps sd-bg" id="sodaBg">
-          <li data-zoom="assets/ai/soda_run_spring.webp?v=fp1" data-ztitle="Soda Run · 벚꽃 노을길" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_spring.webp?v=fp1" alt="Soda Run 벚꽃 노을길 플레이 화면" loading="lazy"></div><b class="en">시작</b><span>벚꽃 노을길</span></li>
-          <li data-zoom="assets/ai/soda_run_beach.webp?v=fp1" data-ztitle="Soda Run · 바다 해변" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_beach.webp?v=fp1" alt="Soda Run 바다 해변 플레이 화면" loading="lazy"></div><b class="en">2번째</b><span>바다 해변</span></li>
-          <li data-zoom="assets/ai/soda_run_autumn.webp?v=fp1" data-ztitle="Soda Run · 낙엽 길" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_autumn.webp?v=fp1" alt="Soda Run 낙엽 길 플레이 화면" loading="lazy"></div><b class="en">3번째</b><span>낙엽 길</span></li>
-          <li data-zoom="assets/ai/soda_run_snow.webp?v=fp1" data-ztitle="Soda Run · 눈 오는 밤" data-cursor="ZOOM +"><div class="st-img wide"><img src="assets/ai/soda_run_snow.webp?v=fp1" alt="Soda Run 눈 오는 밤 플레이 화면" loading="lazy"></div><b class="en">4번째</b><span>눈 오는 밤</span></li>
+          <li data-zoom="assets/ai/soda_run_spring.webp?v=fp1" data-ztitle="Soda Run · 벚꽃 노을길"><div class="st-img wide"><img src="assets/ai/soda_run_spring.webp?v=fp1" alt="Soda Run 벚꽃 노을길 플레이 화면" loading="lazy"></div><b class="en">시작</b><span>벚꽃 노을길</span></li>
+          <li data-zoom="assets/ai/soda_run_beach.webp?v=fp1" data-ztitle="Soda Run · 바다 해변"><div class="st-img wide"><img src="assets/ai/soda_run_beach.webp?v=fp1" alt="Soda Run 바다 해변 플레이 화면" loading="lazy"></div><b class="en">2번째</b><span>바다 해변</span></li>
+          <li data-zoom="assets/ai/soda_run_autumn.webp?v=fp1" data-ztitle="Soda Run · 낙엽 길"><div class="st-img wide"><img src="assets/ai/soda_run_autumn.webp?v=fp1" alt="Soda Run 낙엽 길 플레이 화면" loading="lazy"></div><b class="en">3번째</b><span>낙엽 길</span></li>
+          <li data-zoom="assets/ai/soda_run_snow.webp?v=fp1" data-ztitle="Soda Run · 눈 오는 밤"><div class="st-img wide"><img src="assets/ai/soda_run_snow.webp?v=fp1" alt="Soda Run 눈 오는 밤 플레이 화면" loading="lazy"></div><b class="en">4번째</b><span>눈 오는 밤</span></li>
         </ol>
       </div>
 
       <div class="ai-block reveal">
         <div class="num en">02 · 영상그래픽</div>
         <h3>스포츠 앱 홍보영상 시안</h3>
-        <p>8개 종목을 지나 휴대폰 화면으로 끝나는 약 30초 애니메이션입니다. 소리와 서비스 로고는 뺐습니다. 같은 흐름을 만화풍, 선수의 1인칭 시점, 종목마다 그림체가 바뀌는 질주, 세 가지로 만들었습니다. 영상은 AI로 생성했습니다.</p>
-        <figure class="vd-main">
-          <video controls playsinline preload="none" poster="assets/ai/promo_anime_poster.webp" src="assets/ai/promo_anime.mp4" aria-label="가로 홍보영상, 만화풍 질주"></video>
-          <figcaption>가로 · 만화풍 질주</figcaption>
-        </figure>
+        <p>축구부터 아이스하키까지 8개 종목이 이어지는 30초 안팎의 애니메이션입니다. 소리와 서비스 로고는 뺐습니다. 같은 흐름을 만화풍, 선수의 1인칭 시점, 종목마다 그림체가 바뀌는 질주, 세 가지로 만들었습니다. 영상은 AI로 생성했습니다.</p>
         <div class="vd-row">
           <figure>
-            <video controls playsinline preload="none" poster="assets/ai/promo_v_poster.webp" src="assets/ai/promo_v.mp4" aria-label="세로 홍보영상, 1인칭 시점"></video>
-            <figcaption>세로 · 1인칭 시점</figcaption>
+            <video controls playsinline preload="none" poster="assets/ai/hero_main_poster.webp" src="assets/ai/promo_main.mp4" aria-label="가로 홍보영상, 만화풍 질주"></video>
+            <figcaption>가로 · 만화풍 질주</figcaption>
           </figure>
           <figure>
             <video controls playsinline preload="none" poster="assets/ai/promo_h_poster.webp" src="assets/ai/promo_h.mp4" aria-label="가로 홍보영상, 종목별 그림체"></video>
             <figcaption>가로 · 종목별 그림체</figcaption>
+          </figure>
+          <figure class="v">
+            <video controls playsinline preload="none" poster="assets/ai/promo_v_poster.webp" src="assets/ai/promo_v.mp4" aria-label="세로 홍보영상, 1인칭 시점"></video>
+            <figcaption>세로 · 1인칭 시점</figcaption>
           </figure>
         </div>
       </div>
@@ -1642,17 +1581,17 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
     </div>
 
     <div class="pj-grid reveal" id="pjCards">
-      <div class="pj-card on" data-chap="0" data-cursor="SELECT">
+      <div class="pj-card on" data-chap="0">
         <div class="num en">01 · 삼성카드 모니모</div>
         <h3>마이카드 구간 개선</h3>
         <div class="pj-res"><div><span class="v">22→86%</span><span class="k">과업 성공률</span></div><div><span class="v">25→85%</span><span class="k">긍정 응답률</span></div></div>
       </div>
-      <div class="pj-card" data-chap="1" data-cursor="SELECT">
+      <div class="pj-card" data-chap="1">
         <div class="num en">02 · KBO 공식 앱</div>
         <h3>티켓 양도·양수 리뉴얼</h3>
         <div class="pj-res"><div><span class="v">93.3%</span><span class="k">실제 사용 의향</span></div><div><span class="v">73.3%</span><span class="k">거래 신뢰도 · 15명</span></div></div>
       </div>
-      <div class="pj-card" data-chap="2" data-cursor="SELECT">
+      <div class="pj-card" data-chap="2">
         <div class="num en">03 · Canon RF Lens World</div>
         <h3>브랜드 웹 리디자인</h3>
         <div class="pj-res"><div><span class="v">83.3%</span><span class="k">시각적 불편 없음</span></div><div><span class="v">55.6%</span><span class="k">브랜드 전달 5점 · 18명</span></div></div>
@@ -1670,7 +1609,7 @@ footer{padding:112px 0 64px;border-top:1px solid var(--line)}
         </div>
         <button class="btn-pill" id="deckZoomBtn" type="button" style="padding:8px 16px;font-size:12.5px">크게 보기 +</button>
       </div>
-      <div class="deck-stage-wrap" id="deckStage" data-cursor="ZOOM +">
+      <div class="deck-stage-wrap" id="deckStage">
         <img id="deckMainImg" src="assets/pdf/slide_04.webp" alt="모니모 케이스 스터디 슬라이드">
         <div class="deck-overlay-nav">
           <button id="deckPrevOverlay" type="button" aria-label="이전 슬라이드">←</button>
@@ -1826,64 +1765,12 @@ window.addEventListener('hashchange', () => setTimeout(checkReveals, 80));
 checkReveals();
 setTimeout(checkReveals, 250);
 
-// Smooth studio cursor + Hero reel subtle parallax
-(function(){
-  if(matchMedia('(hover:none),(prefers-reduced-motion:reduce)').matches) return;
-  const cursor = $('cursor'), lbl = $('cursorLbl'), heroReel = $('heroReel');
-  let mx = 0, my = 0, cx = 0, cy = 0;
-  window.addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.classList.add('show');
-    if(heroReel && window.scrollY < window.innerHeight){
-      const rx = (mx / window.innerWidth - .5) * -14;
-      const ry = (my / window.innerHeight - .5) * -10;
-      heroReel.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    }
-  }, {passive:true});
-  document.addEventListener('pointerleave', () => cursor.classList.remove('show'));
-  document.addEventListener('pointerover', e => {
-    const t = e.target.closest('[data-cursor]');
-    if(t){ lbl.textContent = t.dataset.cursor; cursor.classList.add('big'); }
-    else { cursor.classList.remove('big'); }
-  });
-  (function loop(){
-    cx += (mx - cx) * .16; cy += (my - cy) * .16;
-    cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px';
-    requestAnimationFrame(loop);
-  })();
-})();
-
 // Copy mail address
 $('copyMail').addEventListener('click', async e => {
   const b = e.currentTarget, m = 'byeju96@gmail.com';
   try{ await navigator.clipboard.writeText(m); b.textContent = '복사했습니다'; }catch(_){ b.textContent = m; }
   setTimeout(() => b.textContent = '메일 주소 복사', 2200);
 });
-
-// Hero Showreel Switcher + Click to AI Video Section
-(function(){
-  const vids = document.querySelectorAll('#heroReel .reel-vid');
-  const btns = document.querySelectorAll('#reelSwitch .reel-sw');
-  let cur = 0;
-  function setReel(i){
-    cur = i;
-    vids.forEach((v, idx) => {
-      v.classList.toggle('on', idx === i);
-      if(idx === i) v.play().catch(()=>{}); else v.pause();
-    });
-    btns.forEach((b, idx) => b.classList.toggle('on', idx === i));
-  }
-  $('reelSwitch').addEventListener('click', e => {
-    e.stopPropagation();
-    const b = e.target.closest('.reel-sw');
-    if(b) setReel(+b.dataset.r);
-  });
-  $('heroReel').addEventListener('click', e => {
-    if(e.target.closest('#reelSwitch')) return;
-    const t = document.querySelector('#ai-build');
-    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
-  });
-})();
 
 /* ===================== 1. SELECTED WORKS — FILTER, GALLERY TOGGLE, MAGNETIC PREVIEW & JUMP ===================== */
 const worksGrid = $('worksGrid');
