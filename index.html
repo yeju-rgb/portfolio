@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YEJU STUDIO — UI/UX 디자이너 차예주</title>
-<meta name="description" content="차예주 포트폴리오 · 관찰에서 시작해 구현까지, 사용자 곁의 작은 불편을 고치는 UI/UX 디자이너 · 다크모드 · 이벤트 · 웹사이트 · AI 구현 · 개인 프로젝트">
+<meta name="description" content="차예주 포트폴리오 · 관찰에서 시작해 구현까지, 사용자 곁의 작은 불편을 고치는 UI/UX 디자이너 · 다크모드 · 웹사이트 · AI 구현 · 개인 프로젝트">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YEJU STUDIO — UI/UX 디자이너 차예주">
 <meta property="og:description" content="관찰에서 시작해 구현까지, 사용자 곁의 작은 불편을 고치는 디자이너">
-<meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png?v=2">
+<meta property="og:image" content="https://yeju-rgb.github.io/portfolio/assets/og_cover.png?v=1230">
 <meta property="og:url" content="https://yeju-rgb.github.io/portfolio/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -512,26 +512,6 @@ p{text-wrap:pretty}
 .cm-demo-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}
 
 /* =====================================================================
-   SECTION 02 — CHRISTMAS ATTENDANCE EVENT
-   ===================================================================== */
-.ev-grid{display:grid;grid-template-columns:348px minmax(0,1fr);gap:64px;align-items:center}
-.xmas-phone{
-  position:relative;border-radius:38px;padding:10px;
-  background:linear-gradient(145deg,#3a3d45,#14161a);
-  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 50px 90px -24px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);
-}
-.xmas-phone .xp-scroll{height:640px;overflow-y:auto;border-radius:28px;scrollbar-width:none;background:#06331f}
-.xmas-phone .xp-scroll::-webkit-scrollbar{display:none}
-.xmas-phone img{width:100%;height:auto;display:block}
-.xmas-phone .xp-hint{
-  position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
-  font-size:10px;letter-spacing:.2em;padding:6px 11px;border-radius:999px;
-  background:rgba(4,4,5,.72);color:#fff;pointer-events:none;border:1px solid rgba(255,255,255,.16);
-}
-.ev-note{display:flex;flex-direction:column;gap:14px}
-.ev-note p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
-
-/* =====================================================================
    SECTION 03 — LAW FIRM WEBSITE RENEWAL
    ===================================================================== */
 .webev-law{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.4621fr);gap:20px;align-items:start}
@@ -743,12 +723,11 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
   .k-inline{display:block}
   .k-arr{display:none}
   .k-list.gallery{grid-template-columns:1fr}
-  .sec-head,.ds-grid,.ev-grid{grid-template-columns:1fr;gap:28px}
+  .sec-head,.ds-grid{grid-template-columns:1fr;gap:28px}
   .case-row,.pj-grid{grid-template-columns:1fr}
   .case-step,.pj-card{padding:24px 0!important;border-right:0;border-bottom:1px solid var(--line)}
   .case-step:last-child,.pj-card:last-child{border-bottom:0}
   .app-screens-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .xmas-phone{max-width:348px;margin:0 auto}
   .pj-step{grid-template-columns:1fr;gap:8px;padding:18px 0}
   .pj-step button{justify-self:start}
 }
@@ -864,7 +843,7 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
     <div class="about-k en">( 소개 )</div>
     <p class="about-p">
       도도랩스에서 <b>스포츠 커뮤니티 앱의 UI/UX 디자이너</b>로 일하고 있습니다(2026.08 – 현재).
-      <b>실시간 미니게임</b>과 <b>앱 다크모드</b>, <b>이벤트 페이지</b>를 디자인하고,
+      <b>실시간 미니게임</b>과 <b>앱 다크모드</b>를 디자인하고,
       프로토타입과 전달 도구는 <b>AI와 함께 직접 코드로 만들어</b> 개발팀과 맞춥니다.
     </p>
     <div class="can">
@@ -879,7 +858,7 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
     <div class="w-head">
       <div class="w-head-left">
         <h2>주요 작업</h2>
-        <span class="w-sub en">( 프로젝트 6개 )<span class="pc-hint"> — 행에 마우스를 올리면 미리보기가 따라옵니다</span></span>
+        <span class="w-sub en">( 프로젝트 5개 )<span class="pc-hint"> — 행에 마우스를 올리면 미리보기가 따라옵니다</span></span>
       </div>
       <div class="w-ctrl">
         <div class="w-filters" id="worksFilter">
@@ -915,19 +894,8 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/dark.webp" alt="다크모드 앱 화면"></div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#christmas" data-p="2">
+      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#lawfirm" data-p="2">
         <span class="k-num">03</span>
-        <h3 class="k-title">크리스마스 출석 이벤트</h3>
-        <div class="k-desc">
-          <span class="k-cat">실무</span>
-          <p>앱에서 진행하는 12월 출석 이벤트의 메인 페이지를 디자인했습니다.</p>
-        </div>
-        <span class="k-arr">↗</span>
-        <div class="k-inline"><img src="assets/thumbs/event.webp" alt="크리스마스 출석 이벤트"></div>
-      </article>
-
-      <article class="k-row" tabindex="0" role="link" data-wcat="work" data-jump="#lawfirm" data-p="3">
-        <span class="k-num">04</span>
         <h3 class="k-title">법률사무소 웹사이트 리뉴얼</h3>
         <div class="k-desc">
           <span class="k-cat">실무</span>
@@ -937,8 +905,8 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
         <div class="k-inline"><img src="assets/thumbs/web.webp" alt="법률사무소 웹사이트"></div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="ai" data-jump="#ai-build" data-p="4">
-        <span class="k-num">05</span>
+      <article class="k-row" tabindex="0" role="link" data-wcat="ai" data-jump="#ai-build" data-p="3">
+        <span class="k-num">04</span>
         <h3 class="k-title">AI로 직접 구현</h3>
         <div class="k-desc">
           <span class="k-cat">AI 구현</span>
@@ -950,8 +918,8 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
         </div>
       </article>
 
-      <article class="k-row" tabindex="0" role="link" data-wcat="personal" data-jump="#personal" data-p="5">
-        <span class="k-num">06</span>
+      <article class="k-row" tabindex="0" role="link" data-wcat="personal" data-jump="#personal" data-p="4">
+        <span class="k-num">05</span>
         <h3 class="k-title">모니모 · KBO · 캐논</h3>
         <div class="k-desc">
           <span class="k-cat">개인 프로젝트</span>
@@ -1291,136 +1259,11 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
     </details>
   </section>
 
-  <!-- ===== 03 EVENT ===== -->
-  <section id="christmas" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-kicker en">( 03 ) &nbsp;실무 · 이벤트</div>
-        <h2 class="sec-h2">크리스마스<br>출석 이벤트.</h2>
-      </div>
-      <p class="sec-desc">앱 안에서 쓰는 12월 출석 이벤트 메인 페이지입니다. 출석 현황, 달력, 복권, 경품을 한 화면에 담았습니다.</p>
-    </div>
-    <dl class="mine reveal"><div><dt>맡은 일</dt><dd>메인 페이지 디자인, 출석 도장 모션</dd></div><div><dt>보여주는 순서</dt><dd>출석 현황 → 달력 → 복권과 경품</dd></div><div><dt>구분한 방법</dt><dd>받을 날은 빨간 칸, 지난 날은 어두운 칸으로 나눴습니다</dd></div></dl>
-
-    <div class="ev-grid reveal">
-      <div class="xmas-phone" title="스크롤해서 전체 화면 보기">
-        <div class="xp-scroll"><img src="assets/christmas/main.webp?v=2" width="1080" height="4704" alt="크리스마스 출석 이벤트 메인 페이지"></div>
-        <span class="xp-hint en">SCROLL ↓</span>
-      </div>
-      <div class="ev-note">
-<!-- XMAS-STAMP START : 크리스마스 출석 도장 코드 모션 (색·크기는 개발 전달 사용 안내값, 스탬프는 실제 전달 파일) -->
-<style>
-.xm{position:relative;width:100%;max-width:440px}
-.ev-note:has(.xm){display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:center}
-.xm-txt{display:flex;flex-direction:column;gap:14px}.xm-txt p{margin:0}
-@media (max-width:1180px){.ev-note:has(.xm){grid-template-columns:1fr;gap:20px}}
-.xm-scale{position:relative;width:336px;transform-origin:0 0;border-radius:20px;overflow:hidden;
-  background:#0b2a1c url(assets/christmas/bg.webp) center 42%/360px auto no-repeat;padding:14px 0 40px;font-family:'Pretendard Variable','Pretendard',sans-serif;color:#fff;
-  box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-.xm-tree{position:absolute;width:129px;height:129px;right:-18px;bottom:-26px;opacity:.5;pointer-events:none}
-.xm-card{position:relative;margin:0 12px;background:#10201F;border:1px solid rgba(0,42,24,.4);border-radius:16px;padding:14px 12px}
-.xm-card+.xm-card{margin-top:20px}
-.xm-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px}
-.xm-head em{font-style:normal;font-size:18px}
-.xm-cnt{display:inline-block;transition:transform .25s}
-.xm-cnt.bump{transform:scale(1.35)}
-.xm-tags{display:flex;gap:6px;margin-top:12px}
-.xm-tag{flex:1;border-radius:99px;padding:7px 0;text-align:center;font-size:11px;font-weight:700;line-height:1.1;
-  background:#3F6A5C;border:1px solid #1E3634;transition:background .3s,transform .3s}
-.xm-tag small{display:block;font-size:9.5px;font-weight:600;opacity:.8;margin-top:2px}
-.xm-tag.on{background:linear-gradient(180deg,#AC2200,#E96546 50%,#AF2807);border-color:#DE0C09;animation:xmPop .45s cubic-bezier(.3,1.7,.5,1)}
-.xm-month{text-align:center;font-weight:700;font-size:17px;margin:2px 0 10px}
-.xm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.xm-wd{text-align:center;font-size:12px;font-weight:600;padding-bottom:6px}
-.xm-c{position:relative;aspect-ratio:1;border-radius:6px;font-size:11px;font-weight:600;padding:3px 0 0 4px;box-sizing:border-box;
-  background:#3F6A5C;color:#F8F9FA;transition:background .3s,color .3s}
-.xm-c.prev{background:none;color:#34504D}
-.xm-c.past{background:#1E3634;color:#516460}
-.xm-c.gift{background:linear-gradient(160deg,#BF4C30,#7F0705)}
-.xm-c.gift.past{background:#1E3634}
-.xm-c.today{box-shadow:inset 0 0 0 1.5px #fff}
-.xm-ic{position:absolute;right:2px;bottom:2px;width:24px;height:24px;transition:opacity .25s}
-.xm-ic img,.xm-gift{width:100%;height:100%;display:block}
-.xm-gift{position:absolute;right:0;bottom:0;width:30px;height:30px}
-.xm-chk{position:absolute;left:4px;bottom:3px;width:30px;height:30px;opacity:0;pointer-events:none}
-.xm-c.done .xm-chk{opacity:1}
-.xm-c.stamp .xm-chk{animation:xmStamp .42s cubic-bezier(.2,1.6,.45,1) both}
-@keyframes xmStamp{0%{opacity:0;transform:scale(2.2) rotate(-18deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes xmPop{0%{transform:scale(.8)}100%{transform:scale(1)}}
-.xm-cap{color:var(--ink)!important}
-.xm-fade{transition:opacity .5s}
-@media (prefers-reduced-motion:reduce){.xm-c.stamp .xm-chk,.xm-tag.on{animation:none}}
-</style>
-<div class="xm" id="xm" aria-label="크리스마스 출석 이벤트 출석 도장 모션">
-  <div class="xm-scale xm-fade" id="xmScale">
-    <div class="xm-card">
-      <div class="xm-head"><span>12월 출석 현황</span><em><span class="xm-cnt" id="xmCnt">0</span>회</em></div>
-      <div class="xm-tags" id="xmTags"></div>
-    </div>
-    <div class="xm-card">
-      <div class="xm-month">12월</div>
-      <div class="xm-grid" id="xmGrid"></div>
-    </div>
-    <img class="xm-tree" src="assets/christmas/tree.webp" alt="">
-  </div>
-</div>
-<script>
-(()=>{
-  const box=document.getElementById('xm');if(!box)return;
-  const sc=document.getElementById('xmScale'),grid=document.getElementById('xmGrid'),tagsEl=document.getElementById('xmTags'),cntEl=document.getElementById('xmCnt');
-  const FIRST=2,DAYS=31,LAST_STEP=27,MISS=new Set([7,14]),STEP=520,HOLD=2600;
-  const fit=()=>{const k=box.clientWidth/336;sc.style.transform='scale('+k+')';box.style.height=(sc.offsetHeight*k)+'px'};
-  ['일','월','화','수','목','금','토'].forEach(w=>{const d=document.createElement('div');d.className='xm-wd';d.textContent=w;grid.appendChild(d)});
-  for(let i=0;i<FIRST;i++){const c=document.createElement('div');c.className='xm-c prev';c.textContent=29+i;grid.appendChild(c)}
-  const cells=[];
-  for(let d=1;d<=DAYS;d++){const c=document.createElement('div');c.className='xm-c';c.innerHTML=d+'<span class="xm-ic"><img src="assets/christmas/stamp_point.webp" alt=""></span><img class="xm-chk" src="assets/christmas/stamp_check.svg" alt="">';grid.appendChild(c);cells[d]=c}
-  const TAGS=[5,10,15,20,25];const tagEls=TAGS.map(n=>{const t=document.createElement('div');t.className='xm-tag';t.innerHTML=n+'회<small>출석 필요</small>';tagsEl.appendChild(t);return t});
-  let gData=null;const gifts={};
-  const giftOf=d=>{if(!gifts[d]&&gData&&window.lottie){const el=document.createElement('div');el.className='xm-gift';cells[d].querySelector('.xm-ic').appendChild(el);
-    gifts[d]={el,a:lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:false,animationData:JSON.parse(JSON.stringify(gData))})}}return gifts[d]};
-  function render(today,stamped){
-    let n=0;const att={};for(let d=1;d<=DAYS;d++){const past=d<today||(d===today&&stamped);
-      if(past){if(!MISS.has(d)){n++;att[d]=n}}else if(d>=today){n++;att[d]=n}}
-    let cnt=0;for(let d=1;d<today||(d===today&&stamped);d++)if(!MISS.has(d))cnt++;if(today>DAYS)cnt=0;
-    for(let d=1;d<=DAYS;d++){const c=cells[d],isPast=d<today||(d===today&&stamped),miss=MISS.has(d)&&d<=today&&(d<today||stamped),
-      gift=!miss&&att[d]&&att[d]%5===0;
-      c.classList.toggle('past',isPast);c.classList.toggle('today',d===today);c.classList.toggle('gift',!!gift);
-      c.classList.toggle('done',isPast&&!miss);
-      const img=c.querySelector('.xm-ic img');img.style.opacity=gift||miss?0:1;
-      const g=gift?giftOf(d):gifts[d];if(g){g.el.style.display=gift?'block':'none';if(gift&&!isPast)g.a.play();else g.a.goToAndStop(0,true)}}
-    cntEl.textContent=cnt;TAGS.forEach((t,i)=>{const on=cnt>=t;if(on!==tagEls[i].classList.contains('on')){tagEls[i].classList.toggle('on',on);tagEls[i].querySelector('small').textContent=on?'복권 획득':'출석 필요'}});
-    return cnt}
-  let t=1,timer=null,run=false,last=0;
-  function step(){if(!run)return;
-    if(t>LAST_STEP){timer=setTimeout(()=>{sc.style.opacity=0;setTimeout(()=>{t=1;last=0;render(1,false);sc.style.opacity=1;timer=setTimeout(step,STEP)},500)},HOLD);return}
-    render(t,false);
-    timer=setTimeout(()=>{if(!run)return;
-      if(!MISS.has(t)){const c=cells[t];c.classList.remove('stamp');void c.offsetWidth;c.classList.add('stamp')}
-      const n=render(t,true);if(n!==last){cntEl.classList.add('bump');setTimeout(()=>cntEl.classList.remove('bump'),220);last=n}
-      t++;timer=setTimeout(step,STEP)},STEP*.45)}
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function start(){if(run)return;run=true;if(reduce){render(LAST_STEP,true);return}step()}
-  function stop(){run=false;clearTimeout(timer);Object.values(gifts).forEach(g=>g.a.pause())}
-  render(1,false);fit();addEventListener('resize',fit);
-  const load=()=>new Promise(r=>{if(window.lottie)return r();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js';s.onload=r;s.onerror=r;document.head.appendChild(s)});
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){Promise.all([load(),gData?0:fetch('assets/christmas/stamp_gift.json').then(r=>r.json()).then(j=>gData=j).catch(()=>{})]).then(()=>{fit();start()})}else stop()})},{threshold:.25});
-  io.observe(box);
-})();
-</script>
-<!-- XMAS-STAMP END -->
-        <div class="xm-txt">
-          <p class="xm-cap">출석하면 도장이 찍히고, 5회마다 선물 칸이 열립니다. 하루를 빠지면 그 뒤 선물 날짜가 하루씩 밀립니다. 개발팀에 넘긴 스탬프 파일과 색상값으로 이 규칙을 코드 모션으로 만들었습니다.</p>
-          <p>휴대폰 화면 안을 스크롤하면 페이지 전체를 볼 수 있습니다. 화면 속 날짜와 횟수는 시안용 예시입니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== 03 WEBSITE ===== -->
   <section id="lawfirm" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 04 ) &nbsp;실무 · 웹사이트</div>
+        <div class="sec-kicker en">( 03 ) &nbsp;실무 · 웹사이트</div>
         <h2 class="sec-h2">법률사무소<br>웹사이트.</h2>
       </div>
       <p class="sec-desc">
@@ -1449,7 +1292,7 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
   <section id="ai-build" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 05 ) &nbsp;AI 구현</div>
+        <div class="sec-kicker en">( 04 ) &nbsp;AI 구현</div>
         <h2 class="sec-h2">AI로<br>직접 구현합니다.</h2>
       </div>
       <p class="sec-desc">디자인을 화면으로만 넘기지 않고, AI와 함께 코드로 직접 만들어 실제 기기와 실제 데이터로 확인합니다.</p>
@@ -1492,7 +1335,7 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
   <section id="personal" class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker en">( 06 ) &nbsp;개인 프로젝트</div>
+        <div class="sec-kicker en">( 05 ) &nbsp;개인 프로젝트</div>
         <h2 class="sec-h2">개인<br>프로젝트.</h2>
       </div>
       <p class="sec-desc">세 프로젝트 모두 조사, 설계, 화면, 테스트까지 혼자 진행했습니다. 프로젝트마다 가장 중요한 장면부터 보여드립니다.</p>
@@ -1553,7 +1396,6 @@ footer{padding:128px 0 40px;border-top:1px solid var(--line)}
 <div class="float-preview" id="floatPreview" aria-hidden="true">
   <div class="fp-item on"><img src="assets/thumbs/omok.webp" alt=""></div>
   <div class="fp-item"><img src="assets/thumbs/dark.webp" alt=""></div>
-  <div class="fp-item"><img src="assets/thumbs/event.webp" alt=""></div>
   <div class="fp-item"><img src="assets/thumbs/web.webp" alt=""></div>
   <div class="fp-item">
     <img src="assets/ai/hero_main_poster.webp" alt="">
